@@ -1,0 +1,12 @@
+build
+setuptools-scm
+wheel
+click
+loguru
+pycairo
+pygobject
+tqdm
+numpy
+opencv-contrib-python
+google-auth
+requests

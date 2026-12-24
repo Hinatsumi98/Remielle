@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="rm-star" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ee9fbe"/>
+      <stop offset="1" stop-color="#ab9be0"/>
+    </linearGradient>
+    <radialGradient id="rm-bg" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#1a1428"/>
+      <stop offset="1" stop-color="#0b0a12"/>
+    </radialGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="url(#rm-bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="28" stroke="#ee9fbe" stroke-opacity="0.30" stroke-width="2"/>
+  <!-- four-pointed star (Remielle's hair ornament) -->
+  <path fill="url(#rm-star)" d="M64 16 C66.6 42.4 85.6 61.4 112 64 C85.6 66.6 66.6 85.6 64 112 C61.4 85.6 42.4 66.6 16 64 C42.4 61.4 61.4 42.4 64 16 Z"/>
+  <!-- companion stars -->
+  <path fill="#ab9be0" opacity="0.85" d="M27 22 C27.9 28.1 31.9 32.1 38 33 C31.9 33.9 27.9 37.9 27 44 C26.1 37.9 22.1 33.9 16 33 C22.1 32.1 26.1 28.1 27 22 Z"/>
+  <path fill="#ee9fbe" opacity="0.7" d="M100 88 C100.7 92.6 103.4 95.3 108 96 C103.4 96.7 100.7 99.4 100 104 C99.3 99.4 96.6 96.7 92 96 C96.6 95.3 99.3 92.6 100 88 Z"/>
+</svg>
