@@ -25,7 +25,8 @@
 </p>
 
 <p align="center">
-<img src=".github/assets/previews/remielle-terminal.jpg" alt="Remielle terminal with Fastfetch portrait" width="100%" />
+<img src=".github/assets/previews/remielle-terminal.jpg" alt="Remielle Fastfetch image preview in Kitty and Konsole" width="49%" />
+<img src=".github/assets/previews/anastasya-terminal.jpg" alt="Anastasya Fastfetch image preview in Kitty and Konsole" width="49%" />
 </p>
 
 ## Latest Features

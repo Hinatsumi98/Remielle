@@ -104,6 +104,7 @@ done
 install_remielle_terminal_deps(){
   local -a pkgs=()
   command -v fastfetch >/dev/null 2>&1 || pkgs+=(fastfetch)
+  command -v chafa >/dev/null 2>&1 || pkgs+=(chafa)
   command -v magick >/dev/null 2>&1 || pkgs+=(imagemagick)
   command -v kate >/dev/null 2>&1 || pkgs+=(kate)
   command -v spicetify >/dev/null 2>&1 || pkgs+=(spicetify-cli)

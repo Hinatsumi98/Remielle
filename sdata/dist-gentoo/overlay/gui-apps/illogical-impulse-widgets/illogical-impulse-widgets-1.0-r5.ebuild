@@ -14,6 +14,7 @@ RDEPEND="
 	gui-apps/fuzzel
 	dev-libs/glib
 	media-gfx/imagemagick
+	media-gfx/chafa
 	gui-apps/hyprlock
 	gui-apps/hyprpicker
 	media-sound/songrec

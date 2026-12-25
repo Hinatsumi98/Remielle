@@ -23,16 +23,20 @@ if status is-interactive
         alias ssh 'kitten ssh'
     end
 
-    # Remielle/Anastasya Fastfetch (auto-pick by terminal)
+    # Remielle/Anastasya Fastfetch: real image protocols even when NO_COLOR is set.
     function fastfetch --wraps fastfetch
+        set -l theme remielle
+        if test -f ~/.local/state/theme-switcher/current
+            set theme (string trim < ~/.local/state/theme-switcher/current)
+        end
+        set -l portrait ~/.config/fastfetch/$theme.png
+
         if test "$TERM" = "xterm-kitty"
-            command fastfetch --logo-type kitty-direct $argv
-        else if set -q KONSOLE_VERSION
-            command fastfetch --logo-type kitty $argv
-        else if test "$TERM" = "foot" -o "$TERM" = "xterm-256color"
-            command fastfetch --logo-type sixel $argv
+            command fastfetch --pipe false --logo-type kitty-direct --logo $portrait $argv
+        else if set -q KONSOLE_VERSION; or test "$TERM" = "xterm-256color"
+            command fastfetch --pipe false --logo-type sixel --logo $portrait $argv
         else
-            command fastfetch --logo-type sixel $argv
+            command fastfetch --pipe false --logo-type sixel --logo $portrait $argv
         end
     end
     alias fetch fastfetch

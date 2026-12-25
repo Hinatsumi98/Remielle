@@ -47,6 +47,7 @@ quickshell, home_attrs, ... }:
       ##### Other MISC #####
       dbus xorg.xlsclients # some basic things
       foot # Used in Quickshell and Hyprland config; its config is also included
+      chafa # ANSI image rendering for Fastfetch
       kdePackages.kconfig # provide kwriteconfig6, used in install script
 
 

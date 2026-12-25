@@ -193,6 +193,7 @@ packages = [
   "fuzzel",
   "glib2",
   "ImageMagick",
+  "chafa",
   "hyprlock",
   "hyprpicker",
   "songrec",
