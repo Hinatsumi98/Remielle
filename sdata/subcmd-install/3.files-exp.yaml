@@ -49,10 +49,8 @@ patterns:
   - from: "dots/.config/hypr"
     to: "$XDG_CONFIG_HOME/hypr"
     mode: "sync"
-    excludes: ["custom", "hyprlock.conf", "hypridle.conf"]
+    excludes: ["custom", "hyprlock.conf"]
   # Hyprland special files
-  - from: "dots/.config/hypr/hypridle.conf"
-    to: "$XDG_CONFIG_HOME/hypr/hypridle.conf"
     mode: "soft-backup"
   - from: "dots/.config/hypr/hyprlock.conf"
     to: "$XDG_CONFIG_HOME/hypr/hyprlock.conf"

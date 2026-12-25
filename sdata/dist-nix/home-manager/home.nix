@@ -162,7 +162,6 @@ quickshell, home_attrs, ... }:
       fuzzel #fuzzel
       glib #glib2
       imagemagick #imagemagick
-      hypridle #hypridle
       #hyprlock (Should not be installed via Nix; TODO: should install via nix in future when authentication problem fixed)
       hyprpicker #hyprpicker
       songrec #songrec

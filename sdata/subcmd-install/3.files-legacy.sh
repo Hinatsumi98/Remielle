@@ -74,7 +74,6 @@ case "${SKIP_HYPRLAND}" in
         *) install_file "dots/.config/hypr/$i" "${XDG_CONFIG_HOME}/hypr/$i" ;;
       esac
     done
-    for i in hypridle.conf ; do
       if [[ "${INSTALL_VIA_NIX}" == true ]]; then
         install_file__auto_backup "dots-extra/via-nix/$i" "${XDG_CONFIG_HOME}/hypr/$i"
       else

@@ -177,7 +177,7 @@ Tips:
 - `imagemagick`
   - Provides executable: `magick`
   - Used in Quickshell config.
-- `hypridle`
+- ``
   - Used for loginctl to lock session.
 - `hyprlock`
   - Installed as fallback; its config is also included.

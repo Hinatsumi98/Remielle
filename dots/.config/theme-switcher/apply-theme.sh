@@ -50,6 +50,7 @@ THEME_NAME="$(read_field "$THEME_CONF" name "$THEME_ID")"
 BAR_ICON="$(read_field "$THEME_CONF" bar_icon "$THEME_ID")"
 KDE_SCHEME="$(read_field "$THEME_CONF" kde_colorscheme "")"
 SPICETIFY_THEME="$(read_field "$THEME_CONF" spicetify_theme "$THEME_ID")"
+DESKTOP_QUOTE="$(read_field "$THEME_CONF" desktop_quote "")"
 
 DEFAULT_WALLPAPER_ID=""
 DEFAULT_WALLPAPER_LABEL=""
@@ -160,6 +161,27 @@ if [[ -f "$THEME_ROOT/extras/firefox/nighttab.json" ]]; then
     nighttab_dir="$XDG_CONFIG_HOME/illogical-impulse/nighttab"
     mkdir -p "$nighttab_dir"
     cp -f -- "$THEME_ROOT/extras/firefox/nighttab.json" "$nighttab_dir/$THEME_ID.json"
+
+    # Replace the NightTab greeting and name with theme-character text.
+    NIGHTTAB_QUOTE="$(read_field "$THEME_CONF" nighttab_quote "")"
+    if [[ -n "$NIGHTTAB_QUOTE" ]]; then
+        tmp_nighttab="$(mktemp "$nighttab_dir/nighttab.XXXXXX")"
+        if jq --arg name "$THEME_NAME" --arg custom "$NIGHTTAB_QUOTE" '.state.header.greeting.name = $name | .state.header.greeting.custom = $custom' "$nighttab_dir/$THEME_ID.json" > "$tmp_nighttab"; then
+            mv -f -- "$tmp_nighttab" "$nighttab_dir/$THEME_ID.json"
+        else
+            rm -f -- "$tmp_nighttab"
+        fi
+    fi
+fi
+
+# Apply the character quote to the Quickshell desktop clock widget.
+if [[ -n "$DESKTOP_QUOTE" && -f "$CONFIG_JSON" ]]; then
+    tmp_quote="$(mktemp "$CONFIG_JSON.XXXXXX")"
+    if jq --arg quote "$DESKTOP_QUOTE" '.background.widgets.clock.quote.enable = true | .background.widgets.clock.quote.text = $quote' "$CONFIG_JSON" > "$tmp_quote"; then
+        mv -f -- "$tmp_quote" "$CONFIG_JSON"
+    else
+        rm -f -- "$tmp_quote"
+    fi
 fi
 
 # Switch the shell's top-left emblem and apply the selected wallpaper background.
@@ -222,6 +244,10 @@ if command -v gsettings >/dev/null 2>&1; then
     gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' >/dev/null 2>&1 || true
     gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark' >/dev/null 2>&1 || true
 fi
+
+# Remove Hypridle from the live session and configuration; Hyprlock remains available.
+pkill -x hypridle >/dev/null 2>&1 || true
+rm -f -- "$XDG_CONFIG_HOME/hypr/hypridle.conf" "$XDG_CONFIG_HOME/hypridle.conf"
 
 # Reload Hyprland so borders and window rules use the new theme.
 if command -v hyprctl >/dev/null 2>&1; then

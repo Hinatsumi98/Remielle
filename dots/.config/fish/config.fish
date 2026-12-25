@@ -23,12 +23,14 @@ if status is-interactive
         alias ssh 'kitten ssh'
     end
 
-    # Remielle Fastfetch (auto-pick working image protocol per terminal)
+    # Remielle/Anastasya Fastfetch (auto-pick by terminal)
     function fastfetch --wraps fastfetch
         if test "$TERM" = "xterm-kitty"
             command fastfetch --logo-type kitty-direct $argv
         else if set -q KONSOLE_VERSION
             command fastfetch --logo-type kitty $argv
+        else if test "$TERM" = "foot" -o "$TERM" = "xterm-256color"
+            command fastfetch --logo-type sixel $argv
         else
             command fastfetch --logo-type sixel $argv
         end

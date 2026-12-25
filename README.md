@@ -8,6 +8,26 @@
 <img src=".github/assets/remielle-banner.jpg" alt="Remielle Moonlight Whispers Desktop" width="100%" />
 </p>
 
+## Previews
+
+<p align="center">
+<img src=".github/assets/previews/theme-selector.jpg" alt="Remielle and Anastasya visual theme selector" width="100%" />
+</p>
+
+<p align="center">
+<img src=".github/assets/previews/remielle-desktop.jpg" alt="Remielle Moonlight desktop" width="49%" />
+<img src=".github/assets/previews/anastasya-desktop.jpg" alt="Anastasya Cryo desktop" width="49%" />
+</p>
+
+<p align="center">
+<img src=".github/assets/previews/danbooru-sidebar.jpg" alt="Danbooru sidebar" width="49%" />
+<img src=".github/assets/previews/settings.jpg" alt="Quickshell settings" width="49%" />
+</p>
+
+<p align="center">
+<img src=".github/assets/previews/remielle-terminal.jpg" alt="Remielle terminal with Fastfetch portrait" width="100%" />
+</p>
+
 ## Latest Features
 
 - **Visual theme selector** — Press `Super + Alt + T` for the Quickshell **Theme selector**: each theme appears as a background card with its preview and name.
@@ -15,7 +35,7 @@
   - **❄ Anastasya Cryo** — *Cryo Default* 3840×2160 background
   - Picking a card overwrites the active theme files (Quickshell palette/branding, Hyprland, hyprlock, terminals, fuzzel, starship, KDE/Konsole/Kate, Kvantum, wlogout, swaylock, fastfetch, Spicetify, Firefox/NightTab), applies its background, updates the bar emblem, reloads Hyprland, and restarts Quickshell.
   - The active theme and wallpaper are tracked in `~/.local/state/theme-switcher/`. Direct usage: `~/.config/theme-switcher/apply-theme.sh <theme>`.
-- **Fixed Danbooru sidebar** — A single **Danbooru** tab using only `remielle_dan ratio:16/9 ~rating:s ~rating:g`. Cards show original images, clicking opens the Danbooru post, and downloads go to `~/Pictures/Remielle`. No provider picker, custom tags, NSFW toggle, or other boorus.
+- **Fixed Danbooru sidebar** — A single **Danbooru** tab with a theme-aware query: Remielle uses `remielle_dan ratio:16/9 ~rating:s ~rating:g`, while Anastasya uses `anastasya_(genshin_impact) ratio:16/9 ~rating:s ~rating:g`. Cards show original images, clicking opens the Danbooru post, and downloads go to `~/Pictures/Remielle`. No provider picker, custom tags, NSFW toggle, or other boorus.
 - **Leaner build** — The AI assistant and dynamic matugen/KDE Material You theming were removed. The **screen translator** (`Super + Shift + T` and the sidebar Translator tab) remains.
 - **Static Moonlight theme** — No runtime palette generation; the same pink-led palette is used everywhere, including terminals, KDE, Firefox/NightTab, and the Quickshell shell.
 

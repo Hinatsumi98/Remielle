@@ -4,11 +4,12 @@ pragma ComponentBehavior: Bound
 import qs.modules.common
 import qs.services
 import Quickshell
+import Quickshell.Io
 import QtQuick
 
 /**
  * Minimal Danbooru client for the sidebar.
- * There is only one fixed search: remielle_dan in 16:9, safe ratings only.
+ * The fixed search follows the active theme in theme-switcher/current.
  */
 Singleton {
     id: root
@@ -16,7 +17,7 @@ Singleton {
 
     signal responseFinished()
 
-    readonly property string fixedQuery: "remielle_dan ratio:16/9 ~rating:s ~rating:g"
+    property string fixedQuery: "remielle_dan ratio:16/9 ~rating:s ~rating:g"
     readonly property string providerName: "Danbooru"
     readonly property string apiUrl: "https://danbooru.donmai.us/posts.json"
 
@@ -26,6 +27,37 @@ Singleton {
     // Browser-like User-Agents get challenged by Danbooru's Cloudflare; use a descriptive one.
     readonly property string userAgent: "Remielle/1.0 (+https://github.com/Hinatsumi98/Remielle)"
     readonly property string failMessage: Translation.tr("Couldn't load Danbooru.\nCheck your connection and try again.")
+
+    property string themeStatePath: `${Directories.state}/theme-switcher/current`
+
+    FileView {
+        id: themeStateView
+        path: root.themeStatePath
+        watchChanges: true
+        onLoaded: root.updateThemeQuery(themeStateView.text())
+        onFileChanged: reloadTimer.restart()
+    }
+
+    Timer {
+        id: reloadTimer
+        interval: 100
+        repeat: false
+        onTriggered: themeStateView.reload()
+    }
+
+    function updateThemeQuery(stateText) {
+        const theme = stateText.trim()
+        const nextQuery = theme === "anastasya"
+            ? "anastasya_(genshin_impact) ratio:16/9 ~rating:s ~rating:g"
+            : "remielle_dan ratio:16/9 ~rating:s ~rating:g"
+        if (root.fixedQuery !== nextQuery) {
+            root.fixedQuery = nextQuery
+            root.clearResponses()
+            if (!root.runningRequests) root.makeRequest(1)
+        }
+    }
+
+    Component.onCompleted: themeStateView.reload()
 
     function getWorkingImageSource(url) {
         if (url?.includes("pximg.net")) {
