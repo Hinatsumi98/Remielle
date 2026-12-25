@@ -1,0 +1,92 @@
+/* Remielle Moonlight — NightTab, Settings (about:*), Rounded Cards & Scrollbars */
+:root,
+:host {
+  --in-content-page-background: #0b0a12 !important;
+  --in-content-page-color: #efeaf2 !important;
+  --in-content-box-background: #100e18 !important;
+  --in-content-box-background-odd: #16141f !important;
+  --in-content-box-border-color: rgba(238, 159, 190, 0.20) !important;
+  --in-content-primary-button-background: #ee9fbe !important;
+  --in-content-primary-button-background-hover: #d6eeff !important;
+  --in-content-primary-button-text-color: #06243d !important;
+  --in-content-button-background: #16141f !important;
+  --in-content-button-background-hover: #1d1a28 !important;
+  --in-content-button-text-color: #efeaf2 !important;
+  --in-content-accent-color: #ee9fbe !important;
+  --in-content-accent-color-active: #ab9be0 !important;
+  --in-content-focus-outline-color: #ee9fbe !important;
+  --in-content-link-color: #ee9fbe !important;
+  --in-content-link-color-hover: #ab9be0 !important;
+  --in-content-table-background: #100e18 !important;
+  --in-content-border-color: rgba(238, 159, 190, 0.20) !important;
+  --background-color-box: #100e18 !important;
+  --background-color-canvas: #0b0a12 !important;
+  --text-color: #efeaf2 !important;
+  --newtab-background-color: #0b0a12 !important;
+  --newtab-background-color-secondary: #100e18 !important;
+  --newtab-text-primary-color: #efeaf2 !important;
+  --newtab-text-secondary-color: #c9c6d8 !important;
+  --newtab-primary-action-background: #ee9fbe !important;
+  --newtab-element-hover-color: #16141f !important;
+}
+
+@-moz-document url-prefix("about:") {
+  :root,
+  html,
+  body,
+  #categories,
+  .main-content,
+  .sticky-container {
+    background-color: #0b0a12 !important;
+    color: #efeaf2 !important;
+  }
+
+  .card,
+  .addon.card,
+  .category,
+  groupbox,
+  .dialogBox,
+  search-textbox,
+  input[type="text"],
+  input[type="search"],
+  select,
+  menulist,
+  button {
+    background-color: #100e18 !important;
+    color: #efeaf2 !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(238, 159, 190, 0.20) !important;
+    box-shadow: none !important;
+  }
+
+  .category[selected],
+  .category[current],
+  button.primary,
+  [is="moz-button"][variant="primary"] {
+    background-color: #4e2438 !important;
+    color: #ee9fbe !important;
+    border-color: rgba(238, 159, 190, 0.38) !important;
+  }
+}
+
+/* NightTab extension styling (moz-extension://) */
+@-moz-document url-prefix("moz-extension://") {
+  body {
+    background-color: #0b0a12 !important;
+    color: #efeaf2 !important;
+  }
+  .bookmark,
+  .group,
+  .search-bar,
+  .modal,
+  button,
+  input {
+    border-radius: 12px !important;
+    box-shadow: none !important;
+  }
+}
+
+* {
+  scrollbar-color: rgba(238, 159, 190, 0.32) #0b0a12;
+  scrollbar-width: thin;
+}

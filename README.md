@@ -100,6 +100,7 @@ cp dots/.local/share/color-schemes/RemielleMoonlight.colors ~/.local/share/color
 ### Keybinds
 
 - `Super + /` — Open keybind cheatsheet
+- `Super + Alt + T` — Open theme selector
 - `Super + Enter` — Terminal
 - `Super + I` — Settings app
 - `Super + Shift + T` — Translate screen content (kept)
@@ -113,6 +114,11 @@ cp dots/.local/share/color-schemes/RemielleMoonlight.colors ~/.local/share/color
   - Remielle theming is fully static: no dynamic color generation, generated theme files, or runtime palette swizzling. The palette in `Appearance.qml`, terminals, KDE, GTK, Firefox/NightTab and the shell stays consistent regardless of wallpaper.
   - Removed matugen, KDE Material You, dynamic color scripts/templates/loaders, light/dark switching UI, and related dependencies.
   - Centered and blur-enabled rules for `Remielle Settings`, `.*Welcome`, Dolphin, and terminals in `dots/.config/hypr/hyprland/rules.lua`.
+
+- **Theme Selector & Anastasya Secondary Theme**
+  - `dots/.config/theme-switcher/` bundles complete Remielle Moonlight and Anastasya Cryo theme snapshots. Press `Super + Alt + T` (or run `~/.config/theme-switcher/select.sh`) to open a fuzzel **Theme selector** listing both.
+  - Selecting a theme overwrites the active theme files: Quickshell palette/branding QML, Hyprland borders/rules, hyprlock, kitty, foot, fuzzel, starship, KDE/Konsole/Kate schemes, Kvantum, wlogout, swaylock, fastfetch config/portrait, Spicetify theme selection, Firefox/NightTab extras, and the 4K default wallpaper.
+  - It also updates the bar emblem (`bar.topLeftIcon`), refreshes the wallpaper when it was the theme default, reloads Hyprland, restarts Quickshell, and records the active theme in `~/.local/state/theme-switcher/current`. Existing terminal, Spotify, Firefox, and KDE windows may need a restart to repaint fully.
 
 - **Quickshell (`ii`) & Settings**
   - Material 3 and ANSI 16 Moonlight Whispers palette in `dots/.config/quickshell/ii/modules/common/Appearance.qml` with translucent Moonlight Rose `colLayer0Border` across bars, sidebars, dock, OSD, and popups.
@@ -140,6 +146,7 @@ cp dots/.local/share/color-schemes/RemielleMoonlight.colors ~/.local/share/color
 - **Wallpapers & Lockscreens (≥1440p)**
   - `default_wallpaper.png` (3840×2160): Remielle Dan in Moonlight Whispers composited over a midnight-veil gradient with moonlight-rose glow and a star field.
   - `remielle_moonlight_4k.png` (3840×2160): night-scene render, blur-extended to 16:9.
+  - Anastasya theme snapshot includes its 3840×2160 default wallpaper and 4K aurora wallpaper.
   - Themed `hyprlock.conf` / `colors.conf` and `dots-extra/swaylock/config`.
 
 ---

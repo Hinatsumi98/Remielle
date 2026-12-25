@@ -1,0 +1,10 @@
+[Color]
+KTextEditor Renderer::Schema=Remielle Moonlight
+
+[General]
+Config File Version=5
+Restore Window Configuration=true
+
+[MainWindow]
+MenuBar=Enabled
+ToolBarsMovable=Disabled
