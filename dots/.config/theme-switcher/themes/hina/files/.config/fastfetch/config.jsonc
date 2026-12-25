@@ -1,0 +1,169 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "kitty-direct",
+    "source": "~/.config/fastfetch/hina.png",
+    "width": 30,
+    "height": 16,
+    "preserveAspectRatio": true,
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": " ❯ ",
+    "color": {
+      "keys": "#72c7ff",
+      "title": "#c09af1",
+      "output": "#e9efff",
+      "separator": "#7d89a8"
+    },
+    "key": {
+      "width": 15
+    },
+    "bar": {
+      "width": 12,
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "border": {
+        "left": "▕",
+        "right": "▏"
+      },
+      "color": {
+        "elapsed": "auto",
+        "total": "#2e3a54",
+        "border": "#7d89a8"
+      }
+    },
+    "percent": {
+      "type": 3,
+      "ndigits": 0,
+      "color": {
+        "green": "#72c7ff",
+        "yellow": "#c09af1",
+        "red": "#ff8a9e"
+      }
+    },
+    "temp": {
+      "color": {
+        "green": "#8ee3d4",
+        "yellow": "#dec28b",
+        "red": "#ff8a9e"
+      }
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "{##72c7ff}╭───────────── ♛  {##e9efff}SORASAKI HINA · DARK{##72c7ff}  ♛ ─────────────╮{#}"
+    },
+    {
+      "type": "title",
+      "key": "│ ♛ User",
+      "color": {
+        "user": "#72c7ff",
+        "at": "#7d89a8",
+        "host": "#c09af1"
+      }
+    },
+    {
+      "type": "os",
+      "key": "│ 󰣇 OS",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "kernel",
+      "key": "│  Kernel",
+      "format": "{release}"
+    },
+    {
+      "type": "wm",
+      "key": "│  WM",
+      "format": "{pretty-name} ({protocol-name})"
+    },
+    {
+      "type": "terminal",
+      "key": "│  Term",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "shell",
+      "key": "│  Shell",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "packages",
+      "key": "│ 󰏖 Pkgs"
+    },
+    {
+      "type": "uptime",
+      "key": "│ 󰅐 Uptime"
+    },
+    {
+      "type": "custom",
+      "format": "{##14172a}├──────────────────────── {##c09af1}STAT BAR{##14172a} ─────────────────────────┤{#}"
+    },
+    {
+      "type": "cpu",
+      "key": "│  CPU",
+      "temp": true,
+      "format": "{name} ({temperature})"
+    },
+    {
+      "type": "gpu",
+      "key": "│ 󰢮 GPU",
+      "temp": true
+    },
+    {
+      "type": "cpuusage",
+      "key": "│ 󰓅 Load",
+      "percent": {
+        "type": 3,
+        "green": 40,
+        "yellow": 75
+      }
+    },
+    {
+      "type": "memory",
+      "key": "│  RAM",
+      "percent": {
+        "type": 3,
+        "green": 50,
+        "yellow": 80
+      }
+    },
+    {
+      "type": "swap",
+      "key": "│ 󰾴 Swap",
+      "percent": {
+        "type": 3,
+        "green": 40,
+        "yellow": 75
+      }
+    },
+    {
+      "type": "disk",
+      "key": "│ 󰋊 Disk /",
+      "folders": "/",
+      "percent": {
+        "type": 3,
+        "green": 60,
+        "yellow": 85
+      },
+      "format": "{size-used} / {size-total} ({size-percentage}%)"
+    },
+    {
+      "type": "custom",
+      "format": "{##72c7ff}╰───────────────────────────────────────────────────────────╯{#}"
+    },
+    {
+      "type": "colors",
+      "paddingLeft": 2,
+      "symbol": "diamond"
+    }
+  ]
+}

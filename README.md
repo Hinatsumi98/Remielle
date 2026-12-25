@@ -11,12 +11,13 @@
 ## Previews
 
 <p align="center">
-<img src=".github/assets/previews/theme-selector.jpg" alt="Remielle and Anastasya visual theme selector" width="100%" />
+<img src=".github/assets/previews/theme-selector.jpg" alt="Three-theme visual theme selector" width="100%" />
 </p>
 
 <p align="center">
 <img src=".github/assets/previews/remielle-desktop.jpg" alt="Remielle Moonlight desktop" width="49%" />
 <img src=".github/assets/previews/anastasya-desktop.jpg" alt="Anastasya Cryo desktop" width="49%" />
+<img src=".github/assets/previews/hina-desktop.jpg" alt="Sorasaki Hina Dark desktop" width="49%" />
 </p>
 
 <p align="center">
@@ -34,9 +35,10 @@
 - **Visual theme selector** — Press `Super + Alt + T` for the Quickshell **Theme selector**: each theme appears as a background card with its preview and name.
   - **✦ Remielle Moonlight** — *Moonlight Whispers* 3840×2160 background
   - **❄ Anastasya Cryo** — *Cryo Default* 3840×2160 background
+   - **♛ Sorasaki Hina** — *Dark Hina* 3840×2160 background
   - Picking a card overwrites the active theme files (Quickshell palette/branding, Hyprland, hyprlock, terminals, fuzzel, starship, KDE/Konsole/Kate, Kvantum, wlogout, swaylock, fastfetch, Spicetify, Firefox/NightTab), applies its background, updates the bar emblem, reloads Hyprland, and restarts Quickshell.
   - The active theme and wallpaper are tracked in `~/.local/state/theme-switcher/`. Direct usage: `~/.config/theme-switcher/apply-theme.sh <theme>`.
-- **Fixed Danbooru sidebar** — A single **Danbooru** tab with a theme-aware query: Remielle uses `remielle_dan ratio:16/9 ~rating:s ~rating:g`, while Anastasya uses `anastasya_(genshin_impact) ratio:16/9 ~rating:s ~rating:g`. Cards show original images, clicking opens the Danbooru post, and downloads go to `~/Pictures/Remielle`. No provider picker, custom tags, NSFW toggle, or other boorus.
+- **Fixed Danbooru sidebar** — A single **Danbooru** tab with a theme-aware query: Remielle uses `remielle_dan ratio:16/9 ~rating:s ~rating:g`, Anastasya uses `anastasya_(genshin_impact) ratio:16/9 ~rating:s ~rating:g`, and Hina uses `hina_(blue_archive) ratio:16/9 ~rating:s ~rating:g`. Cards show original images, clicking opens the Danbooru post, and downloads go to `~/Pictures/Remielle`. No provider picker, custom tags, NSFW toggle, or other boorus.
 - **Leaner build** — The AI assistant and dynamic matugen/KDE Material You theming were removed. The **screen translator** (`Super + Shift + T` and the sidebar Translator tab) remains.
 - **Static Moonlight theme** — No runtime palette generation; the same pink-led palette is used everywhere, including terminals, KDE, Firefox/NightTab, and the Quickshell shell.
 
@@ -68,7 +70,7 @@ Common subcommands:
 ./diagnose               # collect environment/version info
 ```
 
-Installed extras include KDE color schemes, Konsole/Kate themes, Fastfetch, Spicetify themes, Firefox user CSS, NightTab presets, and both theme snapshots. After install, switch themes at any time with `Super + Alt + T`.
+Installed extras include KDE color schemes, Konsole/Kate themes, Fastfetch, Spicetify themes, Firefox user CSS, NightTab presets, and all three theme snapshots. After install, switch themes at any time with `Super + Alt + T`.
 
 ## Keybinds
 
@@ -87,10 +89,10 @@ Installed extras include KDE color schemes, Konsole/Kate themes, Fastfetch, Spic
 - **Sidebar** — Fixed Danbooru tab and the kept Translator; work-safety and privacy filters remain.
 - **Terminals & shell** — Kitty, Foot, Fish, Starship, and Fastfetch with per-terminal portrait output.
 - **Apps & extras** — Dolphin/KDE dark colors, Kate highlighting, Spicetify themes, Kvantum, wlogout, Firefox `userChrome`/`userContent`, and NightTab presets.
-- **Wallpapers & lock screens** — Four bundled 4K (3840×2160) wallpapers across both themes, with matching themed `hyprlock` and `swaylock` configs.
+- **Wallpapers & lock screens** — Bundled 4K (3840×2160) default wallpapers across all three themes, with matching themed `hyprlock` and `swaylock` configs.
 
 ## Credits & License
 
 - Based on [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse`) and [Hinatsumi98/anastasya](https://github.com/Hinatsumi98/anastasya), with [Quickshell](https://quickshell.outfoxxed.me/).
-- *Zenless Zone Zero* and its characters are © HoYoverse. Wallpaper art is fan/official work sourced via [Danbooru](https://danbooru.donmai.us): Moonlight Whispers — [post #11882349](https://danbooru.donmai.us/posts/11882349); night scene — [post #11061701](https://danbooru.donmai.us/posts/11061701) by m3ru. Anastasya backgrounds — [post #12753371](https://danbooru.donmai.us/posts/12753371) by yuika_yui and [post #11974005](https://danbooru.donmai.us/posts/11974005) by xiongmao_wa; Fastfetch portrait — [post #12786019](https://danbooru.donmai.us/posts/12786019) by haru_(hoyaru_art). Artwork rights belong to their respective creators.
+- *Zenless Zone Zero* and its characters are © HoYoverse. Wallpaper art is fan/official work sourced via [Danbooru](https://danbooru.donmai.us): Moonlight Whispers — [post #11882349](https://danbooru.donmai.us/posts/11882349); night scene — [post #11061701](https://danbooru.donmai.us/posts/11061701) by m3ru. Anastasya backgrounds — [post #12753371](https://danbooru.donmai.us/posts/12753371) by yuika_yui and [post #11974005](https://danbooru.donmai.us/posts/11974005) by xiongmao_wa; Fastfetch portrait — [post #12786019](https://danbooru.donmai.us/posts/12786019) by haru_(hoyaru_art). Hina wallpaper — [post #12752269](https://danbooru.donmai.us/posts/12752269) by magaqq123. Artwork rights belong to their respective creators.
 - Licensed under **GPL-3.0** — see [LICENSE](/LICENSE).

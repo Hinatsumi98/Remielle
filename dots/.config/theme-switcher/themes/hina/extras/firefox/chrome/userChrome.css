@@ -1,0 +1,244 @@
+/* Sorasaki Hina Dark / Sorasaki Hina — Full Firefox UI Theme (Rounded, No Excess Borders) */
+:root {
+  --hina-bg: #080b18;
+  --hina-abyss: #07090f;
+  --hina-surface: #101624;
+  --hina-surface-alt: #151d2f;
+  --hina-surface-hi: #1c273d;
+  --hina-dark: #72c7ff;
+  --hina-dark-dim: rgba(114, 199, 255, 0.22);
+  --hina-dark-soft: rgba(114, 199, 255, 0.12);
+  --hina-amethyst: #c09af1;
+  --hina-fg: #e9efff;
+  --hina-muted: #7d89a8;
+
+  --lwt-accent-color: #07090f !important;
+  --lwt-accent-color-inactive: #07090f !important;
+  --lwt-text-color: #e9efff !important;
+  --toolbar-bgcolor: #080b18 !important;
+  --toolbar-color: #e9efff !important;
+  --toolbar-non-lwt-bgcolor: #080b18 !important;
+  --toolbar-non-lwt-textcolor: #e9efff !important;
+  --toolbar-field-background-color: #101624 !important;
+  --toolbar-field-focus-background-color: #151d2f !important;
+  --toolbar-field-color: #e9efff !important;
+  --toolbar-field-focus-color: #e9efff !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-focus-border-color: #72c7ff !important;
+  --toolbarbutton-hover-background: rgba(114, 199, 255, 0.12) !important;
+  --toolbarbutton-active-background: rgba(114, 199, 255, 0.22) !important;
+  --tab-selected-bgcolor: #101624 !important;
+  --tab-selected-textcolor: #72c7ff !important;
+  --tab-loading-fill: #72c7ff !important;
+  --tab-line-color: #72c7ff !important;
+  --arrowpanel-background: #101624 !important;
+  --arrowpanel-color: #e9efff !important;
+  --arrowpanel-border-color: rgba(114, 199, 255, 0.24) !important;
+  --panel-background: #101624 !important;
+  --panel-color: #e9efff !important;
+  --panel-border-color: rgba(114, 199, 255, 0.24) !important;
+  --autocomplete-popup-background: #101624 !important;
+  --autocomplete-popup-color: #e9efff !important;
+  --autocomplete-popup-highlight-background: #123a5c !important;
+  --autocomplete-popup-highlight-color: #e9efff !important;
+  --urlbar-box-bgcolor: #151d2f !important;
+  --urlbar-box-hover-bgcolor: #1c273d !important;
+  --urlbar-box-text-color: #e9efff !important;
+  --lwt-sidebar-background-color: #07090f !important;
+  --lwt-sidebar-text-color: #e9efff !important;
+  --sidebar-background-color: #07090f !important;
+  --sidebar-text-color: #e9efff !important;
+  --sidebar-border-color: transparent !important;
+  --focus-outline-color: #72c7ff !important;
+  --in-content-accent-color: #72c7ff !important;
+  --chrome-content-separator-color: rgba(114, 199, 255, 0.14) !important;
+}
+
+/* Main window, toolbars, bookmarks bar — single clean bottom border */
+#main-window,
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar {
+  background-color: var(--hina-abyss) !important;
+  color: var(--hina-fg) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#nav-bar {
+  background-color: var(--hina-bg) !important;
+}
+
+#PersonalToolbar {
+  background-color: var(--hina-bg) !important;
+  border-bottom: 1px solid var(--hina-dark-dim) !important;
+}
+
+/* Bookmark toolbar items & folders */
+toolbarbutton.bookmark-item {
+  color: var(--hina-fg) !important;
+  border-radius: 8px !important;
+  border: none !important;
+}
+
+toolbarbutton.bookmark-item:hover,
+toolbarbutton.bookmark-item[open="true"] {
+  background-color: var(--hina-dark-soft) !important;
+  color: var(--hina-dark) !important;
+}
+
+/* Tabs: rounded, no double/excess outlines */
+.tabbrowser-tab .tab-background {
+  border-radius: 10px !important;
+  margin-block: 3px !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected="true"]) {
+  background-color: var(--hina-dark-soft) !important;
+}
+
+.tabbrowser-tab[selected="true"] > .tab-stack > .tab-background {
+  background: linear-gradient(180deg, rgba(18, 58, 92, 0.65) 0%, #101624 100%) !important;
+  border: 1px solid rgba(114, 199, 255, 0.34) !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-label {
+  color: var(--hina-dark) !important;
+}
+
+.tabbrowser-tab:not([selected="true"]) .tab-label {
+  color: var(--hina-muted) !important;
+}
+
+/* URL bar & dropdown: clean rounded pill without stacked borders */
+#urlbar-background {
+  background-color: var(--hina-surface) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(114, 199, 255, 0.20) !important;
+  box-shadow: none !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar[open="true"] > #urlbar-background {
+  background-color: var(--hina-surface-alt) !important;
+  border-color: var(--hina-dark) !important;
+  box-shadow: none !important;
+}
+
+.urlbarView {
+  background-color: var(--hina-surface) !important;
+  color: var(--hina-fg) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(114, 199, 255, 0.20) !important;
+}
+
+.urlbarView-row {
+  border-radius: 8px !important;
+}
+
+.urlbarView-row[selected] {
+  background-color: #123a5c !important;
+  color: var(--hina-fg) !important;
+}
+
+/* Bookmark folder popups, context menus, app menu, panels */
+menupopup,
+menupopup > menu > menupopup,
+panel,
+panelview,
+.panel-subview-body,
+.menupopup-arrowscrollbox,
+#BMB_bookmarksPopup,
+#PlacesToolbar menuitem,
+#PlacesToolbar menu {
+  appearance: none !important;
+  -moz-appearance: none !important;
+  background-color: var(--hina-surface) !important;
+  color: var(--hina-fg) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(114, 199, 255, 0.24) !important;
+  box-shadow: none !important;
+}
+
+panelview,
+.panel-subview-body,
+.menupopup-arrowscrollbox {
+  border: none !important;
+}
+
+menuitem,
+menu,
+.subviewbutton,
+toolbarbutton.subviewbutton {
+  appearance: none !important;
+  color: var(--hina-fg) !important;
+  border-radius: 8px !important;
+  border: none !important;
+}
+
+menuitem:hover,
+menu:hover,
+menuitem[_moz-menuactive="true"],
+menu[_moz-menuactive="true"],
+.subviewbutton:hover,
+toolbarbutton.subviewbutton:hover,
+.subviewbutton[selected="true"] {
+  background-color: #123a5c !important;
+  color: var(--hina-dark) !important;
+}
+
+menuitem[disabled="true"],
+.subviewbutton[disabled="true"] {
+  color: var(--hina-muted) !important;
+}
+
+menuseparator,
+toolbarseparator,
+.PanelUI-subView toolbarseparator {
+  border-top-color: rgba(114, 199, 255, 0.14) !important;
+  border-bottom: none !important;
+}
+
+/* Sidebar, find bar, status panel */
+#sidebar-box,
+#sidebar-header,
+#sidebar {
+  background-color: var(--hina-abyss) !important;
+  color: var(--hina-fg) !important;
+  border: none !important;
+}
+
+#sidebar-splitter {
+  border: none !important;
+  background-color: rgba(114, 199, 255, 0.14) !important;
+  width: 1px !important;
+}
+
+findbar {
+  background-color: var(--hina-surface) !important;
+  color: var(--hina-fg) !important;
+  border-top: 1px solid var(--hina-dark-dim) !important;
+  border-bottom: none !important;
+}
+
+#statuspanel-label {
+  background-color: var(--hina-surface) !important;
+  color: var(--hina-dark) !important;
+  border: 1px solid var(--hina-dark-dim) !important;
+  border-radius: 8px !important;
+}
+
+.toolbarbutton-1 {
+  color: var(--hina-fg) !important;
+  border-radius: 10px !important;
+  border: none !important;
+}
+
+.toolbarbutton-1:hover {
+  background-color: var(--hina-dark-soft) !important;
+}

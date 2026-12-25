@@ -1,0 +1,183 @@
+[ColorEffects:Disabled]
+ChangeSelectionColor=
+Color=#101624
+ColorAmount=0.5
+ColorEffect=3
+ContrastAmount=0
+ContrastEffect=0
+Enable=
+IntensityAmount=0
+IntensityEffect=0
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color=#07090f
+ColorAmount=0.025
+ColorEffect=0
+ContrastAmount=0.1
+ContrastEffect=0
+Enable=true
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate=#14172a
+BackgroundNormal=#151d2f
+DecorationFocus=#72c7ff
+DecorationHover=#72c7ff
+ForegroundActive=#e9efff
+ForegroundInactive=#7d89a8
+ForegroundLink=#72c7ff
+ForegroundNegative=#ff8a9e
+ForegroundNeutral=#dec28b
+ForegroundNormal=#e9efff
+ForegroundPositive=#8ee3d4
+ForegroundVisited=#c09af1
+
+[Colors:Complementary]
+BackgroundAlternate=#080b18
+BackgroundNormal=#101624
+DecorationFocus=#72c7ff
+DecorationHover=#72c7ff
+ForegroundActive=#e9efff
+ForegroundInactive=#7d89a8
+ForegroundLink=#72c7ff
+ForegroundNegative=#ff8a9e
+ForegroundNeutral=#dec28b
+ForegroundNormal=#e9efff
+ForegroundPositive=#8ee3d4
+ForegroundVisited=#c09af1
+
+[Colors:Header]
+BackgroundAlternate=#101624
+BackgroundNormal=#101624
+DecorationFocus=#72c7ff
+DecorationHover=#72c7ff
+ForegroundActive=#e9efff
+ForegroundInactive=#7d89a8
+ForegroundLink=#72c7ff
+ForegroundNegative=#ff8a9e
+ForegroundNeutral=#dec28b
+ForegroundNormal=#e9efff
+ForegroundPositive=#8ee3d4
+ForegroundVisited=#c09af1
+
+[Colors:Header][Inactive]
+BackgroundAlternate=#101624
+BackgroundNormal=#101624
+DecorationFocus=#72c7ff
+DecorationHover=#72c7ff
+ForegroundActive=#e9efff
+ForegroundInactive=#7d89a8
+ForegroundLink=#72c7ff
+ForegroundNegative=#ff8a9e
+ForegroundNeutral=#dec28b
+ForegroundNormal=#e9efff
+ForegroundPositive=#8ee3d4
+ForegroundVisited=#c09af1
+
+[Colors:Selection]
+BackgroundAlternate=#72c7ff
+BackgroundNormal=#72c7ff
+DecorationFocus=#72c7ff
+DecorationHover=#b6c7e8
+ForegroundActive=#06243d
+ForegroundInactive=#2c628f
+ForegroundLink=#06243d
+ForegroundNegative=#7d1128
+ForegroundNeutral=#55346e
+ForegroundNormal=#06243d
+ForegroundPositive=#07332c
+ForegroundVisited=#55346e
+
+[Colors:Tooltip]
+BackgroundAlternate=#14172a
+BackgroundNormal=#101624
+DecorationFocus=#72c7ff
+DecorationHover=#72c7ff
+ForegroundActive=#e9efff
+ForegroundInactive=#7d89a8
+ForegroundLink=#72c7ff
+ForegroundNegative=#ff8a9e
+ForegroundNeutral=#dec28b
+ForegroundNormal=#e9efff
+ForegroundPositive=#8ee3d4
+ForegroundVisited=#c09af1
+
+[Colors:View]
+BackgroundAlternate=#101624
+BackgroundNormal=#080b18
+DecorationFocus=#72c7ff
+DecorationHover=#2a3b59
+ForegroundActive=#e9efff
+ForegroundInactive=#7d89a8
+ForegroundLink=#72c7ff
+ForegroundNegative=#ff8a9e
+ForegroundNeutral=#dec28b
+ForegroundNormal=#e9efff
+ForegroundPositive=#8ee3d4
+ForegroundVisited=#c09af1
+
+[Colors:Window]
+BackgroundAlternate=#14172a
+BackgroundNormal=#101624
+DecorationFocus=#72c7ff
+DecorationHover=#72c7ff
+ForegroundActive=#72c7ff
+ForegroundInactive=#7d89a8
+ForegroundLink=#72c7ff
+ForegroundNegative=#ff8a9e
+ForegroundNeutral=#dec28b
+ForegroundNormal=#e9efff
+ForegroundPositive=#8ee3d4
+ForegroundVisited=#c09af1
+
+[General]
+ColorScheme=Sorasaki HinaDark
+LastUsedCustomAccentColor=155,212,255
+XftHintStyle=hintslight
+TerminalApplication=kitty -1
+XftSubPixel=none
+fixed=JetBrainsMono Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+font=Google Sans Flex,11,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+menuFont=Google Sans Flex,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+smallestReadableFont=Google Sans Flex,9,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+toolBarFont=Google Sans Flex,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+
+[Icons]
+Theme=breeze-dark
+
+[KDE]
+widgetStyle=Darkly
+
+[KFileDialog Settings]
+Allow Expansion=false
+Automatically select filename extension=true
+Breadcrumb Navigation=true
+Decoration position=2
+LocationCombo Completionmode=5
+PathCombo Completionmode=5
+Show Bookmarks=false
+Show Full Path=false
+Show Inline Previews=true
+Show Preview=false
+Show Speedbar=true
+Show hidden files=false
+Sort by=Name
+Sort directories first=true
+Sort hidden files last=false
+Sort reversed=false
+Speedbar Width=168
+View Style=Simple
+
+[Sounds]
+Theme=freedesktop
+
+[WM]
+activeBackground=16,22,36
+activeBlend=155,212,255
+activeForeground=230,239,250
+inactiveBackground=28,39,61
+activeFont=Google Sans Flex,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+inactiveBlend=111,130,166
+inactiveForeground=176,192,217

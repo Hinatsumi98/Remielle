@@ -47,9 +47,12 @@ Singleton {
 
     function updateThemeQuery(stateText) {
         const theme = stateText.trim()
-        const nextQuery = theme === "anastasya"
-            ? "anastasya_(genshin_impact) ratio:16/9 ~rating:s ~rating:g"
-            : "remielle_dan ratio:16/9 ~rating:s ~rating:g"
+        let nextQuery = "remielle_dan ratio:16/9 ~rating:s ~rating:g"
+        if (theme === "anastasya") {
+            nextQuery = "anastasya_(genshin_impact) ratio:16/9 ~rating:s ~rating:g"
+        } else if (theme === "hina") {
+            nextQuery = "hina_(blue_archive) ratio:16/9 ~rating:s ~rating:g"
+        }
         if (root.fixedQuery !== nextQuery) {
             root.fixedQuery = nextQuery
             root.clearResponses()
