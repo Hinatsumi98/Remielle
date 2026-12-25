@@ -10,11 +10,11 @@
 
 ## Latest Features
 
-- **Theme selector with wallpaper backgrounds** — Press `Super + Alt + T` for the fuzzel **Theme selector**. Each bundled theme includes two 3840×2160 backgrounds:
-  - **✦ Remielle Moonlight** — *Moonlight Whispers* (default) and *Moonlight Night Scene*
-  - **❄ Anastasya Cryo** — *Cryo Default* and *Cryo Aurora*
-  - Picking an entry overwrites the active theme files (Quickshell palette/branding, Hyprland, hyprlock, terminals, fuzzel, starship, KDE/Konsole/Kate, Kvantum, wlogout, swaylock, fastfetch, Spicetify, Firefox/NightTab), applies the chosen wallpaper, updates the bar emblem, reloads Hyprland, and restarts Quickshell.
-  - The active theme and wallpaper are tracked in `~/.local/state/theme-switcher/`. Direct usage: `~/.config/theme-switcher/apply-theme.sh <theme> [wallpaper]`.
+- **Visual theme selector** — Press `Super + Alt + T` for the Quickshell **Theme selector**: each theme appears as a background card with its preview and name.
+  - **✦ Remielle Moonlight** — *Moonlight Whispers* 3840×2160 background
+  - **❄ Anastasya Cryo** — *Cryo Default* 3840×2160 background
+  - Picking a card overwrites the active theme files (Quickshell palette/branding, Hyprland, hyprlock, terminals, fuzzel, starship, KDE/Konsole/Kate, Kvantum, wlogout, swaylock, fastfetch, Spicetify, Firefox/NightTab), applies its background, updates the bar emblem, reloads Hyprland, and restarts Quickshell.
+  - The active theme and wallpaper are tracked in `~/.local/state/theme-switcher/`. Direct usage: `~/.config/theme-switcher/apply-theme.sh <theme>`.
 - **Fixed Danbooru sidebar** — A single **Danbooru** tab using only `remielle_dan ratio:16/9 ~rating:s ~rating:g`. Cards show original images, clicking opens the Danbooru post, and downloads go to `~/Pictures/Remielle`. No provider picker, custom tags, NSFW toggle, or other boorus.
 - **Leaner build** — The AI assistant and dynamic matugen/KDE Material You theming were removed. The **screen translator** (`Super + Shift + T` and the sidebar Translator tab) remains.
 - **Static Moonlight theme** — No runtime palette generation; the same pink-led palette is used everywhere, including terminals, KDE, Firefox/NightTab, and the Quickshell shell.
@@ -54,7 +54,7 @@ Installed extras include KDE color schemes, Konsole/Kate themes, Fastfetch, Spic
 | Keybind | Action |
 | --- | --- |
 | `Super + /` | Keybind cheatsheet |
-| `Super + Alt + T` | Theme selector (themes + wallpapers) |
+| `Super + Alt + T` | Visual theme selector |
 | `Super + Shift + T` | Translate screen content |
 | `Super + Enter` | Terminal |
 | `Super + I` | Settings app |
@@ -62,7 +62,7 @@ Installed extras include KDE color schemes, Konsole/Kate themes, Fastfetch, Spic
 ## Base Features
 
 - **Hyprland (Lua)** — Dual-tone rose-to-violet active borders, centered/blurred windows for Settings, Welcome, Dolphin, and terminals, plus custom keybind hooks in `dots/.config/hypr/custom/`.
-- **Quickshell (`ii`)** — Bar, sidebar, dock, notifications, OSD, settings, and wallpaper selector. Remielle branding uses the `remielle` emblem and custom Settings title.
+- **Quickshell (`ii`)** — Bar, sidebar, dock, notifications, OSD, settings, visual theme selector, and wallpaper selector. Remielle branding uses the `remielle` emblem and custom Settings title.
 - **Sidebar** — Fixed Danbooru tab and the kept Translator; work-safety and privacy filters remain.
 - **Terminals & shell** — Kitty, Foot, Fish, Starship, and Fastfetch with per-terminal portrait output.
 - **Apps & extras** — Dolphin/KDE dark colors, Kate highlighting, Spicetify themes, Kvantum, wlogout, Firefox `userChrome`/`userContent`, and NightTab presets.
