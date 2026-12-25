@@ -13,8 +13,10 @@ Item {
     property int sidebarPadding: 10
     anchors.fill: parent
     property bool translatorEnabled: Config.options.sidebar.translator.enable
+    property bool danbooruEnabled: Config.options.sidebar.booru.enable
     property var tabButtonList: [
-        ...(root.translatorEnabled ? [{"icon": "translate", "name": Translation.tr("Translator")}] : [])
+        ...(root.translatorEnabled ? [{"icon": "translate", "name": Translation.tr("Translator")}] : []),
+        ...(root.danbooruEnabled ? [{"icon": "bookmark_heart", "name": Translation.tr("Danbooru")}] : [])
     ]
     property int tabCount: swipeView.count
 
@@ -80,6 +82,7 @@ Item {
 
                 contentChildren: [
                     ...(root.translatorEnabled ? [translator.createObject()] : []),
+                    ...(root.danbooruEnabled ? [danbooru.createObject()] : []),
                     ...(root.tabButtonList.length === 0 ? [placeholder.createObject()] : []),
                 ]
             }
@@ -88,6 +91,10 @@ Item {
         Component {
             id: translator
             Translator {}
+        }
+        Component {
+            id: danbooru
+            Danbooru {}
         }
         Component {
             id: placeholder

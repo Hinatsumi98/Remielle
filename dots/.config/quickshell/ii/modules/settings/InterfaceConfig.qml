@@ -487,6 +487,15 @@ ContentPage {
             }
         }
 
+        ConfigSwitch {
+            buttonIcon: "image"
+            text: Translation.tr('Enable Danbooru')
+            checked: Config.options.sidebar.booru.enable
+            onCheckedChanged: {
+                Config.options.sidebar.booru.enable = checked;
+            }
+        }
+
         ContentSubsection {
             title: Translation.tr("Quick toggles")
             

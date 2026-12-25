@@ -10,7 +10,8 @@ RippleButton {
     property bool showPing: false
 
     property bool translatorEnabled: Config.options.sidebar.translator.enable
-    visible: translatorEnabled
+    property bool danbooruEnabled: Config.options.sidebar.booru.enable
+    visible: translatorEnabled || danbooruEnabled
 
     property real buttonPadding: 5
     implicitWidth: distroIcon.width + buttonPadding * 2
@@ -25,6 +26,14 @@ RippleButton {
 
     onPressed: {
         GlobalStates.sidebarLeftOpen = !GlobalStates.sidebarLeftOpen;
+    }
+
+    Connections {
+        target: Booru
+        function onResponseFinished() {
+            if (GlobalStates.sidebarLeftOpen) return;
+            root.showPing = true;
+        }
     }
 
     Connections {

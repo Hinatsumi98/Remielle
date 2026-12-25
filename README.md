@@ -14,7 +14,7 @@
 
 **Remielle** is a *Zenless Zone Zero* edition of [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse` / Quickshell), adapted from [Hinatsumi98/anastasya](https://github.com/Hinatsumi98/anastasya). It is themed after **Remielle Dan** — the S-Rank Lumiflux Anomaly Void Hunter of the Covenant of Dayat — in her dark outfit, **Moonlight Whispers**: black dress and black feathered wings with rose-gem accents, lit by moonlight rose and dusk violet.
 
-This edition is deliberately lean: **no AI assistant** and **no anime/booru features** are bundled. The screen translator is kept.
+This edition is deliberately lean: **no AI assistant** is bundled, and the Danbooru sidebar is locked to a single fixed safe-rated search (`remielle_dan ratio:16/9 ~rating:s ~rating:g`). The screen translator is kept.
 
 ### Remielle Moonlight Whispers Palette
 
@@ -118,7 +118,7 @@ cp dots/.local/share/color-schemes/RemielleMoonlight.colors ~/.local/share/color
   - Material 3 and ANSI 16 Moonlight Whispers palette in `dots/.config/quickshell/ii/modules/common/Appearance.qml` with translucent Moonlight Rose `colLayer0Border` across bars, sidebars, dock, OSD, and popups.
   - Rebranded `dots/.config/quickshell/ii/settings.qml` (**Remielle Settings**) with midnight-veil glass backdrop, `remielle-symbolic` emblem (Remielle's four-pointed star ornament), rose-to-violet divider, and rose-bordered content pane.
   - **AI assistant removed:** the sidebar AI chat, AI service/strategies, Ollama & Gemini helper scripts, AI prompts, AI keybind, and the AI/Weeb policy switches are all gone. The screen translator (`Super + Shift + T` and the sidebar Translator tab) is kept and fully functional.
-  - **Anime/booru features removed:** the Anime sidebar (Danbooru/Konachan/etc. browsing), Booru service, Konachan random-wallpaper fetches, and the "Homework" wallpaper directory entry are gone. The work-safety privacy filters remain.
+  - **Danbooru sidebar:** a single Danbooru tab showing the fixed search `remielle_dan ratio:16/9 ~rating:s ~rating:g` (safe ratings, 16:9). No provider picker, custom tag search, NSFW toggle, Konachan wallpaper fetches, or "Homework" directory; downloads go to `Pictures/Remielle`. The work-safety privacy filters remain.
 
 - **Terminals, Shell & Fastfetch**
   - `dots/.config/fastfetch/config.jsonc` and a 1024×1024 portrait at `dots/.config/fastfetch/remielle.png` (cropped from the Moonlight Whispers render).
