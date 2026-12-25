@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Theme selector — opens a fuzzel menu for the bundled themes.
+# Theme selector — opens a fuzzel menu for bundled themes and their wallpaper backgrounds.
 set -u
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 THEMES_DIR="$SCRIPT_DIR/themes"
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+CONFIG_JSON="$XDG_CONFIG_HOME/illogical-impulse/config.json"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/theme-switcher"
 STATE_FILE="$STATE_DIR/current"
 
@@ -27,12 +29,18 @@ read_field() {
     printf '%s' "$default"
 }
 
-current="remielle"
+current_theme="remielle"
 if [[ -f "$STATE_FILE" ]]; then
-    current="$(<"$STATE_FILE")"
+    saved_theme="$(<"$STATE_FILE")"
+    [[ -n "$saved_theme" ]] && current_theme="$saved_theme"
 fi
 
-declare -A label_to_id=()
+current_wallpaper=""
+if [[ -f "$CONFIG_JSON" ]] && command -v jq >/dev/null 2>&1; then
+    current_wallpaper="$(jq -r '.background.wallpaperPath // ""' "$CONFIG_JSON" 2>/dev/null || true)"
+fi
+
+declare -A label_to_key=()
 labels=()
 
 while IFS= read -r id || [[ -n "$id" ]]; do
@@ -41,12 +49,29 @@ while IFS= read -r id || [[ -n "$id" ]]; do
     [[ -f "$conf" ]] || continue
     name="$(read_field "$conf" name "$id")"
     icon="$(read_field "$conf" icon "")"
-    label="${icon:+$icon }$name"
-    if [[ "$id" == "$current" ]]; then
-        label+="  (current)"
+    wallpapers="$THEMES_DIR/$id/wallpapers.list"
+
+    if [[ -f "$wallpapers" ]]; then
+        while IFS='|' read -r wid wall_label wall_rel || [[ -n "$wid" ]]; do
+            [[ -n "$wid" ]] || continue
+            [[ "$wid" == \#* ]] && continue
+            rel="${wall_rel#./}"
+            dest="$HOME/$rel"
+            label="${icon:+$icon }$name — $wall_label"
+            if [[ "$id" == "$current_theme" && "$dest" == "$current_wallpaper" ]]; then
+                label+="  (current)"
+            fi
+            label_to_key["$label"]="$id|$wid"
+            labels+=("$label")
+        done < "$wallpapers"
+    else
+        label="${icon:+$icon }$name"
+        if [[ "$id" == "$current_theme" && "$current_wallpaper" == */quickshell/*/assets/images/default_wallpaper.png ]]; then
+            label+="  (current)"
+        fi
+        label_to_key["$label"]="$id|default"
+        labels+=("$label")
     fi
-    label_to_id["$label"]="$id"
-    labels+=("$label")
 done < "$SCRIPT_DIR/themes.list"
 
 if ((${#labels[@]} == 0)); then
@@ -54,10 +79,12 @@ if ((${#labels[@]} == 0)); then
     exit 1
 fi
 
-choice="$(printf '%s\n' "${labels[@]}" | fuzzel --dmenu --prompt="Theme selector  " --placeholder="Choose a theme" --lines="${#labels[@]}" --minimal-lines)" || exit 0
+choice="$(printf '%s\n' "${labels[@]}" | fuzzel --dmenu --prompt="Theme selector  " --placeholder="Choose a theme & wallpaper" --lines="${#labels[@]}" --minimal-lines)" || exit 0
 [[ -z "$choice" ]] && exit 0
 
-theme_id="${label_to_id[$choice]:-}"
-[[ -z "$theme_id" ]] && exit 0
+key="${label_to_key[$choice]:-}"
+[[ -z "$key" ]] && exit 0
+theme_id="${key%%|*}"
+wallpaper_id="${key#*|}"
 
-exec "$SCRIPT_DIR/apply-theme.sh" "$theme_id"
+exec "$SCRIPT_DIR/apply-theme.sh" "$theme_id" "$wallpaper_id"

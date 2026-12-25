@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Apply a bundled theme, overwriting the active configuration files.
+# Apply a bundled theme and wallpaper background, overwriting the active configuration files.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 THEMES_DIR="$SCRIPT_DIR/themes"
 THEME_ID="${1:-}"
+WALLPAPER_ID="${2:-}"
 
 if [[ -z "$THEME_ID" ]]; then
-    echo "Usage: $0 <theme-id>" >&2
+    echo "Usage: $0 <theme-id> [wallpaper-id]" >&2
     exit 2
 fi
 
@@ -26,6 +27,9 @@ CONFIG_JSON="$XDG_CONFIG_HOME/illogical-impulse/config.json"
 QS_CONFIG="${qsConfig:-ii}"
 STATE_DIR="$XDG_STATE_HOME/theme-switcher"
 STATE_FILE="$STATE_DIR/current"
+WALLPAPER_STATE_FILE="$STATE_DIR/wallpaper"
+WALLPAPERS_LIST="$THEME_ROOT/wallpapers.list"
+FALLBACK_WALLPAPER_REL=".config/quickshell/ii/assets/images/default_wallpaper.png"
 
 read_field() {
     local file="$1" key="$2" default="${3:-}"
@@ -46,6 +50,70 @@ THEME_NAME="$(read_field "$THEME_CONF" name "$THEME_ID")"
 BAR_ICON="$(read_field "$THEME_CONF" bar_icon "$THEME_ID")"
 KDE_SCHEME="$(read_field "$THEME_CONF" kde_colorscheme "")"
 SPICETIFY_THEME="$(read_field "$THEME_CONF" spicetify_theme "$THEME_ID")"
+
+DEFAULT_WALLPAPER_ID=""
+DEFAULT_WALLPAPER_LABEL=""
+DEFAULT_WALLPAPER_REL="$FALLBACK_WALLPAPER_REL"
+if [[ -f "$WALLPAPERS_LIST" ]]; then
+    while IFS='|' read -r wid wlabel wrel || [[ -n "${wid:-}" ]]; do
+        [[ -n "${wid:-}" ]] || continue
+        [[ "$wid" == \#* ]] && continue
+        if [[ "$wid" == "default" ]]; then
+            DEFAULT_WALLPAPER_ID="$wid"
+            DEFAULT_WALLPAPER_LABEL="$wlabel"
+            DEFAULT_WALLPAPER_REL="${wrel#./}"
+            break
+        fi
+    done < "$WALLPAPERS_LIST"
+fi
+
+WALLPAPER_LABEL=""
+WALLPAPER_REL=""
+if [[ -n "$WALLPAPER_ID" ]]; then
+    if [[ -f "$WALLPAPERS_LIST" ]]; then
+        found=0
+        while IFS='|' read -r wid wlabel wrel || [[ -n "${wid:-}" ]]; do
+            [[ -n "${wid:-}" ]] || continue
+            [[ "$wid" == \#* ]] && continue
+            if [[ "$wid" == "$WALLPAPER_ID" ]]; then
+                WALLPAPER_LABEL="$wlabel"
+                WALLPAPER_REL="${wrel#./}"
+                found=1
+                break
+            fi
+        done < "$WALLPAPERS_LIST"
+        if [[ "$found" -ne 1 ]]; then
+            echo "Unknown wallpaper: $WALLPAPER_ID for theme $THEME_ID" >&2
+            exit 2
+        fi
+    elif [[ "$WALLPAPER_ID" == "default" ]]; then
+        WALLPAPER_LABEL="Default wallpaper"
+        WALLPAPER_REL="$FALLBACK_WALLPAPER_REL"
+    else
+        echo "Unknown wallpaper: $WALLPAPER_ID for theme $THEME_ID" >&2
+        exit 2
+    fi
+    if [[ ! -f "$THEME_FILES/$WALLPAPER_REL" ]]; then
+        echo "Missing wallpaper asset: $THEME_FILES/$WALLPAPER_REL" >&2
+        exit 2
+    fi
+fi
+
+is_managed_wallpaper() {
+    local path="$1" list rel wid wlabel wrel
+    for list in "$THEMES_DIR"/*/wallpapers.list; do
+        [[ -f "$list" ]] || continue
+        while IFS='|' read -r wid wlabel wrel || [[ -n "${wid:-}" ]]; do
+            [[ -n "${wid:-}" ]] || continue
+            [[ "$wid" == \#* ]] && continue
+            rel="${wrel#./}"
+            if [[ "$path" == "$HOME/$rel" ]]; then
+                return 0
+            fi
+        done < "$list"
+    done
+    return 1
+}
 
 # Stop Quickshell before swapping its QML files so it cannot reload a half-written theme.
 QS_PATTERN="(^|/)qs -c ${QS_CONFIG}([[:space:]]|$)"
@@ -68,7 +136,7 @@ restart_qs() {
 }
 trap restart_qs EXIT
 
-# Overwrite the active theme files (configs, palettes, assets).
+# Overwrite the active theme files (configs, palettes, wallpapers, assets).
 while IFS= read -r -d '' rel; do
     rel="${rel#./}"
     dest="$HOME/$rel"
@@ -94,7 +162,9 @@ if [[ -f "$THEME_ROOT/extras/firefox/nighttab.json" ]]; then
     cp -f -- "$THEME_ROOT/extras/firefox/nighttab.json" "$nighttab_dir/$THEME_ID.json"
 fi
 
-# Switch the shell's top-left emblem and refresh the wallpaper if it was the theme default.
+# Switch the shell's top-left emblem and apply the selected wallpaper background.
+ACTIVE_WALLPAPER_ID=""
+ACTIVE_WALLPAPER_REL=""
 if [[ -f "$CONFIG_JSON" ]] && command -v jq >/dev/null 2>&1; then
     tmp_json="$(mktemp "$CONFIG_JSON.XXXXXX")"
     if jq --arg icon "$BAR_ICON" '.bar.topLeftIcon = $icon' "$CONFIG_JSON" > "$tmp_json"; then
@@ -104,10 +174,30 @@ if [[ -f "$CONFIG_JSON" ]] && command -v jq >/dev/null 2>&1; then
     fi
 
     wallpaper_path="$(jq -r '.background.wallpaperPath // ""' "$CONFIG_JSON" 2>/dev/null || true)"
-    default_wallpaper="$XDG_CONFIG_HOME/quickshell/$QS_CONFIG/assets/images/default_wallpaper.png"
-    switchwall="$XDG_CONFIG_HOME/quickshell/$QS_CONFIG/scripts/colors/switchwall.sh"
-    if [[ -f "$switchwall" ]] && [[ -z "$wallpaper_path" || "$wallpaper_path" == "$default_wallpaper" || "$wallpaper_path" == */quickshell/*/assets/images/default_wallpaper.png ]]; then
-        bash "$switchwall" "$default_wallpaper" >/dev/null 2>&1 || true
+    target_wallpaper=""
+    if [[ -n "$WALLPAPER_ID" && -n "$WALLPAPER_REL" ]]; then
+        target_wallpaper="$HOME/$WALLPAPER_REL"
+        ACTIVE_WALLPAPER_ID="$WALLPAPER_ID"
+        ACTIVE_WALLPAPER_REL="$WALLPAPER_REL"
+    elif [[ -z "$wallpaper_path" ]] || is_managed_wallpaper "$wallpaper_path" || [[ "$wallpaper_path" == */quickshell/*/assets/images/default_wallpaper.png ]]; then
+        target_wallpaper="$HOME/$DEFAULT_WALLPAPER_REL"
+        ACTIVE_WALLPAPER_ID="$DEFAULT_WALLPAPER_ID"
+        ACTIVE_WALLPAPER_REL="$DEFAULT_WALLPAPER_REL"
+        WALLPAPER_LABEL="$DEFAULT_WALLPAPER_LABEL"
+    fi
+
+    if [[ -n "$target_wallpaper" ]]; then
+        switchwall="$XDG_CONFIG_HOME/quickshell/$QS_CONFIG/scripts/colors/switchwall.sh"
+        if [[ -f "$switchwall" ]]; then
+            bash "$switchwall" "$target_wallpaper" >/dev/null 2>&1 || true
+        else
+            tmp_json="$(mktemp "$CONFIG_JSON.XXXXXX")"
+            if jq --arg path "$target_wallpaper" '.background.wallpaperPath = $path | .background.thumbnailPath = ""' "$CONFIG_JSON" > "$tmp_json"; then
+                mv -f -- "$tmp_json" "$CONFIG_JSON"
+            else
+                rm -f -- "$tmp_json"
+            fi
+        fi
     fi
 fi
 
@@ -140,12 +230,21 @@ fi
 
 mkdir -p "$STATE_DIR"
 printf '%s\n' "$THEME_ID" > "$STATE_FILE"
+if [[ -n "$ACTIVE_WALLPAPER_ID" ]]; then
+    printf '%s\n' "$ACTIVE_WALLPAPER_ID" > "$WALLPAPER_STATE_FILE"
+else
+    rm -f -- "$WALLPAPER_STATE_FILE"
+fi
 
 restart_qs
 
 if command -v notify-send >/dev/null 2>&1; then
     (
         sleep 0.7
-        notify-send -a "Theme selector" "Theme applied: $THEME_NAME" "Theme files overwritten. Restart open apps to refresh every surface." >/dev/null 2>&1 || true
+        if [[ -n "$WALLPAPER_LABEL" ]]; then
+            notify-send -a "Theme selector" "Theme applied: $THEME_NAME" "Wallpaper: $WALLPAPER_LABEL. Restart open apps to refresh every surface." >/dev/null 2>&1 || true
+        else
+            notify-send -a "Theme selector" "Theme applied: $THEME_NAME" "Theme files overwritten. Restart open apps to refresh every surface." >/dev/null 2>&1 || true
+        fi
     ) &
 fi
