@@ -2,6 +2,7 @@ pragma Singleton
 pragma ComponentBehavior: Bound
 
 import qs.modules.common
+import qs.modules.common.functions
 import qs.services
 import Quickshell
 import Quickshell.Io
@@ -44,7 +45,7 @@ Singleton {
     readonly property string userAgent: "Remielle/1.0 (+https://github.com/Hinatsumi98/Remielle)"
     readonly property string failMessage: Translation.tr("Couldn't load Danbooru.\nCheck your connection and try again.")
 
-    property string booruExtraTagsPath: `${Directories.home}/.local/state/remielle/booru-extra-tags`
+    property string booruExtraTagsPath: FileUtils.trimFileProtocol(`${Directories.home}/.local/state/remielle/booru-extra-tags`)
 
     IpcHandler {
         target: "booru"
@@ -90,7 +91,7 @@ Singleton {
     }
 
     function persistExtraTags(text) {
-        const stateDir = `${Directories.home}/.local/state/remielle`;
+        const stateDir = FileUtils.trimFileProtocol(`${Directories.home}/.local/state/remielle`);
         const command = `mkdir -p '${StringUtils.shellSingleQuoteEscape(stateDir)}' && printf '%s' '${StringUtils.shellSingleQuoteEscape(text)}' > '${StringUtils.shellSingleQuoteEscape(root.booruExtraTagsPath)}'`;
         Quickshell.execDetached(["bash", "-c", command]);
     }
