@@ -261,6 +261,12 @@ fi
 
 mkdir -p "$STATE_DIR"
 printf '%s\n' "$THEME_ID" > "$STATE_FILE"
+case "$THEME_ID" in
+    anastasya) BOORU_QUERY="anastasya_(genshin_impact) ratio:16/9 ~rating:s ~rating:g";;
+    hina) BOORU_QUERY="hina_(blue_archive) ratio:16/9 ~rating:s ~rating:g";;
+    *) BOORU_QUERY="remielle_dan ratio:16/9 ~rating:s ~rating:g";;
+esac
+printf '%s\n' "$BOORU_QUERY" > "$STATE_DIR/booru-query"
 # Final synchronization after state/wallpaper updates: reapply both character quotes.
 apply_desktop_quote
 if [[ -f "$THEME_ROOT/extras/firefox/nighttab.json" ]]; then
@@ -284,6 +290,12 @@ else
 fi
 
 restart_qs
+
+# Refresh the sidebar Booru service after state changes and Quickshell restarts.
+(
+    sleep 1.0
+    qs -c "$QS_CONFIG" ipc call booru refresh >/dev/null 2>&1 || true
+) &
 
 # Quickshell can reload its adapter after restart; rewrite the quote once more after restart settles.
 if [[ -n "$DESKTOP_QUOTE" ]]; then

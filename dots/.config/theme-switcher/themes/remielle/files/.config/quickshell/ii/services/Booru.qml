@@ -28,7 +28,40 @@ Singleton {
     readonly property string userAgent: "Remielle/1.0 (+https://github.com/Hinatsumi98/Remielle)"
     readonly property string failMessage: Translation.tr("Couldn't load Danbooru.\nCheck your connection and try again.")
 
-    property string themeStatePath: `${Directories.state}/theme-switcher/current`
+    property string themeStatePath: `${Directories.home}/.local/state/theme-switcher/current`
+    property string booruQueryPath: `${Directories.home}/.local/state/theme-switcher/booru-query`
+
+    IpcHandler {
+        target: "booru"
+        function refresh(): void {
+            themeStateView.reload()
+            booruQueryView.reload()
+            clearResponses()
+            makeRequest(1)
+        }
+    }
+
+    FileView {
+        id: booruQueryView
+        path: root.booruQueryPath
+        watchChanges: true
+        onLoaded: {
+            const query = booruQueryView.text().trim()
+            if (query.length > 0) {
+                root.fixedQuery = query
+                root.clearResponses()
+                if (!root.runningRequests) root.makeRequest(1)
+            }
+        }
+        onFileChanged: booruReloadTimer.restart()
+    }
+
+    Timer {
+        id: booruReloadTimer
+        interval: 100
+        repeat: false
+        onTriggered: booruQueryView.reload()
+    }
 
     FileView {
         id: themeStateView
@@ -62,6 +95,13 @@ Singleton {
 
     Component.onCompleted: themeStateView.reload()
 
+    Connections {
+        target: Config
+        function onReadyChanged() {
+            if (Config.ready) themeStateView.reload()
+        }
+    }
+
     function getWorkingImageSource(url) {
         if (url?.includes("pximg.net")) {
             return `https://www.pixiv.net/en/artworks/${url.substring(url.lastIndexOf("/") + 1).replace(/_p\d+\.(png|jpg|jpeg|gif)$/, "")}`;
@@ -74,6 +114,8 @@ Singleton {
     }
 
     function reload() {
+        themeStateView.reload()
+        booruQueryView.reload()
         if (root.runningRequests > 0) return;
         root.clearResponses();
         root.makeRequest(1);
@@ -81,7 +123,17 @@ Singleton {
 
     function constructRequestUrl(page = 1) {
         const limit = Config.options?.sidebar?.booru?.limit ?? 20;
-        return `${root.apiUrl}?tags=${encodeURIComponent(root.fixedQuery)}&limit=${limit}&page=${page}`;
+        let query = booruQueryView.text().trim()
+        if (query.length === 0) {
+            const theme = themeStateView.text().trim()
+            query = "remielle_dan ratio:16/9 ~rating:s ~rating:g"
+        if (theme === "anastasya") {
+            query = "anastasya_(genshin_impact) ratio:16/9 ~rating:s ~rating:g"
+        } else if (theme === "hina") {
+            query = "hina_(blue_archive) ratio:16/9 ~rating:s ~rating:g"
+        }
+        root.fixedQuery = query
+        return `${root.apiUrl}?tags=${encodeURIComponent(query)}&limit=${limit}&page=${page}`;
     }
 
     function makeRequest(page = 1) {
