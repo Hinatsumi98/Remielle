@@ -22,7 +22,7 @@ Item {
     property string downloadPath: Directories.booruDownloads
 
     function commitExtraTags() {
-        Booru.setExtraTagsText(extraInput.text);
+        Booru.setExtraTagsText(extraInput.text, true);
         suggestionTimer.stop();
         Booru.clearTagSuggestions();
         extraInput.focus = false;

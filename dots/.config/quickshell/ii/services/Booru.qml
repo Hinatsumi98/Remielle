@@ -34,6 +34,7 @@ Singleton {
     property var responses: []
     property int runningRequests: 0
     property int pendingPage: 0
+    property int requestGeneration: 0
 
     property var tagSuggestions: []
     property bool loadingTagSuggestions: false
@@ -94,23 +95,29 @@ Singleton {
         Quickshell.execDetached(["bash", "-c", command]);
     }
 
-    function acceptExtraTagsText(text, persist = true) {
+    function searchFromFirstPage() {
+        root.requestGeneration++;
+        root.runningRequests = 0;
+        root.clearResponses();
+        root.pendingPage = 1;
+        root.dispatchPendingRequest();
+    }
+
+    function acceptExtraTagsText(text, persist = true, forceSearch = false) {
         const nextTags = root.parseTags(text);
         const changed = nextTags.join(" ") !== root.extraTags.join(" ");
         root.extraTags = nextTags;
         root.extraTagsReady = true;
         if (persist) root.persistExtraTags(nextTags.join(" "));
-        if (changed && root.queryReady) {
-            root.clearResponses();
-            root.pendingPage = 1;
-            root.dispatchPendingRequest();
+        if ((changed || forceSearch) && root.queryReady) {
+            root.searchFromFirstPage();
         } else {
             root.dispatchPendingRequest();
         }
     }
 
-    function setExtraTagsText(text) {
-        root.acceptExtraTagsText(text, true);
+    function setExtraTagsText(text, forceSearch = false) {
+        root.acceptExtraTagsText(text, true, forceSearch);
     }
 
     function addExtraTag(tag) {
@@ -219,10 +226,12 @@ Singleton {
     }
 
     function reload() {
-        root.clearResponses()
-        root.extraTagsReady = false
-        root.pendingPage = 1
-        booruExtraTagsView.reload()
+        root.requestGeneration++;
+        root.runningRequests = 0;
+        root.clearResponses();
+        root.extraTagsReady = false;
+        root.pendingPage = 1;
+        booruExtraTagsView.reload();
     }
 
     function constructRequestUrl(page = 1) {
@@ -244,6 +253,7 @@ Singleton {
         const url = root.constructRequestUrl(page);
         console.log("[Booru] Making request to " + url);
 
+        const generation = root.requestGeneration;
         const newResponse = root.booruResponseDataComponent.createObject(null, {
             "page": page,
             "images": [],
@@ -254,6 +264,7 @@ Singleton {
         xhr.open("GET", url);
         xhr.onreadystatechange = function() {
             if (xhr.readyState !== XMLHttpRequest.DONE) return;
+            if (generation !== root.requestGeneration) return;
 
             if (xhr.status === 200) {
                 try {
@@ -309,6 +320,7 @@ Singleton {
         try {
             xhr.send();
         } catch (error) {
+            if (generation !== root.requestGeneration) return;
             console.log("[Booru] Request failed: " + error);
             root.runningRequests = Math.max(0, root.runningRequests - 1);
             newResponse.message = root.failMessage;
