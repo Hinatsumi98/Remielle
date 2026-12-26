@@ -28,16 +28,14 @@ Singleton {
     readonly property string userAgent: "Remielle/1.0 (+https://github.com/Hinatsumi98/Remielle)"
     readonly property string failMessage: Translation.tr("Couldn't load Danbooru.\nCheck your connection and try again.")
 
-    property string themeStatePath: `${Directories.home}/.local/state/theme-switcher/current`
     property string booruQueryPath: `${Directories.home}/.local/state/theme-switcher/booru-query`
+    property bool queryReady: false
+    property int pendingPage: 0
 
     IpcHandler {
         target: "booru"
         function refresh(): void {
-            themeStateView.reload()
-            booruQueryView.reload()
-            clearResponses()
-            makeRequest(1)
+            root.reload()
         }
     }
 
@@ -45,61 +43,39 @@ Singleton {
         id: booruQueryView
         path: root.booruQueryPath
         watchChanges: true
-        onLoaded: {
-            const query = booruQueryView.text().trim()
-            if (query.length > 0) {
-                root.fixedQuery = query
-                root.clearResponses()
-                if (!root.runningRequests) root.makeRequest(1)
+        onLoaded: root.acceptQuery(booruQueryView.text())
+        onFileChanged: queryReloadTimer.restart()
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound) {
+                root.acceptQuery("remielle_dan ratio:16/9 ~rating:s ~rating:g")
             }
         }
-        onFileChanged: booruReloadTimer.restart()
     }
 
     Timer {
-        id: booruReloadTimer
+        id: queryReloadTimer
         interval: 100
         repeat: false
         onTriggered: booruQueryView.reload()
     }
 
-    FileView {
-        id: themeStateView
-        path: root.themeStatePath
-        watchChanges: true
-        onLoaded: root.updateThemeQuery(themeStateView.text())
-        onFileChanged: reloadTimer.restart()
+    Component.onCompleted: root.reload()
+
+    function acceptQuery(queryText) {
+        const query = queryText.trim()
+        if (query.length === 0) return
+        const changed = root.fixedQuery !== query
+        root.fixedQuery = query
+        root.queryReady = true
+        if (changed) root.clearResponses()
+        root.dispatchPendingRequest()
     }
 
-    Timer {
-        id: reloadTimer
-        interval: 100
-        repeat: false
-        onTriggered: themeStateView.reload()
-    }
-
-    function updateThemeQuery(stateText) {
-        const theme = stateText.trim()
-        let nextQuery = "remielle_dan ratio:16/9 ~rating:s ~rating:g"
-        if (theme === "anastasya") {
-            nextQuery = "anastasya_(genshin_impact) ratio:16/9 ~rating:s ~rating:g"
-        } else if (theme === "hina") {
-            nextQuery = "hina_(blue_archive) ratio:16/9 ~rating:s ~rating:g"
-        }
-        if (root.fixedQuery !== nextQuery) {
-            root.fixedQuery = nextQuery
-            root.clearResponses()
-            if (!root.runningRequests) root.makeRequest(1)
-        }
-    }
-
-    Component.onCompleted: themeStateView.reload()
-
-    Connections {
-        target: Config
-        function onReadyChanged() {
-            if (Config.ready) themeStateView.reload()
-        }
+    function dispatchPendingRequest() {
+        if (!root.queryReady || root.pendingPage <= 0 || root.runningRequests > 0) return
+        const page = root.pendingPage
+        root.pendingPage = 0
+        root.makeRequest(page)
     }
 
     function getWorkingImageSource(url) {
@@ -114,30 +90,27 @@ Singleton {
     }
 
     function reload() {
-        themeStateView.reload()
+        root.clearResponses()
+        root.queryReady = false
+        root.pendingPage = 1
         booruQueryView.reload()
-        if (root.runningRequests > 0) return;
-        root.clearResponses();
-        root.makeRequest(1);
     }
 
     function constructRequestUrl(page = 1) {
         const limit = Config.options?.sidebar?.booru?.limit ?? 20;
-        let query = booruQueryView.text().trim()
-        if (query.length === 0) {
-            const theme = themeStateView.text().trim()
-            query = "remielle_dan ratio:16/9 ~rating:s ~rating:g"
-        if (theme === "anastasya") {
-            query = "anastasya_(genshin_impact) ratio:16/9 ~rating:s ~rating:g"
-        } else if (theme === "hina") {
-            query = "hina_(blue_archive) ratio:16/9 ~rating:s ~rating:g"
-        }
-        root.fixedQuery = query
-        return `${root.apiUrl}?tags=${encodeURIComponent(query)}&limit=${limit}&page=${page}`;
+        return `${root.apiUrl}?tags=${encodeURIComponent(root.fixedQuery)}&limit=${limit}&page=${page}`;
     }
 
     function makeRequest(page = 1) {
-        if (root.runningRequests > 0) return;
+        if (!root.queryReady) {
+            root.pendingPage = page
+            booruQueryView.reload()
+            return
+        }
+        if (root.runningRequests > 0) {
+            root.pendingPage = page
+            return
+        }
 
         const url = root.constructRequestUrl(page);
         console.log("[Booru] Making request to " + url);
@@ -193,6 +166,7 @@ Singleton {
             root.runningRequests = Math.max(0, root.runningRequests - 1);
             root.responses = [...root.responses, newResponse];
             root.responseFinished();
+            root.dispatchPendingRequest();
         };
 
         try {
@@ -211,6 +185,7 @@ Singleton {
             newResponse.message = root.failMessage;
             root.responses = [...root.responses, newResponse];
             root.responseFinished();
+            root.dispatchPendingRequest();
         }
     }
 }
