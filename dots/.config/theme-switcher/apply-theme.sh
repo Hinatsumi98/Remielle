@@ -175,14 +175,19 @@ if [[ -f "$THEME_ROOT/extras/firefox/nighttab.json" ]]; then
 fi
 
 # Apply the character quote to the Quickshell desktop clock widget.
-if [[ -n "$DESKTOP_QUOTE" && -f "$CONFIG_JSON" ]]; then
+# Write this after theme files are copied and again near restart so Quickshell
+# cannot retain a stale quote from the previous theme snapshot.
+apply_desktop_quote() {
+    [[ -n "$DESKTOP_QUOTE" && -f "$CONFIG_JSON" ]] || return 0
+    local tmp_quote
     tmp_quote="$(mktemp "$CONFIG_JSON.XXXXXX")"
     if jq --arg quote "$DESKTOP_QUOTE" '.background.widgets.clock.quote.enable = true | .background.widgets.clock.quote.text = $quote' "$CONFIG_JSON" > "$tmp_quote"; then
         mv -f -- "$tmp_quote" "$CONFIG_JSON"
     else
         rm -f -- "$tmp_quote"
     fi
-fi
+}
+apply_desktop_quote
 
 # Switch the shell's top-left emblem and apply the selected wallpaper background.
 ACTIVE_WALLPAPER_ID=""
@@ -256,6 +261,22 @@ fi
 
 mkdir -p "$STATE_DIR"
 printf '%s\n' "$THEME_ID" > "$STATE_FILE"
+# Final synchronization after state/wallpaper updates: reapply both character quotes.
+apply_desktop_quote
+if [[ -f "$THEME_ROOT/extras/firefox/nighttab.json" ]]; then
+    NIGHTTAB_QUOTE="$(read_field "$THEME_CONF" nighttab_quote "")"
+    nighttab_dir="$XDG_CONFIG_HOME/illogical-impulse/nighttab"
+    mkdir -p "$nighttab_dir"
+    nighttab_file="$nighttab_dir/$THEME_ID.json"
+    if [[ -n "$NIGHTTAB_QUOTE" && -f "$nighttab_file" ]]; then
+        tmp_nighttab="$(mktemp "$nighttab_dir/nighttab.XXXXXX")"
+        if jq --arg name "$THEME_NAME" --arg custom "$NIGHTTAB_QUOTE" '.state.header.greeting.name = $name | .state.header.greeting.custom = $custom' "$nighttab_file" > "$tmp_nighttab"; then
+            mv -f -- "$tmp_nighttab" "$nighttab_file"
+        else
+            rm -f -- "$tmp_nighttab"
+        fi
+    fi
+fi
 if [[ -n "$ACTIVE_WALLPAPER_ID" ]]; then
     printf '%s\n' "$ACTIVE_WALLPAPER_ID" > "$WALLPAPER_STATE_FILE"
 else
@@ -263,6 +284,19 @@ else
 fi
 
 restart_qs
+
+# Quickshell can reload its adapter after restart; rewrite the quote once more after restart settles.
+if [[ -n "$DESKTOP_QUOTE" ]]; then
+    (
+        sleep 1.2
+        tmp_quote="$(mktemp "$CONFIG_JSON.XXXXXX")"
+        if jq --arg quote "$DESKTOP_QUOTE" '.background.widgets.clock.quote.enable = true | .background.widgets.clock.quote.text = $quote' "$CONFIG_JSON" > "$tmp_quote"; then
+            mv -f -- "$tmp_quote" "$CONFIG_JSON"
+        else
+            rm -f -- "$tmp_quote"
+        fi
+    ) &
+fi
 
 if command -v notify-send >/dev/null 2>&1; then
     (
