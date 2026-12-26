@@ -75,6 +75,23 @@ Button {
         Hyprland.dispatch("hl.config({cursor = {no_warps = false}})");
     }
 
+    function setAsBackground() {
+        if (!root.fullUrl || root.fullUrl.length === 0) return;
+        root.showActions = false;
+        const targetDir = root.downloadPath;
+        const targetPath = `${targetDir}/${root.fileName}`;
+        const userAgent = Booru.userAgent;
+        const userAgentHeader = userAgent ? ` -H 'User-Agent: ${StringUtils.shellSingleQuoteEscape(userAgent)}'` : "";
+        const switchwall = Directories.wallpaperSwitchScriptPath;
+        const script = [
+            `mkdir -p '${StringUtils.shellSingleQuoteEscape(targetDir)}'`,
+            `curl -fsSL '${StringUtils.shellSingleQuoteEscape(root.fullUrl)}'${userAgentHeader} -o '${StringUtils.shellSingleQuoteEscape(targetPath)}'`,
+            `bash '${StringUtils.shellSingleQuoteEscape(switchwall)}' --image '${StringUtils.shellSingleQuoteEscape(targetPath)}'`,
+            `notify-send -a 'Shell' '${StringUtils.shellSingleQuoteEscape(Translation.tr("Background updated"))}' '${StringUtils.shellSingleQuoteEscape(root.fileName)}'`
+        ].join(" && ");
+        Quickshell.execDetached(["bash", "-c", script]);
+    }
+
     StyledToolTip {
         text: `${StringUtils.wordWrap(root.imageData?.tags ?? "", root.maxTagStringLineLength)}`
     }
@@ -111,6 +128,13 @@ Button {
                     height: root.rowHeight
                     radius: imageRadius
                 }
+            }
+        }
+
+        TapHandler {
+            acceptedButtons: Qt.RightButton
+            onTapped: {
+                root.showActions = true;
             }
         }
 
@@ -191,6 +215,13 @@ Button {
                             buttonText: Translation.tr("Open Danbooru post")
                             enabled: root.postUrl.length > 0
                             onClicked: root.openPost()
+                        }
+                        MenuButton {
+                            id: setBackgroundButton
+                            Layout.fillWidth: true
+                            enabled: root.fullUrl.length > 0
+                            buttonText: Translation.tr("Set as background")
+                            onClicked: root.setAsBackground()
                         }
                         MenuButton {
                             id: downloadButton

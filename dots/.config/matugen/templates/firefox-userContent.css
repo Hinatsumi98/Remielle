@@ -1,0 +1,92 @@
+/* Remielle Moonlight — NightTab, Settings (about:*), Rounded Cards & Scrollbars */
+:root,
+:host {
+  --in-content-page-background: {{ colors.background.default.hex }} !important;
+  --in-content-page-color: {{ colors.on_background.default.hex }} !important;
+  --in-content-box-background: {{ colors.surface_container_low.default.hex }} !important;
+  --in-content-box-background-odd: {{ colors.surface_container.default.hex }} !important;
+  --in-content-box-border-color: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.20) !important;
+  --in-content-primary-button-background: {{ colors.surface_tint.default.hex }} !important;
+  --in-content-primary-button-background-hover: {{ colors.on_primary_container.default.hex }} !important;
+  --in-content-primary-button-text-color: {{ colors.on_primary.default.hex }} !important;
+  --in-content-button-background: {{ colors.surface_container.default.hex }} !important;
+  --in-content-button-background-hover: {{ colors.surface_container_high.default.hex }} !important;
+  --in-content-button-text-color: {{ colors.on_background.default.hex }} !important;
+  --in-content-accent-color: {{ colors.surface_tint.default.hex }} !important;
+  --in-content-accent-color-active: {{ colors.tertiary.default.hex }} !important;
+  --in-content-focus-outline-color: {{ colors.surface_tint.default.hex }} !important;
+  --in-content-link-color: {{ colors.surface_tint.default.hex }} !important;
+  --in-content-link-color-hover: {{ colors.tertiary.default.hex }} !important;
+  --in-content-table-background: {{ colors.surface_container_low.default.hex }} !important;
+  --in-content-border-color: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.20) !important;
+  --background-color-box: {{ colors.surface_container_low.default.hex }} !important;
+  --background-color-canvas: {{ colors.background.default.hex }} !important;
+  --text-color: {{ colors.on_background.default.hex }} !important;
+  --newtab-background-color: {{ colors.background.default.hex }} !important;
+  --newtab-background-color-secondary: {{ colors.surface_container_low.default.hex }} !important;
+  --newtab-text-primary-color: {{ colors.on_background.default.hex }} !important;
+  --newtab-text-secondary-color: {{ colors.secondary.default.hex }} !important;
+  --newtab-primary-action-background: {{ colors.surface_tint.default.hex }} !important;
+  --newtab-element-hover-color: {{ colors.surface_container.default.hex }} !important;
+}
+
+@-moz-document url-prefix("about:") {
+  :root,
+  html,
+  body,
+  #categories,
+  .main-content,
+  .sticky-container {
+    background-color: {{ colors.background.default.hex }} !important;
+    color: {{ colors.on_background.default.hex }} !important;
+  }
+
+  .card,
+  .addon.card,
+  .category,
+  groupbox,
+  .dialogBox,
+  search-textbox,
+  input[type="text"],
+  input[type="search"],
+  select,
+  menulist,
+  button {
+    background-color: {{ colors.surface_container_low.default.hex }} !important;
+    color: {{ colors.on_background.default.hex }} !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.20) !important;
+    box-shadow: none !important;
+  }
+
+  .category[selected],
+  .category[current],
+  button.primary,
+  [is="moz-button"][variant="primary"] {
+    background-color: {{ colors.primary_container.default.hex }} !important;
+    color: {{ colors.surface_tint.default.hex }} !important;
+    border-color: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.38) !important;
+  }
+}
+
+/* NightTab extension styling (moz-extension://) */
+@-moz-document url-prefix("moz-extension://") {
+  body {
+    background-color: {{ colors.background.default.hex }} !important;
+    color: {{ colors.on_background.default.hex }} !important;
+  }
+  .bookmark,
+  .group,
+  .search-bar,
+  .modal,
+  button,
+  input {
+    border-radius: 12px !important;
+    box-shadow: none !important;
+  }
+}
+
+* {
+  scrollbar-color: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.32) {{ colors.background.default.hex }};
+  scrollbar-width: thin;
+}

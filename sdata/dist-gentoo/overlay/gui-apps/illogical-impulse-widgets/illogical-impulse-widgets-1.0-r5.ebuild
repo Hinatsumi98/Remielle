@@ -15,6 +15,7 @@ RDEPEND="
 	dev-libs/glib
 	media-gfx/imagemagick
 	media-gfx/chafa
+	x11-misc/matugen
 	gui-apps/hyprlock
 	gui-apps/hyprpicker
 	media-sound/songrec

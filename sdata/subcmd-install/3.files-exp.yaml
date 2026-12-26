@@ -16,9 +16,6 @@ patterns:
   - from: "dots/.config/quickshell/ii"
     to: "$XDG_CONFIG_HOME/quickshell/ii"
     mode: "sync"
-  - from: "dots/.config/theme-switcher"
-    to: "$XDG_CONFIG_HOME/theme-switcher"
-    mode: "sync"
   # Conditionally install these files
   - from: "dots/.config/fish"
     to: "$XDG_CONFIG_HOME/fish"
@@ -71,6 +68,9 @@ patterns:
   # MISC config directories (other .config directories)
   - from: "dots/.config/fuzzel"
     to: "$XDG_CONFIG_HOME/fuzzel"
+    mode: "sync"
+  - from: "dots/.config/matugen"
+    to: "$XDG_CONFIG_HOME/matugen"
     mode: "sync"
   - from: "dots/.config/Kvantum"
     to: "$XDG_CONFIG_HOME/Kvantum"

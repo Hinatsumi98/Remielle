@@ -21,7 +21,6 @@ import qs.modules.ii.cheatsheet
 import qs.modules.ii.onScreenKeyboard
 import qs.modules.ii.overlay
 import qs.modules.ii.screenTranslator
-import qs.modules.ii.themeSelector
 import qs.modules.ii.wallpaperSelector
 
 Scope {
@@ -43,6 +42,5 @@ Scope {
     PanelLoader { component: OnScreenKeyboard {} }
     PanelLoader { component: Overlay {} }
     PanelLoader { component: ScreenTranslator {} }
-    PanelLoader { component: ThemeSelector {} }
     PanelLoader { component: WallpaperSelector {} }
 }

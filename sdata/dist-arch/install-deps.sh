@@ -17,7 +17,6 @@ remove_deprecated_dependencies(){
   local list=()
   list+=(illogical-impulse-{microtex,pymyc-aur,oneui4-icons-git})
   list+=(hyprland-qtutils)
-  list+=(matugen matugen-bin)
   for i in ${list[@]};do try sudo pacman --noconfirm -Rdd $i;done
 }
 # NOTE: `implicitize_old_dependencies()` was for the old days when we just switch from dependencies.conf to local PKGBUILDs.
@@ -105,6 +104,7 @@ install_remielle_terminal_deps(){
   local -a pkgs=()
   command -v fastfetch >/dev/null 2>&1 || pkgs+=(fastfetch)
   command -v chafa >/dev/null 2>&1 || pkgs+=(chafa)
+  command -v matugen >/dev/null 2>&1 || pkgs+=(matugen)
   command -v magick >/dev/null 2>&1 || pkgs+=(imagemagick)
   command -v kate >/dev/null 2>&1 || pkgs+=(kate)
   command -v spicetify >/dev/null 2>&1 || pkgs+=(spicetify-cli)

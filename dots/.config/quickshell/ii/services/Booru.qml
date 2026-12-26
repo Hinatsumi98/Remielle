@@ -9,7 +9,8 @@ import QtQuick
 
 /**
  * Minimal Danbooru client for the sidebar.
- * The fixed search follows the active theme in theme-switcher/current.
+ * ratio:16/9 ~rating:g ~rating:s are always fixed; the user may add any
+ * additional Danbooru tags (including character tags).
  */
 Singleton {
     id: root
@@ -17,20 +18,32 @@ Singleton {
 
     signal responseFinished()
 
-    property string fixedQuery: "remielle_dan ratio:16/9 ~rating:s ~rating:g"
     readonly property string providerName: "Danbooru"
     readonly property string apiUrl: "https://danbooru.donmai.us/posts.json"
+    readonly property string tagsApiUrl: "https://danbooru.donmai.us/tags.json"
+    readonly property string fixedConstraints: "ratio:16/9 ~rating:g ~rating:s"
+
+    property var extraTags: []
+    property bool extraTagsReady: false
+    readonly property bool queryReady: extraTagsReady
+    readonly property string fixedQuery: {
+        const parts = root.extraTags.concat([root.fixedConstraints]);
+        return parts.filter(part => typeof part === "string" && part.length > 0).join(" ");
+    }
 
     property var responses: []
     property int runningRequests: 0
+    property int pendingPage: 0
+
+    property var tagSuggestions: []
+    property bool loadingTagSuggestions: false
+    property int tagSuggestionSerial: 0
 
     // Browser-like User-Agents get challenged by Danbooru's Cloudflare; use a descriptive one.
     readonly property string userAgent: "Remielle/1.0 (+https://github.com/Hinatsumi98/Remielle)"
     readonly property string failMessage: Translation.tr("Couldn't load Danbooru.\nCheck your connection and try again.")
 
-    property string booruQueryPath: `${Directories.home}/.local/state/theme-switcher/booru-query`
-    property bool queryReady: false
-    property int pendingPage: 0
+    property string booruExtraTagsPath: `${Directories.home}/.local/state/remielle/booru-extra-tags`
 
     IpcHandler {
         target: "booru"
@@ -40,35 +53,151 @@ Singleton {
     }
 
     FileView {
-        id: booruQueryView
-        path: root.booruQueryPath
+        id: booruExtraTagsView
+        path: root.booruExtraTagsPath
         watchChanges: true
-        onLoaded: root.acceptQuery(booruQueryView.text())
-        onFileChanged: queryReloadTimer.restart()
+        onLoaded: root.acceptExtraTagsText(booruExtraTagsView.text(), false)
+        onFileChanged: extraTagsReloadTimer.restart()
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound) {
-                root.acceptQuery("remielle_dan ratio:16/9 ~rating:s ~rating:g")
+                root.acceptExtraTagsText("", false)
             }
         }
     }
 
     Timer {
-        id: queryReloadTimer
+        id: extraTagsReloadTimer
         interval: 100
         repeat: false
-        onTriggered: booruQueryView.reload()
+        onTriggered: booruExtraTagsView.reload()
     }
 
     Component.onCompleted: root.reload()
 
-    function acceptQuery(queryText) {
-        const query = queryText.trim()
-        if (query.length === 0) return
-        const changed = root.fixedQuery !== query
-        root.fixedQuery = query
-        root.queryReady = true
-        if (changed) root.clearResponses()
-        root.dispatchPendingRequest()
+    function isFixedTag(token) {
+        const lower = String(token || "").toLowerCase();
+        return lower.startsWith("ratio:") || lower.includes("rating:");
+    }
+
+    function parseTags(text) {
+        const result = [];
+        for (const token of String(text || "").trim().split(/\s+/)) {
+            if (!token || root.isFixedTag(token)) continue;
+            if (!result.includes(token)) result.push(token);
+        }
+        return result;
+    }
+
+    function persistExtraTags(text) {
+        const stateDir = `${Directories.home}/.local/state/remielle`;
+        const command = `mkdir -p '${StringUtils.shellSingleQuoteEscape(stateDir)}' && printf '%s' '${StringUtils.shellSingleQuoteEscape(text)}' > '${StringUtils.shellSingleQuoteEscape(root.booruExtraTagsPath)}'`;
+        Quickshell.execDetached(["bash", "-c", command]);
+    }
+
+    function acceptExtraTagsText(text, persist = true) {
+        const nextTags = root.parseTags(text);
+        const changed = nextTags.join(" ") !== root.extraTags.join(" ");
+        root.extraTags = nextTags;
+        root.extraTagsReady = true;
+        if (persist) root.persistExtraTags(nextTags.join(" "));
+        if (changed && root.queryReady) {
+            root.clearResponses();
+            root.pendingPage = 1;
+            root.dispatchPendingRequest();
+        } else {
+            root.dispatchPendingRequest();
+        }
+    }
+
+    function setExtraTagsText(text) {
+        root.acceptExtraTagsText(text, true);
+    }
+
+    function addExtraTag(tag) {
+        const clean = root.parseTags(tag);
+        if (clean.length === 0) return;
+        const next = root.extraTags.slice();
+        for (const item of clean) {
+            if (!next.includes(item)) next.push(item);
+        }
+        root.acceptExtraTagsText(next.join(" "), true);
+    }
+
+    function removeExtraTag(tag) {
+        root.acceptExtraTagsText(root.extraTags.filter(item => item !== tag).join(" "), true);
+    }
+
+    function categoryName(category) {
+        switch (category) {
+            case 1: return "artist";
+            case 3: return "copyright";
+            case 4: return "character";
+            case 5: return "meta";
+            default: return "general";
+        }
+    }
+
+    function loadTagSuggestions(text) {
+        const tokens = String(text || "").trim().split(/\s+/).filter(token => token.length > 0);
+        let term = tokens.length > 0 ? tokens[tokens.length - 1] : "";
+        term = term.replace(/^[-~]+/, "");
+        if (term.toLowerCase().startsWith("ratio:") || term.toLowerCase().includes("rating:")) {
+            root.tagSuggestionSerial++;
+            root.loadingTagSuggestions = false;
+            root.tagSuggestions = [];
+            return;
+        }
+
+        const serial = ++root.tagSuggestionSerial;
+        root.loadingTagSuggestions = true;
+        const searchPart = term.length > 0
+            ? `search[name_matches]=${encodeURIComponent(term + "*")}&search[order]=count`
+            : `search[order]=count`;
+        const url = `${root.tagsApiUrl}?${searchPart}&limit=12`;
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("GET", url);
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState !== XMLHttpRequest.DONE) return;
+            if (serial !== root.tagSuggestionSerial) return;
+            root.loadingTagSuggestions = false;
+            if (xhr.status !== 200) {
+                root.tagSuggestions = [];
+                return;
+            }
+            try {
+                const items = JSON.parse(xhr.responseText);
+                root.tagSuggestions = items.map(item => ({
+                    "name": item.name,
+                    "post_count": item.post_count ?? 0,
+                    "category": item.category ?? 0,
+                    "category_name": root.categoryName(item.category ?? 0),
+                }));
+            } catch (error) {
+                console.log("[Booru] Failed to parse tag suggestions: " + error);
+                root.tagSuggestions = [];
+            }
+        };
+        try {
+            xhr.setRequestHeader("User-Agent", root.userAgent);
+        } catch (error) {
+            console.log("Could not set User-Agent:", error);
+        }
+        try {
+            xhr.send();
+        } catch (error) {
+            console.log("[Booru] Tag request failed: " + error);
+            if (serial === root.tagSuggestionSerial) {
+                root.loadingTagSuggestions = false;
+                root.tagSuggestions = [];
+            }
+        }
+    }
+
+    function clearTagSuggestions() {
+        root.tagSuggestionSerial++;
+        root.loadingTagSuggestions = false;
+        root.tagSuggestions = [];
     }
 
     function dispatchPendingRequest() {
@@ -91,9 +220,9 @@ Singleton {
 
     function reload() {
         root.clearResponses()
-        root.queryReady = false
+        root.extraTagsReady = false
         root.pendingPage = 1
-        booruQueryView.reload()
+        booruExtraTagsView.reload()
     }
 
     function constructRequestUrl(page = 1) {
@@ -104,7 +233,7 @@ Singleton {
     function makeRequest(page = 1) {
         if (!root.queryReady) {
             root.pendingPage = page
-            booruQueryView.reload()
+            if (!root.extraTagsReady) booruExtraTagsView.reload()
             return
         }
         if (root.runningRequests > 0) {

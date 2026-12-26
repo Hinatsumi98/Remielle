@@ -1,0 +1,169 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "kitty-direct",
+    "source": "~/.config/fastfetch/remielle.png",
+    "width": 30,
+    "height": 16,
+    "preserveAspectRatio": true,
+    "padding": {
+      "top": 1,
+      "left": 2,
+      "right": 3
+    }
+  },
+  "display": {
+    "separator": " ❯ ",
+    "color": {
+      "keys": "{{ colors.surface_tint.default.hex }}",
+      "title": "{{ colors.tertiary.default.hex }}",
+      "output": "{{ colors.on_background.default.hex }}",
+      "separator": "{{ colors.outline.default.hex }}"
+    },
+    "key": {
+      "width": 15
+    },
+    "bar": {
+      "width": 12,
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "border": {
+        "left": "▕",
+        "right": "▏"
+      },
+      "color": {
+        "elapsed": "auto",
+        "total": "{{ colors.surface_variant.default.hex }}",
+        "border": "{{ colors.outline.default.hex }}"
+      }
+    },
+    "percent": {
+      "type": 3,
+      "ndigits": 0,
+      "color": {
+        "green": "{{ colors.surface_tint.default.hex }}",
+        "yellow": "{{ colors.tertiary.default.hex }}",
+        "red": "{{ colors.error.default.hex }}"
+      }
+    },
+    "temp": {
+      "color": {
+        "green": "{{ colors.secondary.default.hex }}",
+        "yellow": "{{ colors.tertiary.default.hex }}",
+        "red": "{{ colors.error.default.hex }}"
+      }
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "{#{{ colors.surface_tint.default.hex }}}╭───────────── ✦  {#{{ colors.on_background.default.hex }}}REMIELLE · NEW ERIDU{#{{ colors.surface_tint.default.hex }}}  ✦ ─────────────╮{#}"
+    },
+    {
+      "type": "title",
+      "key": "│ ✦ User",
+      "color": {
+        "user": "{{ colors.surface_tint.default.hex }}",
+        "at": "{{ colors.outline.default.hex }}",
+        "host": "{{ colors.tertiary.default.hex }}"
+      }
+    },
+    {
+      "type": "os",
+      "key": "│ 󰣇 OS",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "kernel",
+      "key": "│  Kernel",
+      "format": "{release}"
+    },
+    {
+      "type": "wm",
+      "key": "│  WM",
+      "format": "{pretty-name} ({protocol-name})"
+    },
+    {
+      "type": "terminal",
+      "key": "│  Term",
+      "format": "{pretty-name}"
+    },
+    {
+      "type": "shell",
+      "key": "│  Shell",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "packages",
+      "key": "│ 󰏖 Pkgs"
+    },
+    {
+      "type": "uptime",
+      "key": "│ 󰅐 Uptime"
+    },
+    {
+      "type": "custom",
+      "format": "{#{{ colors.surface_variant.default.hex }}}├──────────────────────── {#{{ colors.tertiary.default.hex }}}STAT BAR{#{{ colors.surface_variant.default.hex }}} ─────────────────────────┤{#}"
+    },
+    {
+      "type": "cpu",
+      "key": "│  CPU",
+      "temp": true,
+      "format": "{name} ({temperature})"
+    },
+    {
+      "type": "gpu",
+      "key": "│ 󰢮 GPU",
+      "temp": true
+    },
+    {
+      "type": "cpuusage",
+      "key": "│ 󰓅 Load",
+      "percent": {
+        "type": 3,
+        "green": 40,
+        "yellow": 75
+      }
+    },
+    {
+      "type": "memory",
+      "key": "│  RAM",
+      "percent": {
+        "type": 3,
+        "green": 50,
+        "yellow": 80
+      }
+    },
+    {
+      "type": "swap",
+      "key": "│ 󰾴 Swap",
+      "percent": {
+        "type": 3,
+        "green": 40,
+        "yellow": 75
+      }
+    },
+    {
+      "type": "disk",
+      "key": "│ 󰋊 Disk /",
+      "folders": "/",
+      "percent": {
+        "type": 3,
+        "green": 60,
+        "yellow": 85
+      },
+      "format": "{size-used} / {size-total} ({size-percentage}%)"
+    },
+    {
+      "type": "custom",
+      "format": "{#{{ colors.surface_tint.default.hex }}}╰───────────────────────────────────────────────────────────╯{#}"
+    },
+    {
+      "type": "colors",
+      "paddingLeft": 2,
+      "symbol": "diamond"
+    }
+  ]
+}

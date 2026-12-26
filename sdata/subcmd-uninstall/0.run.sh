@@ -140,7 +140,7 @@ MENU_LABELS=(
   "Fastfetch config & portrait (~/.config/fastfetch)"
   "System groups & i2c-dev.conf (video, i2c, input)"
   "Installed distro packages/dependencies (uninstall-deps.sh)"
-  "Legacy dynamic theming leftovers (matugen, generated colors, GTK CSS)"
+  "Legacy theme-switcher & KDE Material You leftovers"
 )
 
 declare -a SELECTED

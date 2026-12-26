@@ -1,0 +1,49 @@
+[Background]
+Color={{ colors.background.default.red }},{{ colors.background.default.green }},{{ colors.background.default.blue }}
+[BackgroundFaint]
+Color={{ colors.surface_container_lowest.default.red }},{{ colors.surface_container_lowest.default.green }},{{ colors.surface_container_lowest.default.blue }}
+[BackgroundIntense]
+Color={{ colors.surface_container.default.red }},{{ colors.surface_container.default.green }},{{ colors.surface_container.default.blue }}
+[Color0]
+Color={{ colors.background.default.red }},{{ colors.background.default.green }},{{ colors.background.default.blue }}
+[Color0Intense]
+Color={{ colors.surface_variant.default.red }},{{ colors.surface_variant.default.green }},{{ colors.surface_variant.default.blue }}
+[Color1]
+Color={{ colors.error.default.red }},{{ colors.error.default.green }},{{ colors.error.default.blue }}
+[Color1Intense]
+Color={{ colors.error.default.red }},{{ colors.error.default.green }},{{ colors.error.default.blue }}
+[Color2]
+Color={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+[Color2Intense]
+Color={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+[Color3]
+Color={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+[Color3Intense]
+Color={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+[Color4]
+Color={{ colors.primary.default.red }},{{ colors.primary.default.green }},{{ colors.primary.default.blue }}
+[Color4Intense]
+Color={{ colors.primary.default.red }},{{ colors.primary.default.green }},{{ colors.primary.default.blue }}
+[Color5]
+Color={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+[Color5Intense]
+Color={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+[Color6]
+Color={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+[Color6Intense]
+Color={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+[Color7]
+Color={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+[Color7Intense]
+Color={{ colors.on_surface.default.red }},{{ colors.on_surface.default.green }},{{ colors.on_surface.default.blue }}
+[Foreground]
+Color={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+[ForegroundFaint]
+Color={{ colors.on_surface_variant.default.red }},{{ colors.on_surface_variant.default.green }},{{ colors.on_surface_variant.default.blue }}
+[ForegroundIntense]
+Color={{ colors.on_surface.default.red }},{{ colors.on_surface.default.green }},{{ colors.on_surface.default.blue }}
+[General]
+Blur=true
+Description=Remielle (New Eridu Moonlight)
+Opacity=0.90
+Wallpaper=

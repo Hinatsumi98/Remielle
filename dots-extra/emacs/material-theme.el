@@ -1,4 +1,4 @@
-;;; material-theme.el --- Remielle (Moonlight Whispers / New Eridu) static theme
+;;; material-theme.el --- Remielle (Moonlight Whispers / New Eridu) theme
 
 ;; Copyright (C) 2025
 

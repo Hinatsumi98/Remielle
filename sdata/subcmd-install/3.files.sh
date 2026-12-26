@@ -218,8 +218,8 @@ v auto_update_git_submodule
 # Backup
 if [[ ! "${SKIP_BACKUP}" == true ]]; then auto_backup_configs; fi
 
-# Remielle is now fully static. Remove artifacts from the old matugen /
-# kde-material-you-colors stack and drop obsolete settings from the user config.
+# Remove artifacts from the old kde-material-you-colors stack and drop obsolete
+# settings from the user config while preserving the active Matugen setup.
 showfun cleanup_legacy_dynamic_theme
 v cleanup_legacy_dynamic_theme
 showfun migrate_legacy_shell_config
@@ -311,8 +311,31 @@ install_remielle_nighttab() {
 showfun install_remielle_nighttab
 v install_remielle_nighttab
 
-
-
+apply_remielle_matugen() {
+  local matugen_script="${XDG_CONFIG_HOME:-$HOME/.config}/matugen/apply-matugen.sh"
+  if [[ ! -x "$matugen_script" ]]; then
+    return 0
+  fi
+  if ! command -v matugen >/dev/null 2>&1; then
+    printf "${STY_YELLOW}[$0]: Matugen is not installed; skipping initial palette generation.${STY_RST}\n"
+    return 0
+  fi
+  local shell_config="${XDG_CONFIG_HOME:-$HOME/.config}/illogical-impulse/config.json"
+  local wallpaper=""
+  if command -v jq >/dev/null 2>&1 && [[ -f "$shell_config" ]]; then
+    wallpaper="$(jq -r '.background.wallpaperPath // empty' "$shell_config" 2>/dev/null || true)"
+  fi
+  if [[ -z "$wallpaper" || ! -f "$wallpaper" ]]; then
+    wallpaper="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/ii/assets/images/default_wallpaper.png"
+  fi
+  if [[ -f "$wallpaper" ]]; then
+    v "$matugen_script" "$wallpaper" || true
+  else
+    printf "${STY_YELLOW}[$0]: No wallpaper found for initial Matugen palette generation.${STY_RST}\n"
+  fi
+}
+showfun apply_remielle_matugen
+v apply_remielle_matugen
 
 if [[ ! "$OS_GROUP_ID" == "fedora" ]]; then
   showfun install_google_sans_flex

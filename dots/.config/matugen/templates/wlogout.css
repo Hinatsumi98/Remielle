@@ -1,0 +1,29 @@
+* {
+	all: unset;
+	background-image: none;
+	transition: 350ms cubic-bezier(0.05, 0.7, 0.1, 1);
+}
+
+window {
+	background: rgba({{ colors.surface_container_lowest.default.red }}, {{ colors.surface_container_lowest.default.green }}, {{ colors.surface_container_lowest.default.blue }}, 0.72);
+}
+
+button {
+	font-family: 'Material Symbols Outlined';
+	font-size: 10rem;
+	background-color: rgba({{ colors.surface_container_low.default.red }}, {{ colors.surface_container_low.default.green }}, {{ colors.surface_container_low.default.blue }}, 0.76);
+	color: {{ colors.on_background.default.hex }};
+	border: 1px solid rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.22);
+	margin: 2rem;
+	border-radius: 2rem;
+	padding: 3rem;
+}
+
+button:focus,
+button:active,
+button:hover {
+	background-color: rgba({{ colors.primary_container.default.red }}, {{ colors.primary_container.default.green }}, {{ colors.primary_container.default.blue }}, 0.82);
+	color: {{ colors.surface_tint.default.hex }};
+	border: 1px solid rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.75);
+	border-radius: 3.5rem;
+}

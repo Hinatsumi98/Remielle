@@ -160,7 +160,7 @@ Singleton {
                         }
                         property JsonObject quote: JsonObject {
                             property bool enable: true
-                            property string text: "Burn away the old world for me."
+                            property string text: "The rules will not protect you, but I will."
                         }
                     }
                     property JsonObject weather: JsonObject {

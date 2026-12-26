@@ -1,0 +1,244 @@
+/* Remielle Moonlight / New Eridu — Full Firefox UI Theme (Rounded, No Excess Borders) */
+:root {
+  --remielle-bg: {{ colors.background.default.hex }};
+  --remielle-abyss: {{ colors.surface_container_lowest.default.hex }};
+  --remielle-surface: {{ colors.surface_container_low.default.hex }};
+  --remielle-surface-alt: {{ colors.surface_container.default.hex }};
+  --remielle-surface-hi: {{ colors.surface_container_high.default.hex }};
+  --remielle-moonlight: {{ colors.surface_tint.default.hex }};
+  --remielle-moonlight-dim: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.22);
+  --remielle-moonlight-soft: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.12);
+  --remielle-violet: {{ colors.tertiary.default.hex }};
+  --remielle-fg: {{ colors.on_background.default.hex }};
+  --remielle-muted: {{ colors.outline.default.hex }};
+
+  --lwt-accent-color: {{ colors.surface_container_lowest.default.hex }} !important;
+  --lwt-accent-color-inactive: {{ colors.surface_container_lowest.default.hex }} !important;
+  --lwt-text-color: {{ colors.on_background.default.hex }} !important;
+  --toolbar-bgcolor: {{ colors.background.default.hex }} !important;
+  --toolbar-color: {{ colors.on_background.default.hex }} !important;
+  --toolbar-non-lwt-bgcolor: {{ colors.background.default.hex }} !important;
+  --toolbar-non-lwt-textcolor: {{ colors.on_background.default.hex }} !important;
+  --toolbar-field-background-color: {{ colors.surface_container_low.default.hex }} !important;
+  --toolbar-field-focus-background-color: {{ colors.surface_container.default.hex }} !important;
+  --toolbar-field-color: {{ colors.on_background.default.hex }} !important;
+  --toolbar-field-focus-color: {{ colors.on_background.default.hex }} !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-focus-border-color: {{ colors.surface_tint.default.hex }} !important;
+  --toolbarbutton-hover-background: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.12) !important;
+  --toolbarbutton-active-background: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.22) !important;
+  --tab-selected-bgcolor: {{ colors.surface_container_low.default.hex }} !important;
+  --tab-selected-textcolor: {{ colors.surface_tint.default.hex }} !important;
+  --tab-loading-fill: {{ colors.surface_tint.default.hex }} !important;
+  --tab-line-color: {{ colors.surface_tint.default.hex }} !important;
+  --arrowpanel-background: {{ colors.surface_container_low.default.hex }} !important;
+  --arrowpanel-color: {{ colors.on_background.default.hex }} !important;
+  --arrowpanel-border-color: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.24) !important;
+  --panel-background: {{ colors.surface_container_low.default.hex }} !important;
+  --panel-color: {{ colors.on_background.default.hex }} !important;
+  --panel-border-color: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.24) !important;
+  --autocomplete-popup-background: {{ colors.surface_container_low.default.hex }} !important;
+  --autocomplete-popup-color: {{ colors.on_background.default.hex }} !important;
+  --autocomplete-popup-highlight-background: {{ colors.primary_container.default.hex }} !important;
+  --autocomplete-popup-highlight-color: {{ colors.on_background.default.hex }} !important;
+  --urlbar-box-bgcolor: {{ colors.surface_container.default.hex }} !important;
+  --urlbar-box-hover-bgcolor: {{ colors.surface_container_high.default.hex }} !important;
+  --urlbar-box-text-color: {{ colors.on_background.default.hex }} !important;
+  --lwt-sidebar-background-color: {{ colors.surface_container_lowest.default.hex }} !important;
+  --lwt-sidebar-text-color: {{ colors.on_background.default.hex }} !important;
+  --sidebar-background-color: {{ colors.surface_container_lowest.default.hex }} !important;
+  --sidebar-text-color: {{ colors.on_background.default.hex }} !important;
+  --sidebar-border-color: transparent !important;
+  --focus-outline-color: {{ colors.surface_tint.default.hex }} !important;
+  --in-content-accent-color: {{ colors.surface_tint.default.hex }} !important;
+  --chrome-content-separator-color: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.14) !important;
+}
+
+/* Main window, toolbars, bookmarks bar — single clean bottom border */
+#main-window,
+#navigator-toolbox,
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar {
+  background-color: var(--remielle-abyss) !important;
+  color: var(--remielle-fg) !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#nav-bar {
+  background-color: var(--remielle-bg) !important;
+}
+
+#PersonalToolbar {
+  background-color: var(--remielle-bg) !important;
+  border-bottom: 1px solid var(--remielle-moonlight-dim) !important;
+}
+
+/* Bookmark toolbar items & folders */
+toolbarbutton.bookmark-item {
+  color: var(--remielle-fg) !important;
+  border-radius: 8px !important;
+  border: none !important;
+}
+
+toolbarbutton.bookmark-item:hover,
+toolbarbutton.bookmark-item[open="true"] {
+  background-color: var(--remielle-moonlight-soft) !important;
+  color: var(--remielle-moonlight) !important;
+}
+
+/* Tabs: rounded, no double/excess outlines */
+.tabbrowser-tab .tab-background {
+  border-radius: 10px !important;
+  margin-block: 3px !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease !important;
+}
+
+.tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected="true"]) {
+  background-color: var(--remielle-moonlight-soft) !important;
+}
+
+.tabbrowser-tab[selected="true"] > .tab-stack > .tab-background {
+  background: linear-gradient(180deg, rgba({{ colors.primary_container.default.red }}, {{ colors.primary_container.default.green }}, {{ colors.primary_container.default.blue }}, 0.65) 0%, {{ colors.surface_container_low.default.hex }} 100%) !important;
+  border: 1px solid rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.34) !important;
+  box-shadow: none !important;
+}
+
+.tabbrowser-tab[selected="true"] .tab-label {
+  color: var(--remielle-moonlight) !important;
+}
+
+.tabbrowser-tab:not([selected="true"]) .tab-label {
+  color: var(--remielle-muted) !important;
+}
+
+/* URL bar & dropdown: clean rounded pill without stacked borders */
+#urlbar-background {
+  background-color: var(--remielle-surface) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.20) !important;
+  box-shadow: none !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background,
+#urlbar[open="true"] > #urlbar-background {
+  background-color: var(--remielle-surface-alt) !important;
+  border-color: var(--remielle-moonlight) !important;
+  box-shadow: none !important;
+}
+
+.urlbarView {
+  background-color: var(--remielle-surface) !important;
+  color: var(--remielle-fg) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.20) !important;
+}
+
+.urlbarView-row {
+  border-radius: 8px !important;
+}
+
+.urlbarView-row[selected] {
+  background-color: {{ colors.primary_container.default.hex }} !important;
+  color: var(--remielle-fg) !important;
+}
+
+/* Bookmark folder popups, context menus, app menu, panels */
+menupopup,
+menupopup > menu > menupopup,
+panel,
+panelview,
+.panel-subview-body,
+.menupopup-arrowscrollbox,
+#BMB_bookmarksPopup,
+#PlacesToolbar menuitem,
+#PlacesToolbar menu {
+  appearance: none !important;
+  -moz-appearance: none !important;
+  background-color: var(--remielle-surface) !important;
+  color: var(--remielle-fg) !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.24) !important;
+  box-shadow: none !important;
+}
+
+panelview,
+.panel-subview-body,
+.menupopup-arrowscrollbox {
+  border: none !important;
+}
+
+menuitem,
+menu,
+.subviewbutton,
+toolbarbutton.subviewbutton {
+  appearance: none !important;
+  color: var(--remielle-fg) !important;
+  border-radius: 8px !important;
+  border: none !important;
+}
+
+menuitem:hover,
+menu:hover,
+menuitem[_moz-menuactive="true"],
+menu[_moz-menuactive="true"],
+.subviewbutton:hover,
+toolbarbutton.subviewbutton:hover,
+.subviewbutton[selected="true"] {
+  background-color: {{ colors.primary_container.default.hex }} !important;
+  color: var(--remielle-moonlight) !important;
+}
+
+menuitem[disabled="true"],
+.subviewbutton[disabled="true"] {
+  color: var(--remielle-muted) !important;
+}
+
+menuseparator,
+toolbarseparator,
+.PanelUI-subView toolbarseparator {
+  border-top-color: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.14) !important;
+  border-bottom: none !important;
+}
+
+/* Sidebar, find bar, status panel */
+#sidebar-box,
+#sidebar-header,
+#sidebar {
+  background-color: var(--remielle-abyss) !important;
+  color: var(--remielle-fg) !important;
+  border: none !important;
+}
+
+#sidebar-splitter {
+  border: none !important;
+  background-color: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.14) !important;
+  width: 1px !important;
+}
+
+findbar {
+  background-color: var(--remielle-surface) !important;
+  color: var(--remielle-fg) !important;
+  border-top: 1px solid var(--remielle-moonlight-dim) !important;
+  border-bottom: none !important;
+}
+
+#statuspanel-label {
+  background-color: var(--remielle-surface) !important;
+  color: var(--remielle-moonlight) !important;
+  border: 1px solid var(--remielle-moonlight-dim) !important;
+  border-radius: 8px !important;
+}
+
+.toolbarbutton-1 {
+  color: var(--remielle-fg) !important;
+  border-radius: 10px !important;
+  border: none !important;
+}
+
+.toolbarbutton-1:hover {
+  background-color: var(--remielle-moonlight-soft) !important;
+}

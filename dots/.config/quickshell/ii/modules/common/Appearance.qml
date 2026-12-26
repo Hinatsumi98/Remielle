@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import qs.modules.common.functions
 pragma Singleton
 pragma ComponentBehavior: Bound
@@ -14,8 +15,37 @@ Singleton {
     property QtObject font
     property QtObject sizes
     property string syntaxHighlightingTheme
+    property var matugenPalette: ({})
 
-    // Static transparency, derived once from the Remielle Moonlight palette (no wallpaper analysis).
+    function paletteColor(role, fallback) {
+        const value = root.matugenPalette[role]
+        return typeof value === "string" && value.length > 0 ? value : fallback
+    }
+
+    FileView {
+        id: matugenPaletteView
+        path: `${FileUtils.trimFileProtocol(Directories.config)}/matugen/generated/palette.json`
+        watchChanges: true
+        onLoaded: {
+            try {
+                root.matugenPalette = JSON.parse(matugenPaletteView.text())
+            } catch (error) {
+                console.warn("[Appearance] Failed to read Matugen palette:", error)
+            }
+        }
+        onFileChanged: paletteReloadTimer.restart()
+    }
+
+    Timer {
+        id: paletteReloadTimer
+        interval: 100
+        repeat: false
+        onTriggered: matugenPaletteView.reload()
+    }
+
+    Component.onCompleted: matugenPaletteView.reload()
+
+    // The static values below are fallbacks; Matugen updates the active palette on wallpaper changes.
     property real autoBackgroundTransparency: 0.07
     property real autoContentTransparency: 0.9
     property real backgroundTransparency: Config?.options.appearance.transparency.enable ? Config?.options.appearance.transparency.automatic ? autoBackgroundTransparency : Config?.options.appearance.transparency.backgroundTransparency : 0
@@ -24,75 +54,75 @@ Singleton {
     m3colors: QtObject {
         property bool darkmode: true
         property bool transparent: false
-        property color m3background: "#0b0a12"
-        property color m3onBackground: "#efeaf2"
-        property color m3surface: "#0b0a12"
-        property color m3surfaceDim: "#0b0a12"
-        property color m3surfaceBright: "#2e3d5c"
-        property color m3surfaceContainerLowest: "#060509"
-        property color m3surfaceContainerLow: "#100e18"
-        property color m3surfaceContainer: "#16141f"
-        property color m3surfaceContainerHigh: "#1d1a28"
-        property color m3surfaceContainerHighest: "#262233"
-        property color m3onSurface: "#efeaf2"
-        property color m3surfaceVariant: "#2e3a54"
-        property color m3onSurfaceVariant: "#b0c0d9"
-        property color m3inverseSurface: "#efeaf2"
-        property color m3inverseOnSurface: "#0b0a12"
-        property color m3outline: "#8b8494"
-        property color m3outlineVariant: "#2e3a54"
-        property color m3shadow: "#000000"
-        property color m3scrim: "#000000"
-        property color m3surfaceTint: "#ee9fbe"
-        property color m3primary: "#ee9fbe"
-        property color m3onPrimary: "#06243d"
-        property color m3primaryContainer: "#4e2438"
-        property color m3onPrimaryContainer: "#d6eeff"
-        property color m3inversePrimary: "#2c628f"
-        property color m3secondary: "#c9c6d8"
-        property color m3onSecondary: "#1b2a42"
-        property color m3secondaryContainer: "#2a3b59"
-        property color m3onSecondaryContainer: "#dce7fa"
-        property color m3tertiary: "#ab9be0"
-        property color m3onTertiary: "#341b45"
-        property color m3tertiaryContainer: "#432659"
-        property color m3onTertiaryContainer: "#f1dcff"
-        property color m3error: "#ff5c77"
-        property color m3onError: "#590016"
-        property color m3errorContainer: "#6e1b31"
-        property color m3onErrorContainer: "#ffd9df"
-        property color m3primaryFixed: "#cfeaff"
-        property color m3primaryFixedDim: "#ee9fbe"
-        property color m3onPrimaryFixed: "#041b2e"
-        property color m3onPrimaryFixedVariant: "#1c4f78"
-        property color m3secondaryFixed: "#d8e4fa"
-        property color m3secondaryFixedDim: "#c9c6d8"
-        property color m3onSecondaryFixed: "#0e1a2e"
-        property color m3onSecondaryFixedVariant: "#364a6b"
-        property color m3tertiaryFixed: "#eedbff"
-        property color m3tertiaryFixedDim: "#ab9be0"
-        property color m3onTertiaryFixed: "#210d30"
-        property color m3onTertiaryFixedVariant: "#55346e"
-        property color m3success: "#8ee3d4"
-        property color m3onSuccess: "#07332c"
-        property color m3successContainer: "#174d44"
-        property color m3onSuccessContainer: "#c7f7ee"
-        property color term0: "#0b0a12"
-        property color term1: "#e05a73"
-        property color term2: "#72c9b8"
-        property color term3: "#dec28b"
-        property color term4: "#78b9f5"
-        property color term5: "#ab9be0"
-        property color term6: "#89e0f0"
-        property color term7: "#d9e6f5"
-        property color term8: "#485978"
-        property color term9: "#ff7a93"
-        property color term10: "#92e6d5"
-        property color term11: "#f2daa8"
-        property color term12: "#ee9fbe"
-        property color term13: "#d8b8f2"
-        property color term14: "#b0f0ff"
-        property color term15: "#f2f8ff"
+        property color m3background: root.paletteColor("background", "#0b0a12")
+        property color m3onBackground: root.paletteColor("on_background", "#efeaf2")
+        property color m3surface: root.paletteColor("surface", "#0b0a12")
+        property color m3surfaceDim: root.paletteColor("surface_dim", "#0b0a12")
+        property color m3surfaceBright: root.paletteColor("surface_bright", "#2e3d5c")
+        property color m3surfaceContainerLowest: root.paletteColor("surface_container_lowest", "#060509")
+        property color m3surfaceContainerLow: root.paletteColor("surface_container_low", "#100e18")
+        property color m3surfaceContainer: root.paletteColor("surface_container", "#16141f")
+        property color m3surfaceContainerHigh: root.paletteColor("surface_container_high", "#1d1a28")
+        property color m3surfaceContainerHighest: root.paletteColor("surface_container_highest", "#262233")
+        property color m3onSurface: root.paletteColor("on_surface", "#efeaf2")
+        property color m3surfaceVariant: root.paletteColor("surface_variant", "#2e3a54")
+        property color m3onSurfaceVariant: root.paletteColor("on_surface_variant", "#b0c0d9")
+        property color m3inverseSurface: root.paletteColor("inverse_surface", "#efeaf2")
+        property color m3inverseOnSurface: root.paletteColor("inverse_on_surface", "#0b0a12")
+        property color m3outline: root.paletteColor("outline", "#8b8494")
+        property color m3outlineVariant: root.paletteColor("outline_variant", "#2e3a54")
+        property color m3shadow: root.paletteColor("shadow", "#000000")
+        property color m3scrim: root.paletteColor("scrim", "#000000")
+        property color m3surfaceTint: root.paletteColor("surface_tint", "#ee9fbe")
+        property color m3primary: root.paletteColor("primary", "#ee9fbe")
+        property color m3onPrimary: root.paletteColor("on_primary", "#06243d")
+        property color m3primaryContainer: root.paletteColor("primary_container", "#4e2438")
+        property color m3onPrimaryContainer: root.paletteColor("on_primary_container", "#d6eeff")
+        property color m3inversePrimary: root.paletteColor("inverse_primary", "#2c628f")
+        property color m3secondary: root.paletteColor("secondary", "#c9c6d8")
+        property color m3onSecondary: root.paletteColor("on_secondary", "#1b2a42")
+        property color m3secondaryContainer: root.paletteColor("secondary_container", "#2a3b59")
+        property color m3onSecondaryContainer: root.paletteColor("on_secondary_container", "#dce7fa")
+        property color m3tertiary: root.paletteColor("tertiary", "#ab9be0")
+        property color m3onTertiary: root.paletteColor("on_tertiary", "#341b45")
+        property color m3tertiaryContainer: root.paletteColor("tertiary_container", "#432659")
+        property color m3onTertiaryContainer: root.paletteColor("on_tertiary_container", "#f1dcff")
+        property color m3error: root.paletteColor("error", "#ff5c77")
+        property color m3onError: root.paletteColor("on_error", "#590016")
+        property color m3errorContainer: root.paletteColor("error_container", "#6e1b31")
+        property color m3onErrorContainer: root.paletteColor("on_error_container", "#ffd9df")
+        property color m3primaryFixed: root.paletteColor("primary_fixed", "#cfeaff")
+        property color m3primaryFixedDim: root.paletteColor("primary_fixed_dim", "#ee9fbe")
+        property color m3onPrimaryFixed: root.paletteColor("on_primary_fixed", "#041b2e")
+        property color m3onPrimaryFixedVariant: root.paletteColor("on_primary_fixed_variant", "#1c4f78")
+        property color m3secondaryFixed: root.paletteColor("secondary_fixed", "#d8e4fa")
+        property color m3secondaryFixedDim: root.paletteColor("secondary_fixed_dim", "#c9c6d8")
+        property color m3onSecondaryFixed: root.paletteColor("on_secondary_fixed", "#0e1a2e")
+        property color m3onSecondaryFixedVariant: root.paletteColor("on_secondary_fixed_variant", "#364a6b")
+        property color m3tertiaryFixed: root.paletteColor("tertiary_fixed", "#eedbff")
+        property color m3tertiaryFixedDim: root.paletteColor("tertiary_fixed_dim", "#ab9be0")
+        property color m3onTertiaryFixed: root.paletteColor("on_tertiary_fixed", "#210d30")
+        property color m3onTertiaryFixedVariant: root.paletteColor("on_tertiary_fixed_variant", "#55346e")
+        property color m3success: root.paletteColor("success", "#8ee3d4")
+        property color m3onSuccess: root.paletteColor("on_success", "#07332c")
+        property color m3successContainer: root.paletteColor("success_container", "#174d44")
+        property color m3onSuccessContainer: root.paletteColor("on_success_container", "#c7f7ee")
+        property color term0: root.paletteColor("term0", "#0b0a12")
+        property color term1: root.paletteColor("term1", "#e05a73")
+        property color term2: root.paletteColor("term2", "#72c9b8")
+        property color term3: root.paletteColor("term3", "#dec28b")
+        property color term4: root.paletteColor("term4", "#78b9f5")
+        property color term5: root.paletteColor("term5", "#ab9be0")
+        property color term6: root.paletteColor("term6", "#89e0f0")
+        property color term7: root.paletteColor("term7", "#d9e6f5")
+        property color term8: root.paletteColor("term8", "#485978")
+        property color term9: root.paletteColor("term9", "#ff7a93")
+        property color term10: root.paletteColor("term10", "#92e6d5")
+        property color term11: root.paletteColor("term11", "#f2daa8")
+        property color term12: root.paletteColor("term12", "#ee9fbe")
+        property color term13: root.paletteColor("term13", "#d8b8f2")
+        property color term14: root.paletteColor("term14", "#b0f0ff")
+        property color term15: root.paletteColor("term15", "#f2f8ff")
     }
 
     colors: QtObject {

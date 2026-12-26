@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 
 # Remielle wallpaper switcher.
-# The Remielle Moonlight palette is static, so switching wallpapers only updates
-# the wallpaper/video and thumbnail paths (plus optional AI categorization).
+# Switches the wallpaper/video and regenerates the active theme palette with
+# Matugen through matugen/apply-matugen.sh.
 # --mode, --type and --color are accepted for backward compatibility and ignored.
 
 QUICKSHELL_CONFIG_NAME="ii"
@@ -193,6 +193,17 @@ switch() {
         # Update wallpaper path in config
         set_wallpaper_path "$imgpath"
         remove_restore
+    fi
+
+    # Generate and apply Matugen colors from the new wallpaper.
+    local palette_image="$imgpath"
+    if is_video "$imgpath" && [[ -n "${thumbnail:-}" && -f "$thumbnail" ]]; then
+        palette_image="$thumbnail"
+    fi
+    local matugen_apply="$XDG_CONFIG_HOME/matugen/apply-matugen.sh"
+    if [[ -x "$matugen_apply" ]] && command -v matugen >/dev/null 2>&1; then
+        "$matugen_apply" "$palette_image" || \
+            notify-send -a "Wallpaper switcher" "Matugen palette update failed" "Wallpaper changed; the last generated theme colors remain active." >/dev/null 2>&1 || true
     fi
 }
 

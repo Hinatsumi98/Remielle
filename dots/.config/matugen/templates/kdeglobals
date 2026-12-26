@@ -1,0 +1,183 @@
+[ColorEffects:Disabled]
+ChangeSelectionColor=
+Color={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}
+ColorAmount=0.5
+ColorEffect=3
+ContrastAmount=0
+ContrastEffect=0
+Enable=
+IntensityAmount=0
+IntensityEffect=0
+
+[ColorEffects:Inactive]
+ChangeSelectionColor=true
+Color={{ colors.surface_container_lowest.default.red }},{{ colors.surface_container_lowest.default.green }},{{ colors.surface_container_lowest.default.blue }}
+ColorAmount=0.025
+ColorEffect=0
+ContrastAmount=0.1
+ContrastEffect=0
+Enable=true
+IntensityAmount=0
+IntensityEffect=0
+
+[Colors:Button]
+BackgroundAlternate={{ colors.surface_container_high.default.red }},{{ colors.surface_container_high.default.green }},{{ colors.surface_container_high.default.blue }}
+BackgroundNormal={{ colors.surface_container.default.red }},{{ colors.surface_container.default.green }},{{ colors.surface_container.default.blue }}
+DecorationFocus={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+DecorationHover={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundActive={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundInactive={{ colors.outline.default.red }},{{ colors.outline.default.green }},{{ colors.outline.default.blue }}
+ForegroundLink={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundNegative={{ colors.error.default.red }},{{ colors.error.default.green }},{{ colors.error.default.blue }}
+ForegroundNeutral={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+ForegroundNormal={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundPositive={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+ForegroundVisited={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+
+[Colors:Complementary]
+BackgroundAlternate={{ colors.background.default.red }},{{ colors.background.default.green }},{{ colors.background.default.blue }}
+BackgroundNormal={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}
+DecorationFocus={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+DecorationHover={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundActive={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundInactive={{ colors.outline.default.red }},{{ colors.outline.default.green }},{{ colors.outline.default.blue }}
+ForegroundLink={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundNegative={{ colors.error.default.red }},{{ colors.error.default.green }},{{ colors.error.default.blue }}
+ForegroundNeutral={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+ForegroundNormal={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundPositive={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+ForegroundVisited={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+
+[Colors:Header]
+BackgroundAlternate={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}
+BackgroundNormal={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}
+DecorationFocus={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+DecorationHover={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundActive={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundInactive={{ colors.outline.default.red }},{{ colors.outline.default.green }},{{ colors.outline.default.blue }}
+ForegroundLink={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundNegative={{ colors.error.default.red }},{{ colors.error.default.green }},{{ colors.error.default.blue }}
+ForegroundNeutral={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+ForegroundNormal={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundPositive={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+ForegroundVisited={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+
+[Colors:Header][Inactive]
+BackgroundAlternate={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}
+BackgroundNormal={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}
+DecorationFocus={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+DecorationHover={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundActive={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundInactive={{ colors.outline.default.red }},{{ colors.outline.default.green }},{{ colors.outline.default.blue }}
+ForegroundLink={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundNegative={{ colors.error.default.red }},{{ colors.error.default.green }},{{ colors.error.default.blue }}
+ForegroundNeutral={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+ForegroundNormal={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundPositive={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+ForegroundVisited={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+
+[Colors:Selection]
+BackgroundAlternate={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+BackgroundNormal={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+DecorationFocus={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+DecorationHover={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+ForegroundActive={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
+ForegroundInactive={{ colors.inverse_primary.default.red }},{{ colors.inverse_primary.default.green }},{{ colors.inverse_primary.default.blue }}
+ForegroundLink={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
+ForegroundNegative={{ colors.error_container.default.red }},{{ colors.error_container.default.green }},{{ colors.error_container.default.blue }}
+ForegroundNeutral={{ colors.on_tertiary_fixed_variant.default.red }},{{ colors.on_tertiary_fixed_variant.default.green }},{{ colors.on_tertiary_fixed_variant.default.blue }}
+ForegroundNormal={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
+ForegroundPositive={{ colors.on_secondary.default.red }},{{ colors.on_secondary.default.green }},{{ colors.on_secondary.default.blue }}
+ForegroundVisited={{ colors.on_tertiary_fixed_variant.default.red }},{{ colors.on_tertiary_fixed_variant.default.green }},{{ colors.on_tertiary_fixed_variant.default.blue }}
+
+[Colors:Tooltip]
+BackgroundAlternate={{ colors.surface_container_high.default.red }},{{ colors.surface_container_high.default.green }},{{ colors.surface_container_high.default.blue }}
+BackgroundNormal={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}
+DecorationFocus={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+DecorationHover={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundActive={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundInactive={{ colors.outline.default.red }},{{ colors.outline.default.green }},{{ colors.outline.default.blue }}
+ForegroundLink={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundNegative={{ colors.error.default.red }},{{ colors.error.default.green }},{{ colors.error.default.blue }}
+ForegroundNeutral={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+ForegroundNormal={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundPositive={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+ForegroundVisited={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+
+[Colors:View]
+BackgroundAlternate={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}
+BackgroundNormal={{ colors.background.default.red }},{{ colors.background.default.green }},{{ colors.background.default.blue }}
+DecorationFocus={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+DecorationHover={{ colors.secondary_container.default.red }},{{ colors.secondary_container.default.green }},{{ colors.secondary_container.default.blue }}
+ForegroundActive={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundInactive={{ colors.outline.default.red }},{{ colors.outline.default.green }},{{ colors.outline.default.blue }}
+ForegroundLink={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundNegative={{ colors.error.default.red }},{{ colors.error.default.green }},{{ colors.error.default.blue }}
+ForegroundNeutral={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+ForegroundNormal={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundPositive={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+ForegroundVisited={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+
+[Colors:Window]
+BackgroundAlternate={{ colors.surface_container_high.default.red }},{{ colors.surface_container_high.default.green }},{{ colors.surface_container_high.default.blue }}
+BackgroundNormal={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}
+DecorationFocus={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+DecorationHover={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundActive={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundInactive={{ colors.outline.default.red }},{{ colors.outline.default.green }},{{ colors.outline.default.blue }}
+ForegroundLink={{ colors.surface_tint.default.red }},{{ colors.surface_tint.default.green }},{{ colors.surface_tint.default.blue }}
+ForegroundNegative={{ colors.error.default.red }},{{ colors.error.default.green }},{{ colors.error.default.blue }}
+ForegroundNeutral={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+ForegroundNormal={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+ForegroundPositive={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
+ForegroundVisited={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
+
+[General]
+ColorScheme=RemielleMoonlight
+LastUsedCustomAccentColor={{ colors.primary.default.red }},{{ colors.primary.default.green }},{{ colors.primary.default.blue }}
+XftHintStyle=hintslight
+TerminalApplication=kitty -1
+XftSubPixel=none
+fixed=JetBrainsMono Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+font=Google Sans Flex,11,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+menuFont=Google Sans Flex,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+smallestReadableFont=Google Sans Flex,9,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+toolBarFont=Google Sans Flex,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+
+[Icons]
+Theme=breeze-dark
+
+[KDE]
+widgetStyle=Darkly
+
+[KFileDialog Settings]
+Allow Expansion=false
+Automatically select filename extension=true
+Breadcrumb Navigation=true
+Decoration position=2
+LocationCombo Completionmode=5
+PathCombo Completionmode=5
+Show Bookmarks=false
+Show Full Path=false
+Show Inline Previews=true
+Show Preview=false
+Show Speedbar=true
+Show hidden files=false
+Sort by=Name
+Sort directories first=true
+Sort hidden files last=false
+Sort reversed=false
+Speedbar Width=168
+View Style=Simple
+
+[Sounds]
+Theme=freedesktop
+
+[WM]
+activeBackground={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}
+activeBlend={{ colors.primary.default.red }},{{ colors.primary.default.green }},{{ colors.primary.default.blue }}
+activeForeground={{ colors.on_background.default.red }},{{ colors.on_background.default.green }},{{ colors.on_background.default.blue }}
+inactiveBackground={{ colors.surface_container_high.default.red }},{{ colors.surface_container_high.default.green }},{{ colors.surface_container_high.default.blue }}
+activeFont=Google Sans Flex,10,-1,5,500,0,0,0,0,0,0,0,0,0,0,1,Medium
+inactiveBlend={{ colors.outline.default.red }},{{ colors.outline.default.green }},{{ colors.outline.default.blue }}
+inactiveForeground={{ colors.on_surface_variant.default.red }},{{ colors.on_surface_variant.default.green }},{{ colors.on_surface_variant.default.blue }}

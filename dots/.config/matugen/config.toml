@@ -1,0 +1,102 @@
+[config]
+version_check = false
+caching = false
+source_color_index = 0
+prefer = "saturation"
+contrast = 0.1
+
+[config.wallpaper]
+set = false
+command = ""
+
+[templates.palette]
+input_path = "./templates/palette.json"
+output_path = "~/.config/matugen/generated/palette.next.json"
+
+[templates.appearance_kitty]
+input_path = "./templates/kitty.conf"
+output_path = "~/.config/matugen/generated/kitty.conf"
+
+[templates.appearance_foot]
+input_path = "./templates/foot.ini"
+output_path = "~/.config/matugen/generated/foot.ini"
+
+[templates.appearance_fuzzel]
+input_path = "./templates/fuzzel.ini"
+output_path = "~/.config/matugen/generated/fuzzel.ini"
+
+[templates.appearance_hyprland]
+input_path = "./templates/hyprland-colors.lua"
+output_path = "~/.config/matugen/generated/hyprland-colors.lua"
+
+[templates.appearance_hyprlock]
+input_path = "./templates/hyprlock-colors.conf"
+output_path = "~/.config/matugen/generated/hyprlock-colors.conf"
+
+[templates.appearance_starship]
+input_path = "./templates/starship.toml"
+output_path = "~/.config/matugen/generated/starship.toml"
+
+[templates.appearance_kvantum]
+input_path = "./templates/kvantum.kvconfig"
+output_path = "~/.config/matugen/generated/kvantum.kvconfig"
+
+[templates.appearance_kvantum_svg]
+input_path = "./templates/kvantum.svg"
+output_path = "~/.config/matugen/generated/kvantum.svg"
+
+[templates.appearance_wlogout]
+input_path = "./templates/wlogout.css"
+output_path = "~/.config/matugen/generated/wlogout.css"
+
+[templates.appearance_swaylock]
+input_path = "./templates/swaylock.conf"
+output_path = "~/.config/matugen/generated/swaylock.conf"
+
+[templates.appearance_fastfetch]
+input_path = "./templates/fastfetch.jsonc"
+output_path = "~/.config/matugen/generated/fastfetch.jsonc"
+
+[templates.appearance_kdeglobals]
+input_path = "./templates/kdeglobals"
+output_path = "~/.config/matugen/generated/kdeglobals"
+
+[templates.appearance_kde_scheme]
+input_path = "./templates/kde-colorscheme.colors"
+output_path = "~/.config/matugen/generated/kde-colorscheme.colors"
+
+[templates.appearance_konsole]
+input_path = "./templates/konsole-colorscheme.colorscheme"
+output_path = "~/.config/matugen/generated/konsole-colorscheme.colorscheme"
+
+[templates.appearance_kate]
+input_path = "./templates/kate-syntax.theme"
+output_path = "~/.config/matugen/generated/kate-syntax.theme"
+
+[templates.appearance_spicetify_color]
+input_path = "./templates/spicetify-color.ini"
+output_path = "~/.config/matugen/generated/spicetify-color.ini"
+
+[templates.appearance_spicetify_css]
+input_path = "./templates/spicetify-user.css"
+output_path = "~/.config/matugen/generated/spicetify-user.css"
+
+[templates.appearance_firefox_chrome]
+input_path = "./templates/firefox-userChrome.css"
+output_path = "~/.config/matugen/generated/firefox-userChrome.css"
+
+[templates.appearance_firefox_content]
+input_path = "./templates/firefox-userContent.css"
+output_path = "~/.config/matugen/generated/firefox-userContent.css"
+
+[templates.appearance_nighttab]
+input_path = "./templates/nighttab.json"
+output_path = "~/.config/matugen/generated/nighttab.json"
+
+[templates.appearance_gtk3]
+input_path = "./templates/gtk-3.css"
+output_path = "~/.config/matugen/generated/gtk-3.css"
+
+[templates.appearance_gtk4]
+input_path = "./templates/gtk-4.css"
+output_path = "~/.config/matugen/generated/gtk-4.css"
