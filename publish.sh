@@ -12,7 +12,7 @@ if [ ! -d .git ]; then
 fi
 
 # Register the upstream rounded-polygon-qmljs submodule cleanly if not already tracked
-SUBMOD_PATH="dots/.config/quickshell/ii/modules/common/widgets/shapes"
+SUBMOD_PATH="dots/.config/quickshell/ii-hina/modules/common/widgets/shapes"
 if [ -f .gitmodules ] && ! git ls-files --stage "$SUBMOD_PATH" | grep -q '^160000'; then
     rm -rf "$SUBMOD_PATH"
     git submodule add -f https://github.com/end-4/rounded-polygon-qmljs.git "$SUBMOD_PATH" || true

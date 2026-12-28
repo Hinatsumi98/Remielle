@@ -326,7 +326,7 @@ apply_remielle_matugen() {
     wallpaper="$(jq -r '.background.wallpaperPath // empty' "$shell_config" 2>/dev/null || true)"
   fi
   if [[ -z "$wallpaper" || ! -f "$wallpaper" ]]; then
-    wallpaper="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/ii/assets/images/default_wallpaper.png"
+    wallpaper="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/ii-hina/assets/images/default_wallpaper.png"
   fi
   if [[ -f "$wallpaper" ]]; then
     v "$matugen_script" "$wallpaper" || true
