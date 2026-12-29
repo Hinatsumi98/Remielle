@@ -51,7 +51,7 @@ hl.bind("CTRL + SUPER + T", hl.dsp.global("quickshell:wallpaperSelectorToggle"),
 hl.bind("CTRL + SUPER + ALT + T", hl.dsp.global("quickshell:wallpaperSelectorRandom"),
     { description = "Shell: Random wallpaper" })
 hl.bind("CTRL + SUPER + T", hl.dsp.exec_cmd(qsIsAlive .. " || " .. qsScripts .. "/colors/switchwall.sh"))
-hl.bind("SUPER + ALT + W", hl.dsp.exec_cmd("skwd wall toggle"),
+hl.bind("SUPER + ALT + W", hl.dsp.exec_cmd("PATH=\"$HOME/.local/bin:$PATH\" skwd wall toggle"),
     { description = "Shell: Skwd wallpaper selector" })
 hl.bind("CTRL + SUPER + R", hl.dsp.exec_cmd("killall ydotool qs quickshell; qs -c $qsConfig &"),
     { description = "Shell: Restart widgets" })
