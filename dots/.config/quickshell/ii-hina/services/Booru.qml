@@ -11,8 +11,10 @@ import QtQuick
 /**
  * Minimal Danbooru client for the sidebar.
  * All search tags are user-provided so any Danbooru query (including character,
- * ratio, and rating tags) can be searched. An optional account connected via
- * /api raises the tag limit (member: 3 tags, Gold+: unlimited).
+ * ratio, and rating tags) can be searched. The SFW/NSFW filter adds
+ * `rating:g,s` for SFW and leaves the query unrestricted for NSFW (all
+ * ratings). An optional account connected via /api raises the tag limit
+ * (member: 3 tags, Gold+: unlimited).
  */
 Singleton {
     id: root
@@ -28,6 +30,13 @@ Singleton {
     property bool extraTagsReady: false
     readonly property bool queryReady: extraTagsReady
     readonly property string queryString: root.extraTags.join(" ")
+    readonly property bool nsfwFilter: Config.options?.sidebar?.booru?.nsfw ?? false
+    // Danbooru combines comma-separated rating values as an OR search.
+    readonly property string effectiveQueryString: {
+        const tags = root.extraTags.slice();
+        if (!root.nsfwFilter) tags.push("rating:g,s");
+        return tags.join(" ");
+    }
 
     property var responses: []
     property int runningRequests: 0
@@ -125,6 +134,13 @@ Singleton {
 
     function setExtraTagsText(text, forceSearch = false) {
         root.acceptExtraTagsText(text, true, forceSearch);
+    }
+
+    function setNsfwFilter(enabled) {
+        const next = Boolean(enabled);
+        if (next === root.nsfwFilter) return;
+        Config.options.sidebar.booru.nsfw = next;
+        if (root.queryReady) root.searchFromFirstPage();
     }
 
     function addExtraTag(tag) {
@@ -237,7 +253,7 @@ Singleton {
 
     function constructRequestUrl(page = 1) {
         const limit = Config.options?.sidebar?.booru?.limit ?? 20;
-        let url = `${root.apiUrl}?tags=${encodeURIComponent(root.queryString)}&limit=${limit}&page=${page}`;
+        let url = `${root.apiUrl}?tags=${encodeURIComponent(root.effectiveQueryString)}&limit=${limit}&page=${page}`;
         if (ApiKeys.danbooruConnected) {
             url += `&login=${encodeURIComponent(ApiKeys.danbooruLogin)}&api_key=${encodeURIComponent(ApiKeys.danbooruApiKey)}`;
         }

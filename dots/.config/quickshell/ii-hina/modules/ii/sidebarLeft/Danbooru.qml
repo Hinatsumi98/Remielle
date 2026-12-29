@@ -102,6 +102,28 @@ Item {
         Booru.reload();
     }
 
+    component ToggleChip: RippleButton {
+        id: chip
+        property string label
+        property bool active: false
+
+        implicitWidth: chipText.implicitWidth + 16
+        implicitHeight: 24
+        padding: 0
+        buttonRadius: Appearance.rounding.full
+        colBackground: chip.active ? Appearance.colors.colSecondaryContainer : Appearance.colors.colLayer2
+        colBackgroundHover: chip.active ? Appearance.colors.colSecondaryContainerHover : Appearance.colors.colLayer2Hover
+        colRipple: chip.active ? Appearance.colors.colSecondaryContainerActive : Appearance.colors.colLayer2Active
+
+        contentItem: StyledText {
+            id: chipText
+            anchors.centerIn: parent
+            text: chip.label
+            font.pixelSize: Appearance.font.pixelSize.smallest
+            color: chip.active ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer2
+        }
+    }
+
     ColumnLayout {
         anchors {
             fill: parent
@@ -132,7 +154,7 @@ Item {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: Booru.queryString.length > 0 ? Booru.queryString : Translation.tr("All posts")
+                    text: Booru.effectiveQueryString.length > 0 ? Booru.effectiveQueryString : Translation.tr("All posts")
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.font.pixelSize.smaller
                     color: Appearance.colors.colOnLayer2
@@ -172,6 +194,30 @@ Item {
                     }
 
                     onClicked: Booru.reload()
+                }
+            }
+        }
+
+        Flow { // Danbooru rating filter
+            Layout.fillWidth: true
+            spacing: 6
+
+            ToggleChip {
+                id: sfwFilterChip
+                label: Translation.tr("SFW")
+                active: !Booru.nsfwFilter
+                onClicked: Booru.setNsfwFilter(false)
+                StyledToolTip {
+                    text: Translation.tr("General and Safe ratings only (rating:g,s)")
+                }
+            }
+            ToggleChip {
+                id: nsfwFilterChip
+                label: Translation.tr("NSFW")
+                active: Booru.nsfwFilter
+                onClicked: Booru.setNsfwFilter(true)
+                StyledToolTip {
+                    text: Translation.tr("Show all ratings (g, s, q, e)")
                 }
             }
         }
@@ -455,7 +501,7 @@ Item {
                 shown: Booru.responses.length === 0 && Booru.runningRequests === 0
                 icon: "bookmark_heart"
                 title: Translation.tr("Danbooru")
-                description: Booru.queryString.length > 0 ? Booru.queryString : Translation.tr("Search Danbooru tags or type /api to connect")
+                description: Booru.effectiveQueryString.length > 0 ? Booru.effectiveQueryString : Translation.tr("Search Danbooru tags or type /api to connect")
                 shape: MaterialShape.Shape.Bun
             }
 

@@ -463,6 +463,7 @@ Singleton {
                 property JsonObject booru: JsonObject {
                     property bool enable: true
                     property int limit: 20
+                    property bool nsfw: false // false = SFW (rating:g,s), true = all ratings
                 }
                 property JsonObject wallpaper: JsonObject {
                     property bool enable: true
