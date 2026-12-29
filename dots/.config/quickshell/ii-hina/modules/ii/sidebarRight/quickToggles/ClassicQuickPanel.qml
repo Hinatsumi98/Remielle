@@ -32,6 +32,7 @@ AbstractQuickPanel {
         }
         NightLight {}
         GameMode {}
+        GoonerMode {}
         IdleInhibitor {}
         EasyEffectsToggle {}
         CloudflareWarp {}
