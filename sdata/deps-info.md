@@ -50,8 +50,6 @@ Tips:
   - Widely used.
 - `xdg-user-dirs`
   - Used in Hyprland and Quickshell config.
-- `libnewt`
-  - Provides `whiptail`, used by the interactive installer and uninstaller TUI.
 - `upscayl-bin`
   - AI image upscaler offered by the wallpaper switcher for low-resolution images.
 - `skwd-wall`, `skwd-daemon-bin`

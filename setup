@@ -54,7 +54,7 @@ select_install_steps() {
   if tui_can_use; then
     local choices
     choices=$(tui_checklist "ii-hina Installer" \
-      "Use SPACE to toggle steps to install, ENTER to continue:" 14 72 4 \
+      "Toggle steps to install, then confirm:" 14 72 4 \
       "greeting" "0. Greeting & notes" ON \
       "deps"     "1. Install dependencies" ON \
       "setups"   "2. Setup permissions & services" ON \

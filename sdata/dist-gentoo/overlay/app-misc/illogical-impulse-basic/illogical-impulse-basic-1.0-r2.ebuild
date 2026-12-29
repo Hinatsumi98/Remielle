@@ -22,5 +22,4 @@ RDEPEND="
 	x11-misc/xdg-user-dirs
 	net-misc/rsync
 	app-misc/yq-go
-	dev-libs/newt
 "

@@ -1,7 +1,7 @@
 groups=(illogical-impulse)
 pkgname=illogical-impulse-basic
 pkgver=1.0
-pkgrel=5
+pkgrel=6
 pkgdesc='Illogical Impulse Basic Dependencies'
 arch=(any)
 license=(None)
@@ -15,8 +15,6 @@ depends=(
   ripgrep
   jq
   xdg-user-dirs
-  # Used in interactive setup TUI
-  libnewt
   # Wallpaper upscaling helper
   upscayl-bin
   # Skwd wallpaper selector and daemon

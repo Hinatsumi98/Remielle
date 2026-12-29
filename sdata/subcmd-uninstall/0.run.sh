@@ -180,7 +180,7 @@ if tui_can_use; then
     checklist_items+=("${MENU_IDS[$i]}" "${MENU_LABELS[$i]}" "$state")
   done
   if ! choices=$(tui_checklist "ii-hina Uninstaller" \
-    "Use SPACE to toggle components to remove, ENTER to confirm:" 22 88 12 \
+    "Toggle components to remove, then confirm:" 22 88 12 \
     "${checklist_items[@]}"); then
     printf "Cancelled. Nothing was removed.\n"
     exit 0

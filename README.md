@@ -41,7 +41,7 @@ chmod +x ./setup ./diagnose ./publish.sh
 ./setup install
 ```
 
-The interactive installer and uninstaller use a whiptail terminal UI (falling back to plain terminal prompts if whiptail is unavailable). The installer lets you pick individual steps (or run all):
+The interactive installer and uninstaller use plain terminal menus (numbered toggles and text prompts). The installer lets you pick individual steps (or run all):
 
 1. Install dependencies (including Matugen)
 2. Set up permissions, defaults, and services
@@ -87,6 +87,6 @@ Installed extras include the `ii-hina` Quickshell config under `~/.config/quicks
 
 ## Credits & License
 
-- Based on [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse`) and [Hinatsumi98/anastasya](https://github.com/Hinatsumi98/anastasya), with [Quickshell](https://quickshell.outfoxxed.me/).
+- Based on [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse`), with [Quickshell](https://quickshell.outfoxxed.me/).
 - *Zenless Zone Zero* and its characters are © HoYoverse. Wallpaper art is fan/official work sourced via [Danbooru](https://danbooru.donmai.us): Moonlight Whispers — [post #11882349](https://danbooru.donmai.us/posts/11882349); night scene — [post #11061701](https://danbooru.donmai.us/posts/11061701) by m3ru; Fastfetch portrait — [post #12786019](https://danbooru.donmai.us/posts/12786019) by haru_(hoyaru_art). The bundled *Northern Twilight / 北国朝暮* default wallpaper is by 乃乃 (pwboss, 2026.12). The desktop/NightTab quote preserves Sorasaki Hina's line. Artwork rights belong to their respective creators.
 - Licensed under **GPL-3.0** — see [LICENSE](/LICENSE).
