@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_OWNER="${1:-Hinatsumi98}"
-REPO_NAME="Remielle"
+REPO_NAME="ii-hina"
 VISIBILITY="${2:---public}" # pass --private as 2nd arg if desired
 
 cd "$(dirname "$0")"
@@ -20,7 +20,7 @@ fi
 
 git add -A
 if ! git diff --cached --quiet; then
-    git commit -m "Initial commit: Remielle (New Eridu Moonlight) Hyprland & Quickshell dotfiles"
+    git commit -m "Initial commit: ii-hina (New Eridu Moonlight) Hyprland & Quickshell dotfiles"
 fi
 
 if command -v gh >/dev/null 2>&1; then
@@ -34,7 +34,7 @@ if command -v gh >/dev/null 2>&1; then
         git push -u origin main
     else
         gh repo create "${REPO_OWNER}/${REPO_NAME}" "$VISIBILITY" \
-            --description "Remielle (Moonlight Whispers / New Eridu) themed Hyprland & Quickshell dotfiles" \
+            --description "ii-hina (Moonlight Whispers / New Eridu) themed Hyprland & Quickshell dotfiles" \
             --source=. --remote=origin --push
     fi
     echo "Published: https://github.com/${REPO_OWNER}/${REPO_NAME}"

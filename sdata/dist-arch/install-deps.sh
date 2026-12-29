@@ -100,7 +100,7 @@ for i in "${metapkgs[@]}"; do
   v install-local-pkgbuild "$i" "$metainstallflags"
 done
 
-install_remielle_terminal_deps(){
+install_ii_hina_terminal_deps(){
   local -a pkgs=()
   command -v fastfetch >/dev/null 2>&1 || pkgs+=(fastfetch)
   command -v chafa >/dev/null 2>&1 || pkgs+=(chafa)
@@ -111,12 +111,12 @@ install_remielle_terminal_deps(){
   command -v firefox >/dev/null 2>&1 || pkgs+=(firefox)
   command -v curl >/dev/null 2>&1 || pkgs+=(curl)
   if (( ${#pkgs[@]} > 0 )); then
-    printf "${STY_CYAN}[$0]: Installing Remielle terminal/fastfetch dependencies: ${pkgs[*]}${STY_RST}\n"
+    printf "${STY_CYAN}[$0]: Installing ii-hina terminal/fastfetch dependencies: ${pkgs[*]}${STY_RST}\n"
     x sudo pacman -S --needed --noconfirm "${pkgs[@]}"
   fi
 }
-showfun install_remielle_terminal_deps
-v install_remielle_terminal_deps
+showfun install_ii_hina_terminal_deps
+v install_ii_hina_terminal_deps
 
 install-dinit-service-packages(){
   local -a pkgs=()

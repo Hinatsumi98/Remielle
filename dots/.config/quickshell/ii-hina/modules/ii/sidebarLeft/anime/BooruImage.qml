@@ -19,14 +19,19 @@ Button {
     property bool manualDownload: false
     property string previewDownloadPath
     property string downloadPath
+    property string postActionLabel: Translation.tr("Open Danbooru post")
+    property string downloadUserAgent: Booru.userAgent
+    property bool preferPreviewForDisplay: false
     property int maxTagStringLineLength: 50
     property real imageRadius: Appearance.rounding.small
 
     readonly property string fullUrl: root.imageData?.original_url ?? root.imageData?.file_url ?? root.imageData?.sample_url ?? root.imageData?.preview_url ?? ""
     readonly property string postUrl: root.imageData?.post_url ?? (root.imageData?.id ? `https://danbooru.donmai.us/posts/${root.imageData.id}` : "")
     readonly property bool isVideo: ["mp4", "webm", "mov", "m4v", "mkv"].includes((root.imageData?.file_ext ?? "").toLowerCase())
-    // Show the original image when it's a still; videos fall back to their thumbnail.
-    readonly property string displayUrl: root.isVideo ? (root.imageData?.preview_url ?? root.imageData?.sample_url ?? root.fullUrl) : root.fullUrl
+    // Show the original image when it's a still, unless the provider supplies a lighter preview.
+    readonly property string displayUrl: (root.isVideo || root.preferPreviewForDisplay)
+        ? (root.imageData?.preview_url ?? root.imageData?.sample_url ?? root.fullUrl)
+        : root.fullUrl
     function urlFileName(url, fallback) {
         const value = url ?? "";
         const lastSlash = value.lastIndexOf("/");
@@ -48,7 +53,7 @@ Button {
         running: root.manualDownload
         filePath: root.filePath
         sourceUrl: root.displayUrl
-        downloadUserAgent: Booru.userAgent
+        downloadUserAgent: root.downloadUserAgent
         onDone: (path, width, height) => {
             root.previewReady = true
             if (!root.imageData.width || !root.imageData.height) {
@@ -80,7 +85,7 @@ Button {
         root.showActions = false;
         const targetDir = root.downloadPath;
         const targetPath = `${targetDir}/${root.fileName}`;
-        const userAgent = Booru.userAgent;
+        const userAgent = root.downloadUserAgent;
         const userAgentHeader = userAgent ? ` -H 'User-Agent: ${StringUtils.shellSingleQuoteEscape(userAgent)}'` : "";
         const switchwall = Directories.wallpaperSwitchScriptPath;
         const script = [
@@ -93,7 +98,7 @@ Button {
     }
 
     StyledToolTip {
-        text: `${StringUtils.wordWrap(root.imageData?.tags ?? "", root.maxTagStringLineLength)}`
+        text: `${StringUtils.wordWrap(root.imageData?.tooltip ?? root.imageData?.tags ?? "", root.maxTagStringLineLength)}`
     }
 
     onClicked: root.openPost()
@@ -214,7 +219,7 @@ Button {
                             id: openPostButton
                             Layout.fillWidth: true
                             visible: root.postUrl.length > 0
-                            buttonText: Translation.tr("Open Danbooru post")
+                            buttonText: root.postActionLabel
                             enabled: root.postUrl.length > 0
                             onClicked: root.openPost()
                         }
@@ -233,7 +238,7 @@ Button {
                             onClicked: {
                                 root.showActions = false;
                                 const targetPath = root.downloadPath;
-                                const userAgent = Booru.userAgent
+                                const userAgent = root.downloadUserAgent
                                 const userAgentHeader = userAgent ? ` -H 'User-Agent: ${StringUtils.shellSingleQuoteEscape(userAgent)}'` : ""
                                 Quickshell.execDetached(["bash", "-c",
                                     `mkdir -p '${StringUtils.shellSingleQuoteEscape(targetPath)}' && curl -sSL '${StringUtils.shellSingleQuoteEscape(root.fullUrl)}'${userAgentHeader} -o '${StringUtils.shellSingleQuoteEscape(targetPath)}/${StringUtils.shellSingleQuoteEscape(root.fileName)}' && notify-send '${StringUtils.shellSingleQuoteEscape(Translation.tr("Download complete"))}' '${StringUtils.shellSingleQuoteEscape(targetPath)}/${StringUtils.shellSingleQuoteEscape(root.fileName)}' -a 'Shell'`

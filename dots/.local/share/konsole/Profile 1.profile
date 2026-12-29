@@ -1,5 +1,5 @@
 [Appearance]
-ColorScheme=Remielle
+ColorScheme=ii-hina
 
 [General]
 Command=/bin/fish

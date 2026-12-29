@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Remielle wallpaper switcher.
+# ii-hina wallpaper switcher.
 # Switches the wallpaper/video and regenerates the active theme palette with
 # Matugen through matugen/apply-matugen.sh.
 # --mode, --type and --color are accepted for backward compatibility and ignored.
@@ -16,7 +16,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SHELL_CONFIG_FILE="$XDG_CONFIG_HOME/illogical-impulse/config.json"
 
 pre_process() {
-    # Remielle is always dark: keep GNOME/GTK apps on the dark variant.
+    # ii-hina is always dark: keep GNOME/GTK apps on the dark variant.
     gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
     gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
 

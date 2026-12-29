@@ -14,9 +14,11 @@ Item {
     anchors.fill: parent
     property bool translatorEnabled: Config.options.sidebar.translator.enable
     property bool danbooruEnabled: Config.options.sidebar.booru.enable
+    property bool wallpaperEnabled: Config.options.sidebar.wallpaper.enable
     property var tabButtonList: [
         ...(root.danbooruEnabled ? [{"icon": "bookmark_heart", "name": Translation.tr("Danbooru")}] : []),
-        ...(root.translatorEnabled ? [{"icon": "translate", "name": Translation.tr("Translator")}] : [])
+        ...(root.translatorEnabled ? [{"icon": "translate", "name": Translation.tr("Translator")}] : []),
+        ...(root.wallpaperEnabled ? [{"icon": "wallpaper", "name": Translation.tr("Wallpaper")}] : [])
     ]
     property int tabCount: swipeView.count
 
@@ -89,6 +91,7 @@ Item {
                 contentChildren: [
                     ...(root.danbooruEnabled ? [danbooru.createObject()] : []),
                     ...(root.translatorEnabled ? [translator.createObject()] : []),
+                    ...(root.wallpaperEnabled ? [wallpaper.createObject()] : []),
                     ...(root.tabButtonList.length === 0 ? [placeholder.createObject()] : []),
                 ]
             }
@@ -101,6 +104,10 @@ Item {
         Component {
             id: danbooru
             Danbooru {}
+        }
+        Component {
+            id: wallpaper
+            Wallpaper {}
         }
         Component {
             id: placeholder

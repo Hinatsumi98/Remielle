@@ -11,7 +11,8 @@ RippleButton {
 
     property bool translatorEnabled: Config.options.sidebar.translator.enable
     property bool danbooruEnabled: Config.options.sidebar.booru.enable
-    visible: translatorEnabled || danbooruEnabled
+    property bool wallpaperEnabled: Config.options.sidebar.wallpaper.enable
+    visible: translatorEnabled || danbooruEnabled || wallpaperEnabled
 
     property real buttonPadding: 5
     implicitWidth: distroIcon.width + buttonPadding * 2
@@ -30,6 +31,14 @@ RippleButton {
 
     Connections {
         target: Booru
+        function onResponseFinished() {
+            if (GlobalStates.sidebarLeftOpen) return;
+            root.showPing = true;
+        }
+    }
+
+    Connections {
+        target: Wallhaven
         function onResponseFinished() {
             if (GlobalStates.sidebarLeftOpen) return;
             root.showPing = true;

@@ -496,6 +496,15 @@ ContentPage {
             }
         }
 
+        ConfigSwitch {
+            buttonIcon: "wallpaper"
+            text: Translation.tr('Enable wallpaper tab')
+            checked: Config.options.sidebar.wallpaper.enable
+            onCheckedChanged: {
+                Config.options.sidebar.wallpaper.enable = checked;
+            }
+        }
+
         ContentSubsection {
             title: Translation.tr("Quick toggles")
             

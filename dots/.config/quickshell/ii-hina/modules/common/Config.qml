@@ -197,7 +197,7 @@ Singleton {
                 property int cornerStyle: 1 // 0: Hug | 1: Float | 2: Plain rectangle
                 property bool floatStyleShadow: true // Show shadow behind bar when cornerStyle == 1 (Float)
                 property bool borderless: false // true for no grouping of items
-                property string topLeftIcon: "remielle" // Options: "distro" or any icon name in ~/.config/quickshell/ii-hina/assets/icons
+                property string topLeftIcon: "ii-hina" // Options: "distro" or any icon name in ~/.config/quickshell/ii-hina/assets/icons
                 property bool showBackground: true
                 property bool verbose: true
                 property bool vertical: false
@@ -463,6 +463,9 @@ Singleton {
                 property JsonObject booru: JsonObject {
                     property bool enable: true
                     property int limit: 20
+                }
+                property JsonObject wallpaper: JsonObject {
+                    property bool enable: true
                 }
                 property JsonObject ai: JsonObject {
                     property bool textFadeIn: false

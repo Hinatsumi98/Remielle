@@ -5,6 +5,9 @@
 __pycache__/
 *.py[cod]
 
+# Never commit Danbooru API credentials
+api-keys.json
+
 /dots/.config/quickshell/ii-hina/.qmlls.ini
 
 # exp-update

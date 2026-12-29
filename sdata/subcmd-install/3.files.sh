@@ -225,15 +225,15 @@ v cleanup_legacy_dynamic_theme
 showfun migrate_legacy_shell_config
 v migrate_legacy_shell_config
 
-# Remielle extras: KDE color schemes & fastfetch config/portrait
-install_remielle_extras() {
+# ii-hina extras: KDE color schemes & fastfetch config/portrait
+install_ii_hina_extras() {
   if [ -d "dots/.local/share/color-schemes" ]; then
     install_dir "dots/.local/share/color-schemes" "${XDG_DATA_HOME}/color-schemes"
   fi
   if [ -d "dots/.config/fastfetch" ]; then
     install_dir__ignore_existing "dots/.config/fastfetch" "${XDG_CONFIG_HOME}/fastfetch"
-    if [ -f "dots/.config/fastfetch/remielle.png" ]; then
-      install_file "dots/.config/fastfetch/remielle.png" "${XDG_CONFIG_HOME}/fastfetch/remielle.png"
+    if [ -f "dots/.config/fastfetch/ii-hina.png" ]; then
+      install_file "dots/.config/fastfetch/ii-hina.png" "${XDG_CONFIG_HOME}/fastfetch/ii-hina.png"
     fi
   fi
   if [ -d "dots/.config/kate" ]; then
@@ -242,8 +242,8 @@ install_remielle_extras() {
   if [ -d "dots/.local/share/org.kde.syntax-highlighting/themes" ]; then
     install_dir "dots/.local/share/org.kde.syntax-highlighting/themes" "${XDG_DATA_HOME}/org.kde.syntax-highlighting/themes"
   fi
-  if [ -d "dots/.config/spicetify/Themes/Remielle" ]; then
-    install_dir "dots/.config/spicetify/Themes/Remielle" "${XDG_CONFIG_HOME}/spicetify/Themes/Remielle"
+  if [ -d "dots/.config/spicetify/Themes/ii-hina" ]; then
+    install_dir "dots/.config/spicetify/Themes/ii-hina" "${XDG_CONFIG_HOME}/spicetify/Themes/ii-hina"
   fi
 }
 
@@ -251,10 +251,10 @@ case "${EXPERIMENTAL_FILES_SCRIPT}" in
   true)source sdata/subcmd-install/3.files-exp.sh;;
   *)source sdata/subcmd-install/3.files-legacy.sh;;
 esac
-showfun install_remielle_extras
-v install_remielle_extras
+showfun install_ii_hina_extras
+v install_ii_hina_extras
 
-apply_remielle_spicetify() {
+apply_ii_hina_spicetify() {
   if ! command -v spicetify >/dev/null 2>&1; then
     return 0
   fi
@@ -264,20 +264,20 @@ apply_remielle_spicetify() {
     return 0
   fi
 
-  # Initialize config if needed, select Remielle before the first backup/apply,
+  # Initialize config if needed, select ii-hina before the first backup/apply,
   # then apply once. `backup apply` before selecting the theme applies the old
   # configuration and can leave the initial backup metadata empty on failure.
   if [[ ! -f "$spicetify_config" ]]; then
     x spicetify config
   fi
-  x spicetify config current_theme Remielle color_scheme Remielle inject_theme_js 1 inject_css 1 replace_colors 1 overwrite_assets 1
+  x spicetify config current_theme ii-hina color_scheme ii-hina inject_theme_js 1 inject_css 1 replace_colors 1 overwrite_assets 1
   x spicetify backup apply
-  printf "${STY_CYAN}[$0]: Spicetify Remielle theme configured. Restart Spotify if it was already open.${STY_RST}\n"
+  printf "${STY_CYAN}[$0]: Spicetify ii-hina theme configured. Restart Spotify if it was already open.${STY_RST}\n"
 }
-showfun apply_remielle_spicetify
-v apply_remielle_spicetify
+showfun apply_ii_hina_spicetify
+v apply_ii_hina_spicetify
 
-install_remielle_firefox_theme() {
+install_ii_hina_firefox_theme() {
   local src_dir="dots-extra/firefox/chrome"
   if [ ! -d "$src_dir" ]; then
     return 0
@@ -299,19 +299,19 @@ install_remielle_firefox_theme() {
       echo 'user_pref("browser.theme.dark-private-windows", true);' >> "$profile/user.js"
   done
 }
-showfun install_remielle_firefox_theme
-v install_remielle_firefox_theme
+showfun install_ii_hina_firefox_theme
+v install_ii_hina_firefox_theme
 
-install_remielle_nighttab() {
+install_ii_hina_nighttab() {
   local helper="sdata/subcmd-install/install-nighttab.sh"
   if [ -f "$helper" ]; then
     v bash "$helper"
   fi
 }
-showfun install_remielle_nighttab
-v install_remielle_nighttab
+showfun install_ii_hina_nighttab
+v install_ii_hina_nighttab
 
-apply_remielle_matugen() {
+apply_ii_hina_matugen() {
   local matugen_script="${XDG_CONFIG_HOME:-$HOME/.config}/matugen/apply-matugen.sh"
   if [[ ! -x "$matugen_script" ]]; then
     return 0
@@ -334,8 +334,8 @@ apply_remielle_matugen() {
     printf "${STY_YELLOW}[$0]: No wallpaper found for initial Matugen palette generation.${STY_RST}\n"
   fi
 }
-showfun apply_remielle_matugen
-v apply_remielle_matugen
+showfun apply_ii_hina_matugen
+v apply_ii_hina_matugen
 
 if [[ ! "$OS_GROUP_ID" == "fedora" ]]; then
   showfun install_google_sans_flex

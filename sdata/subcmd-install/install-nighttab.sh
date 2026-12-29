@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Stage the Remielle preset and guide the user through Firefox's supported
+# Stage the ii-hina preset and guide the user through Firefox's supported
 # add-on install + NightTab restore flow. Firefox does not install an XPI just
 # because it is copied into profile/extensions, and NightTab stores its data in
 # extension storage rather than reading a JSON file from the profile.
 XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-PRESET_SOURCE="${REPO_ROOT}/dots-extra/firefox/nighttab/remielle-moonlight.json"
+PRESET_SOURCE="${REPO_ROOT}/dots-extra/firefox/nighttab/ii-hina-moonlight.json"
 PRESET_DIR="${XDG_CONFIG_HOME}/illogical-impulse/nighttab"
-PRESET_PATH="${PRESET_DIR}/remielle-moonlight.json"
+PRESET_PATH="${PRESET_DIR}/ii-hina-moonlight.json"
 AMO_URL="https://addons.mozilla.org/firefox/addon/nighttab/"
 
 if [[ ! -f "$PRESET_SOURCE" ]]; then

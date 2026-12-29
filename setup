@@ -17,21 +17,21 @@ printf "${STY_CYAN}NOTE:
   The old \"./update.sh\"    is now \"./setup exp-update\"
   The old \"./uninstall.sh\" is now \"./setup uninstall\"${STY_RST}
 
-[$0]: Handle setup for Remielle (illogical-impulse).
+[$0]: Handle setup for ii-hina (illogical-impulse).
 
 Syntax:
   $0 <subcommand> [OPTIONS]...
 
 Subcommands:
-  install        Interactive pick-and-choose installer for Remielle dotfiles.
+  install        Interactive pick-and-choose installer for ii-hina dotfiles.
                  Note: To update to the latest, manually run \"git stash && git pull\" first.
   install-deps   Run the install step \"1. Install dependencies\"
   install-setups Run the install step \"2. Setup for permissions/services etc\"
   install-files  Run the install step \"3. Copying config files\"
   resetfirstrun  Reset firstrun state.
-  uninstall      Interactive pick-and-choose uninstaller for Remielle.
+  uninstall      Interactive pick-and-choose uninstaller for ii-hina.
 
-  exp-update     (Experimental) Update Remielle without full reinstall.
+  exp-update     (Experimental) Update ii-hina without full reinstall.
   exp-merge      (Experimental) Merge upstream changes with local configs using git rebase.
 
   virtmon        (For dev only) Create virtual monitors for testing multi-monitors.
@@ -42,7 +42,7 @@ Subcommands:
 For each <subcommand>, use -h for details:
   $0 <subcommand> -h
 
-${STY_BOLD}${STY_CYAN}Repository:${STY_UNDERLINE}https://github.com/Hinatsumi98/Remielle${STY_RST}${STY_BOLD}${STY_CYAN}\vert{} Upstream wiki:${STY_UNDERLINE}https://ii.clsty.link${STY_RST}${STY_RST}
+${STY_BOLD}${STY_CYAN}Repository:${STY_UNDERLINE}https://github.com/Hinatsumi98/ii-hina${STY_RST}${STY_BOLD}${STY_CYAN}\vert{} Upstream wiki:${STY_UNDERLINE}https://ii.clsty.link${STY_RST}${STY_RST}
 "
 }
 
@@ -52,7 +52,7 @@ select_install_steps() {
 
   if command -v whiptail &>/dev/null; then
     local choices
-    choices=$(whiptail --title "Remielle Installer" \
+    choices=$(whiptail --title "ii-hina Installer" \
       --checklist "Use SPACE to toggle steps to install, ENTER to continue:" 14 72 4 \
       "greeting" "0. Greeting & notes" ON \
       "deps"     "1. Install dependencies" ON \
@@ -66,7 +66,7 @@ select_install_steps() {
       selected+=("${item//\"/}")
     done
   else
-    printf "${STY_BOLD}${STY_CYAN}=== Remielle Pick-and-Choose Installer ===${STY_RST}\n"
+    printf "${STY_BOLD}${STY_CYAN}=== ii-hina Pick-and-Choose Installer ===${STY_RST}\n"
     printf "  1) 0. Greeting & notes\n"
     printf "  2) 1. Install dependencies\n"
     printf "  3) 2. Setup permissions & services\n"

@@ -1,4 +1,4 @@
--- Remielle (Moonlight Whispers / New Eridu) Theme
+-- ii-hina (Moonlight Whispers / New Eridu) Theme
 hl.config({
     general = {
         col = {

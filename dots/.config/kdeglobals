@@ -133,7 +133,7 @@ ForegroundPositive=#8ee3d4
 ForegroundVisited=#ab9be0
 
 [General]
-ColorScheme=RemielleMoonlight
+ColorScheme=ii-hina-moonlight
 LastUsedCustomAccentColor=155,212,255
 XftHintStyle=hintslight
 TerminalApplication=kitty -1

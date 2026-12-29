@@ -10,31 +10,74 @@ import Qt5Compat.GraphicalEffects
 import Quickshell
 
 /**
- * Danbooru results for the active theme. ratio:16/9 ~rating:g ~rating:s are
- * always fixed; extra tags can be added and looked up through Danbooru's tag API.
+ * Danbooru results for the active theme. Any query can be searched with free-form
+ * tags (with autocomplete from Danbooru's tag API); type /api in the tag input to
+ * connect an account and raise the search tag limit.
  */
 Item {
     id: danbooruRoot
     property real padding: 4
 
     readonly property var responses: Booru.responses
+    readonly property bool apiMode: ApiKeys.hasCommand(extraInput.text)
+    property string apiPreviousText: ""
     property string previewDownloadPath: Directories.booruPreviews
     property string downloadPath: Directories.booruDownloads
 
     function commitExtraTags() {
+        if (ApiKeys.hasCommand(extraInput.text)) {
+            danbooruRoot.submitApiCommand();
+            return;
+        }
         Booru.setExtraTagsText(extraInput.text, true);
         suggestionTimer.stop();
         Booru.clearTagSuggestions();
         extraInput.focus = false;
     }
 
+    function submitApiCommand() {
+        const text = extraInput.text;
+        if (!ApiKeys.hasCommand(text)) return;
+        suggestionTimer.stop();
+        Booru.clearTagSuggestions();
+        const restored = danbooruRoot.apiPreviousText.length > 0
+            ? danbooruRoot.apiPreviousText
+            : Booru.extraTags.join(" ");
+        danbooruRoot.apiPreviousText = "";
+        extraInput.text = restored;
+        ApiKeys.runCommand(text);
+    }
+
+    function startApiCommand() {
+        if (danbooruRoot.apiMode) {
+            extraInput.forceActiveFocus();
+            return;
+        }
+        danbooruRoot.apiPreviousText = extraInput.text;
+        ApiKeys.clearMessage();
+        extraInput.text = "/api ";
+        Booru.clearTagSuggestions();
+        suggestionTimer.stop();
+        extraInput.forceActiveFocus();
+    }
+
+    function cancelApiCommand() {
+        const restored = danbooruRoot.apiPreviousText.length > 0
+            ? danbooruRoot.apiPreviousText
+            : Booru.extraTags.join(" ");
+        danbooruRoot.apiPreviousText = "";
+        extraInput.text = restored;
+        ApiKeys.clearMessage();
+    }
+
     function syncExtraInput() {
+        if (danbooruRoot.apiMode) return;
         const joined = Booru.extraTags.join(" ");
         if (extraInput.text !== joined) extraInput.text = joined;
     }
 
     Component.onCompleted: {
-        if (Booru.responses.length === 0) {
+        if (Booru.responses.length === 0 && Booru.runningRequests === 0 && Booru.pendingPage <= 0) {
             Booru.makeRequest(1);
         }
     }
@@ -51,7 +94,7 @@ Item {
         interval: 220
         repeat: false
         onTriggered: {
-            if (extraInput.activeFocus) Booru.loadTagSuggestions(extraInput.text);
+            if (extraInput.activeFocus && !danbooruRoot.apiMode) Booru.loadTagSuggestions(extraInput.text);
         }
     }
 
@@ -66,7 +109,7 @@ Item {
         }
         spacing: danbooruRoot.padding
 
-        Rectangle { // Fixed + custom query bar
+        Rectangle { // Current query summary bar
             Layout.fillWidth: true
             implicitHeight: queryRow.implicitHeight + 10
             radius: Appearance.rounding.small
@@ -79,7 +122,7 @@ Item {
                     leftMargin: 8
                     rightMargin: 4
                 }
-                spacing: 6
+                spacing: 4
 
                 MaterialSymbol {
                     text: "search"
@@ -89,10 +132,25 @@ Item {
 
                 StyledText {
                     Layout.fillWidth: true
-                    text: Booru.fixedQuery
+                    text: Booru.queryString.length > 0 ? Booru.queryString : Translation.tr("All posts")
                     elide: Text.ElideRight
                     font.pixelSize: Appearance.font.pixelSize.smaller
                     color: Appearance.colors.colOnLayer2
+                }
+
+                ApiInputBoxIndicator {
+                    visible: ApiKeys.danbooruConnected
+                    icon: "key"
+                    text: ApiKeys.danbooruLogin
+                    tooltipText: Translation.tr("Danbooru account connected. Type /api clear to disconnect.")
+                }
+
+                ApiCommandButton {
+                    buttonText: "/api"
+                    onClicked: danbooruRoot.startApiCommand()
+                    StyledToolTip {
+                        text: Translation.tr("Connect a Danbooru account (raises tag limit)")
+                    }
                 }
 
                 RippleButton {
@@ -139,32 +197,64 @@ Item {
                     color: Appearance.colors.colPrimary
                 }
 
-                StyledTextInput {
-                    id: extraInput
+                Item {
                     Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignVCenter
-                    clip: true
-                    text: Booru.extraTags.join(" ")
-                    color: Appearance.colors.colOnLayer2
-                    selectionColor: Appearance.colors.colSecondaryContainer
-                    selectedTextColor: Appearance.m3colors.m3onSecondaryContainer
-                    font.pixelSize: Appearance.font.pixelSize.smaller
-                    onTextEdited: suggestionTimer.restart()
-                    onActiveFocusChanged: {
-                        if (activeFocus) {
-                            if (text.trim().length > 0) suggestionTimer.restart();
-                            else Booru.loadTagSuggestions("");
-                        } else {
-                            suggestionTimer.stop();
+                    Layout.preferredHeight: extraInput.implicitHeight
+
+                    StyledText {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: parent.width
+                        visible: extraInput.text.length === 0
+                        text: Translation.tr("Add tags or /api …")
+                        elide: Text.ElideRight
+                        font.pixelSize: Appearance.font.pixelSize.smaller
+                        color: Appearance.colors.colOnLayer2Disabled
+                    }
+
+                    StyledTextInput {
+                        id: extraInput
+                        anchors.fill: parent
+                        clip: true
+                        verticalAlignment: TextInput.AlignVCenter
+                        text: Booru.extraTags.join(" ")
+                        color: Appearance.colors.colOnLayer2
+                        selectionColor: Appearance.colors.colSecondaryContainer
+                        selectedTextColor: Appearance.m3colors.m3onSecondaryContainer
+                        font.pixelSize: Appearance.font.pixelSize.smaller
+                        onTextEdited: {
+                            if (ApiKeys.hasCommand(text)) {
+                                suggestionTimer.stop();
+                                Booru.clearTagSuggestions();
+                            } else {
+                                suggestionTimer.restart();
+                            }
                         }
-                    }
-                    Keys.onReturnPressed: (event) => {
-                        danbooruRoot.commitExtraTags();
-                        event.accepted = true;
-                    }
-                    Keys.onEnterPressed: (event) => {
-                        danbooruRoot.commitExtraTags();
-                        event.accepted = true;
+                        onActiveFocusChanged: {
+                            if (activeFocus) {
+                                if (ApiKeys.hasCommand(text)) {
+                                    suggestionTimer.stop();
+                                    Booru.clearTagSuggestions();
+                                } else if (text.trim().length > 0) {
+                                    suggestionTimer.restart();
+                                } else {
+                                    Booru.loadTagSuggestions("");
+                                }
+                            } else {
+                                suggestionTimer.stop();
+                            }
+                        }
+                        Keys.onReturnPressed: (event) => {
+                            danbooruRoot.commitExtraTags();
+                            event.accepted = true;
+                        }
+                        Keys.onEnterPressed: (event) => {
+                            danbooruRoot.commitExtraTags();
+                            event.accepted = true;
+                        }
+                        Keys.onEscapePressed: (event) => {
+                            if (danbooruRoot.apiMode) danbooruRoot.cancelApiCommand();
+                            event.accepted = true;
+                        }
                     }
                 }
 
@@ -182,7 +272,7 @@ Item {
                         horizontalAlignment: Text.AlignHCenter
                         iconSize: Appearance.font.pixelSize.normal
                         color: Appearance.colors.colOnLayer2
-                        text: "check"
+                        text: danbooruRoot.apiMode ? "key" : "check"
                     }
 
                     onClicked: danbooruRoot.commitExtraTags()
@@ -190,9 +280,14 @@ Item {
             }
         }
 
+        ApiCommandPanel {
+            Layout.fillWidth: true
+            visible: danbooruRoot.apiMode || ApiKeys.message.length > 0
+        }
+
         Flow { // Applied extra tag chips
             Layout.fillWidth: true
-            visible: Booru.extraTags.length > 0
+            visible: Booru.extraTags.length > 0 && !danbooruRoot.apiMode
             spacing: 6
 
             Repeater {
@@ -238,7 +333,7 @@ Item {
         Rectangle { // Danbooru tag suggestions
             id: suggestionPanel
             Layout.fillWidth: true
-            visible: Booru.loadingTagSuggestions || Booru.tagSuggestions.length > 0
+            visible: !danbooruRoot.apiMode && (Booru.loadingTagSuggestions || Booru.tagSuggestions.length > 0)
             implicitHeight: suggestionColumn.implicitHeight + 10
             radius: Appearance.rounding.small
             color: Appearance.colors.colLayer1
@@ -360,7 +455,7 @@ Item {
                 shown: Booru.responses.length === 0 && Booru.runningRequests === 0
                 icon: "bookmark_heart"
                 title: Translation.tr("Danbooru")
-                description: Booru.fixedQuery
+                description: Booru.queryString.length > 0 ? Booru.queryString : Translation.tr("Search Danbooru tags or type /api to connect")
                 shape: MaterialShape.Shape.Bun
             }
 

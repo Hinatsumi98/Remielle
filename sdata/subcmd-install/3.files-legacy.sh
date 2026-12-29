@@ -25,8 +25,8 @@ case "${SKIP_MISCCONF}" in
     if [ -d "dots/.local/share/org.kde.syntax-highlighting/themes" ]; then
       install_dir "dots/.local/share/org.kde.syntax-highlighting/themes" "${XDG_DATA_HOME}"/org.kde.syntax-highlighting/themes
     fi
-    if [ -d "dots/.config/spicetify/Themes/Remielle" ]; then
-      install_dir "dots/.config/spicetify/Themes/Remielle" "${XDG_CONFIG_HOME}"/spicetify/Themes/Remielle
+    if [ -d "dots/.config/spicetify/Themes/ii-hina" ]; then
+      install_dir "dots/.config/spicetify/Themes/ii-hina" "${XDG_CONFIG_HOME}"/spicetify/Themes/ii-hina
     fi
     ;;
 esac
@@ -89,4 +89,4 @@ case "${SKIP_HYPRLAND}" in
 esac
 
 install_file "dots/.local/share/icons/illogical-impulse.svg" "${XDG_DATA_HOME}"/icons/illogical-impulse.svg
-install_file "dots/.local/share/icons/remielle.svg" "${XDG_DATA_HOME}"/icons/remielle.svg
+install_file "dots/.local/share/icons/ii-hina.svg" "${XDG_DATA_HOME}"/icons/ii-hina.svg

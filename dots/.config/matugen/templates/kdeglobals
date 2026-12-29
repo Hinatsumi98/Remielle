@@ -133,7 +133,7 @@ ForegroundPositive={{ colors.secondary.default.red }},{{ colors.secondary.defaul
 ForegroundVisited={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
 
 [General]
-ColorScheme=RemielleMoonlight
+ColorScheme=ii-hina-moonlight
 LastUsedCustomAccentColor={{ colors.primary.default.red }},{{ colors.primary.default.green }},{{ colors.primary.default.blue }}
 XftHintStyle=hintslight
 TerminalApplication=kitty -1

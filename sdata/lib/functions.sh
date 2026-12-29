@@ -498,9 +498,9 @@ function cleanup_legacy_dynamic_theme(){
 
   # Preserve user-added Danbooru tags while retiring the old theme-switcher state.
   local legacy_state="$state_home/theme-switcher"
-  local remielle_state="$state_home/remielle"
-  if [[ "$dry_run" != "true" && -f "$legacy_state/booru-extra-tags" && ! -e "$remielle_state/booru-extra-tags" ]]; then
-    mkdir -p -- "$remielle_state" && cp -f -- "$legacy_state/booru-extra-tags" "$remielle_state/booru-extra-tags"
+  local ii_hina_state="$state_home/ii-hina"
+  if [[ "$dry_run" != "true" && -f "$legacy_state/booru-extra-tags" && ! -e "$ii_hina_state/booru-extra-tags" ]]; then
+    mkdir -p -- "$ii_hina_state" && cp -f -- "$legacy_state/booru-extra-tags" "$ii_hina_state/booru-extra-tags"
   fi
 
   local found=0 failed=0 path

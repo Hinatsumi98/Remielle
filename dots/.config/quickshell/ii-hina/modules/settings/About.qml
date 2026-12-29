@@ -87,16 +87,16 @@ ContentPage {
             Layout.bottomMargin: 10
             IconImage {
                 implicitSize: 80
-                source: Quickshell.iconPath("remielle")
+                source: Quickshell.iconPath("ii-hina")
             }
             ColumnLayout {
                 Layout.alignment: Qt.AlignVCenter
                 StyledText {
-                    text: "Remielle"
+                    text: "ii-hina"
                     font.pixelSize: Appearance.font.pixelSize.title
                 }
                 StyledText {
-                    text: "https://github.com/Hinatsumi98/Remielle"
+                    text: "https://github.com/Hinatsumi98/ii-hina"
                     font.pixelSize: Appearance.font.pixelSize.normal
                     textFormat: Text.MarkdownText
                     onLinkActivated: (link) => {
@@ -115,7 +115,7 @@ ContentPage {
                 materialIcon: "auto_stories"
                 mainText: Translation.tr("Documentation")
                 onClicked: {
-                    Qt.openUrlExternally("https://github.com/Hinatsumi98/Remielle#readme")
+                    Qt.openUrlExternally("https://github.com/Hinatsumi98/ii-hina#readme")
                 }
             }
             RippleButtonWithIcon {
@@ -123,14 +123,14 @@ ContentPage {
                 materialIconFill: false
                 mainText: Translation.tr("Issues")
                 onClicked: {
-                    Qt.openUrlExternally("https://github.com/Hinatsumi98/Remielle/issues")
+                    Qt.openUrlExternally("https://github.com/Hinatsumi98/ii-hina/issues")
                 }
             }
             RippleButtonWithIcon {
                 materialIcon: "forum"
                 mainText: Translation.tr("Discussions")
                 onClicked: {
-                    Qt.openUrlExternally("https://github.com/Hinatsumi98/Remielle/discussions")
+                    Qt.openUrlExternally("https://github.com/Hinatsumi98/ii-hina/discussions")
                 }
             }
             RippleButtonWithIcon {

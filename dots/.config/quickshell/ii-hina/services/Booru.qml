@@ -10,8 +10,9 @@ import QtQuick
 
 /**
  * Minimal Danbooru client for the sidebar.
- * ratio:16/9 ~rating:g ~rating:s are always fixed; the user may add any
- * additional Danbooru tags (including character tags).
+ * All search tags are user-provided so any Danbooru query (including character,
+ * ratio, and rating tags) can be searched. An optional account connected via
+ * /api raises the tag limit (member: 3 tags, Gold+: unlimited).
  */
 Singleton {
     id: root
@@ -22,15 +23,11 @@ Singleton {
     readonly property string providerName: "Danbooru"
     readonly property string apiUrl: "https://danbooru.donmai.us/posts.json"
     readonly property string tagsApiUrl: "https://danbooru.donmai.us/tags.json"
-    readonly property string fixedConstraints: "ratio:16/9 ~rating:g ~rating:s"
 
     property var extraTags: []
     property bool extraTagsReady: false
     readonly property bool queryReady: extraTagsReady
-    readonly property string fixedQuery: {
-        const parts = root.extraTags.concat([root.fixedConstraints]);
-        return parts.filter(part => typeof part === "string" && part.length > 0).join(" ");
-    }
+    readonly property string queryString: root.extraTags.join(" ")
 
     property var responses: []
     property int runningRequests: 0
@@ -42,10 +39,10 @@ Singleton {
     property int tagSuggestionSerial: 0
 
     // Browser-like User-Agents get challenged by Danbooru's Cloudflare; use a descriptive one.
-    readonly property string userAgent: "Remielle/1.0 (+https://github.com/Hinatsumi98/Remielle)"
-    readonly property string failMessage: Translation.tr("Couldn't load Danbooru.\nCheck your connection and try again.")
+    readonly property string userAgent: "ii-hina/1.0 (+https://github.com/Hinatsumi98/ii-hina)"
+    readonly property string failMessage: Translation.tr("Couldn't load Danbooru.\n\nCheck your connection and try again.")
 
-    property string booruExtraTagsPath: FileUtils.trimFileProtocol(`${Directories.home}/.local/state/remielle/booru-extra-tags`)
+    property string booruExtraTagsPath: FileUtils.trimFileProtocol(`${Directories.home}/.local/state/ii-hina/booru-extra-tags`)
 
     IpcHandler {
         target: "booru"
@@ -74,24 +71,33 @@ Singleton {
         onTriggered: booruExtraTagsView.reload()
     }
 
-    Component.onCompleted: root.reload()
-
-    function isFixedTag(token) {
-        const lower = String(token || "").toLowerCase();
-        return lower.startsWith("ratio:") || lower.includes("rating:");
+    Connections {
+        target: ApiKeys
+        function onLoadedChanged() {
+            if (ApiKeys.loaded) Qt.callLater(() => root.dispatchPendingRequest());
+        }
+        function onDanbooruCredentialsChanged() {
+            if (root.queryReady) root.searchFromFirstPage();
+        }
     }
+
+    Component.onCompleted: root.reload()
 
     function parseTags(text) {
         const result = [];
         for (const token of String(text || "").trim().split(/\s+/)) {
-            if (!token || root.isFixedTag(token)) continue;
+            if (!token) continue;
             if (!result.includes(token)) result.push(token);
         }
         return result;
     }
 
+    function sanitizedUrl(url) {
+        return String(url ?? "").replace(/([?&](?:api_key|apikey|login)=)[^&]*/gi, "$1***");
+    }
+
     function persistExtraTags(text) {
-        const stateDir = FileUtils.trimFileProtocol(`${Directories.home}/.local/state/remielle`);
+        const stateDir = FileUtils.trimFileProtocol(`${Directories.home}/.local/state/ii-hina`);
         const command = `mkdir -p '${StringUtils.shellSingleQuoteEscape(stateDir)}' && printf '%s' '${StringUtils.shellSingleQuoteEscape(text)}' > '${StringUtils.shellSingleQuoteEscape(root.booruExtraTagsPath)}'`;
         Quickshell.execDetached(["bash", "-c", command]);
     }
@@ -149,12 +155,6 @@ Singleton {
         const tokens = String(text || "").trim().split(/\s+/).filter(token => token.length > 0);
         let term = tokens.length > 0 ? tokens[tokens.length - 1] : "";
         term = term.replace(/^[-~]+/, "");
-        if (term.toLowerCase().startsWith("ratio:") || term.toLowerCase().includes("rating:")) {
-            root.tagSuggestionSerial++;
-            root.loadingTagSuggestions = false;
-            root.tagSuggestions = [];
-            return;
-        }
 
         const serial = ++root.tagSuggestionSerial;
         root.loadingTagSuggestions = true;
@@ -237,11 +237,15 @@ Singleton {
 
     function constructRequestUrl(page = 1) {
         const limit = Config.options?.sidebar?.booru?.limit ?? 20;
-        return `${root.apiUrl}?tags=${encodeURIComponent(root.fixedQuery)}&limit=${limit}&page=${page}`;
+        let url = `${root.apiUrl}?tags=${encodeURIComponent(root.queryString)}&limit=${limit}&page=${page}`;
+        if (ApiKeys.danbooruConnected) {
+            url += `&login=${encodeURIComponent(ApiKeys.danbooruLogin)}&api_key=${encodeURIComponent(ApiKeys.danbooruApiKey)}`;
+        }
+        return url;
     }
 
     function makeRequest(page = 1) {
-        if (!root.queryReady) {
+        if (!root.queryReady || !ApiKeys.loaded) {
             root.pendingPage = page
             if (!root.extraTagsReady) booruExtraTagsView.reload()
             return
@@ -252,7 +256,7 @@ Singleton {
         }
 
         const url = root.constructRequestUrl(page);
-        console.log("[Booru] Making request to " + url);
+        console.log("[Booru] Making request to " + root.sanitizedUrl(url));
 
         const generation = root.requestGeneration;
         const newResponse = root.booruResponseDataComponent.createObject(null, {
@@ -301,7 +305,26 @@ Singleton {
                 }
             } else {
                 console.log("[Booru] Request failed with status: " + xhr.status);
-                newResponse.message = root.failMessage;
+                let serverMessage = "";
+                let errorCode = "";
+                try {
+                    const payload = JSON.parse(xhr.responseText);
+                    serverMessage = String(payload?.message ?? payload?.error ?? "");
+                    errorCode = String(payload?.error ?? "");
+                } catch (e) {}
+                if (errorCode === "PostQuery::TagLimitError" || /tag limit/i.test(serverMessage)) {
+                    const tagLimitDetail = serverMessage.length > 0
+                        ? serverMessage
+                        : Translation.tr("You cannot search for more than 2 tags at a time.");
+                    newResponse.message = Translation.tr("%1\n\nConnect a Danbooru account with /api in the search bar (members can search 3 tags, Gold+ unlimited).")
+                        .arg(tagLimitDetail);
+                } else if (xhr.status === 401) {
+                    newResponse.message = Translation.tr("Danbooru rejected the API credentials.\n\nReconnect your account with /api in the search bar.");
+                } else {
+                    newResponse.message = serverMessage.length > 0
+                        ? `${root.failMessage}\n\n${serverMessage}`
+                        : root.failMessage;
+                }
             }
 
             root.runningRequests = Math.max(0, root.runningRequests - 1);

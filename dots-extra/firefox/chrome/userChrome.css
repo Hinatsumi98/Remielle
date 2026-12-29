@@ -1,16 +1,16 @@
-/* Remielle Moonlight / New Eridu — Full Firefox UI Theme (Rounded, No Excess Borders) */
+/* ii-hina Moonlight / New Eridu — Full Firefox UI Theme (Rounded, No Excess Borders) */
 :root {
-  --remielle-bg: #0b0a12;
-  --remielle-abyss: #060509;
-  --remielle-surface: #100e18;
-  --remielle-surface-alt: #16141f;
-  --remielle-surface-hi: #1d1a28;
-  --remielle-moonlight: #ee9fbe;
-  --remielle-moonlight-dim: rgba(238, 159, 190, 0.22);
-  --remielle-moonlight-soft: rgba(238, 159, 190, 0.12);
-  --remielle-violet: #ab9be0;
-  --remielle-fg: #efeaf2;
-  --remielle-muted: #8b8494;
+  --ii-hina-bg: #0b0a12;
+  --ii-hina-abyss: #060509;
+  --ii-hina-surface: #100e18;
+  --ii-hina-surface-alt: #16141f;
+  --ii-hina-surface-hi: #1d1a28;
+  --ii-hina-moonlight: #ee9fbe;
+  --ii-hina-moonlight-dim: rgba(238, 159, 190, 0.22);
+  --ii-hina-moonlight-soft: rgba(238, 159, 190, 0.12);
+  --ii-hina-violet: #ab9be0;
+  --ii-hina-fg: #efeaf2;
+  --ii-hina-muted: #8b8494;
 
   --lwt-accent-color: #060509 !important;
   --lwt-accent-color-inactive: #060509 !important;
@@ -60,32 +60,32 @@
 #TabsToolbar,
 #nav-bar,
 #PersonalToolbar {
-  background-color: var(--remielle-abyss) !important;
-  color: var(--remielle-fg) !important;
+  background-color: var(--ii-hina-abyss) !important;
+  color: var(--ii-hina-fg) !important;
   border: none !important;
   box-shadow: none !important;
 }
 
 #nav-bar {
-  background-color: var(--remielle-bg) !important;
+  background-color: var(--ii-hina-bg) !important;
 }
 
 #PersonalToolbar {
-  background-color: var(--remielle-bg) !important;
-  border-bottom: 1px solid var(--remielle-moonlight-dim) !important;
+  background-color: var(--ii-hina-bg) !important;
+  border-bottom: 1px solid var(--ii-hina-moonlight-dim) !important;
 }
 
 /* Bookmark toolbar items & folders */
 toolbarbutton.bookmark-item {
-  color: var(--remielle-fg) !important;
+  color: var(--ii-hina-fg) !important;
   border-radius: 8px !important;
   border: none !important;
 }
 
 toolbarbutton.bookmark-item:hover,
 toolbarbutton.bookmark-item[open="true"] {
-  background-color: var(--remielle-moonlight-soft) !important;
-  color: var(--remielle-moonlight) !important;
+  background-color: var(--ii-hina-moonlight-soft) !important;
+  color: var(--ii-hina-moonlight) !important;
 }
 
 /* Tabs: rounded, no double/excess outlines */
@@ -98,7 +98,7 @@ toolbarbutton.bookmark-item[open="true"] {
 }
 
 .tabbrowser-tab:hover > .tab-stack > .tab-background:not([selected="true"]) {
-  background-color: var(--remielle-moonlight-soft) !important;
+  background-color: var(--ii-hina-moonlight-soft) !important;
 }
 
 .tabbrowser-tab[selected="true"] > .tab-stack > .tab-background {
@@ -108,16 +108,16 @@ toolbarbutton.bookmark-item[open="true"] {
 }
 
 .tabbrowser-tab[selected="true"] .tab-label {
-  color: var(--remielle-moonlight) !important;
+  color: var(--ii-hina-moonlight) !important;
 }
 
 .tabbrowser-tab:not([selected="true"]) .tab-label {
-  color: var(--remielle-muted) !important;
+  color: var(--ii-hina-muted) !important;
 }
 
 /* URL bar & dropdown: clean rounded pill without stacked borders */
 #urlbar-background {
-  background-color: var(--remielle-surface) !important;
+  background-color: var(--ii-hina-surface) !important;
   border-radius: 12px !important;
   border: 1px solid rgba(238, 159, 190, 0.20) !important;
   box-shadow: none !important;
@@ -125,14 +125,14 @@ toolbarbutton.bookmark-item[open="true"] {
 
 #urlbar[focused="true"] > #urlbar-background,
 #urlbar[open="true"] > #urlbar-background {
-  background-color: var(--remielle-surface-alt) !important;
-  border-color: var(--remielle-moonlight) !important;
+  background-color: var(--ii-hina-surface-alt) !important;
+  border-color: var(--ii-hina-moonlight) !important;
   box-shadow: none !important;
 }
 
 .urlbarView {
-  background-color: var(--remielle-surface) !important;
-  color: var(--remielle-fg) !important;
+  background-color: var(--ii-hina-surface) !important;
+  color: var(--ii-hina-fg) !important;
   border-radius: 12px !important;
   border: 1px solid rgba(238, 159, 190, 0.20) !important;
 }
@@ -143,7 +143,7 @@ toolbarbutton.bookmark-item[open="true"] {
 
 .urlbarView-row[selected] {
   background-color: #4e2438 !important;
-  color: var(--remielle-fg) !important;
+  color: var(--ii-hina-fg) !important;
 }
 
 /* Bookmark folder popups, context menus, app menu, panels */
@@ -158,8 +158,8 @@ panelview,
 #PlacesToolbar menu {
   appearance: none !important;
   -moz-appearance: none !important;
-  background-color: var(--remielle-surface) !important;
-  color: var(--remielle-fg) !important;
+  background-color: var(--ii-hina-surface) !important;
+  color: var(--ii-hina-fg) !important;
   border-radius: 12px !important;
   border: 1px solid rgba(238, 159, 190, 0.24) !important;
   box-shadow: none !important;
@@ -176,7 +176,7 @@ menu,
 .subviewbutton,
 toolbarbutton.subviewbutton {
   appearance: none !important;
-  color: var(--remielle-fg) !important;
+  color: var(--ii-hina-fg) !important;
   border-radius: 8px !important;
   border: none !important;
 }
@@ -189,12 +189,12 @@ menu[_moz-menuactive="true"],
 toolbarbutton.subviewbutton:hover,
 .subviewbutton[selected="true"] {
   background-color: #4e2438 !important;
-  color: var(--remielle-moonlight) !important;
+  color: var(--ii-hina-moonlight) !important;
 }
 
 menuitem[disabled="true"],
 .subviewbutton[disabled="true"] {
-  color: var(--remielle-muted) !important;
+  color: var(--ii-hina-muted) !important;
 }
 
 menuseparator,
@@ -208,8 +208,8 @@ toolbarseparator,
 #sidebar-box,
 #sidebar-header,
 #sidebar {
-  background-color: var(--remielle-abyss) !important;
-  color: var(--remielle-fg) !important;
+  background-color: var(--ii-hina-abyss) !important;
+  color: var(--ii-hina-fg) !important;
   border: none !important;
 }
 
@@ -220,25 +220,25 @@ toolbarseparator,
 }
 
 findbar {
-  background-color: var(--remielle-surface) !important;
-  color: var(--remielle-fg) !important;
-  border-top: 1px solid var(--remielle-moonlight-dim) !important;
+  background-color: var(--ii-hina-surface) !important;
+  color: var(--ii-hina-fg) !important;
+  border-top: 1px solid var(--ii-hina-moonlight-dim) !important;
   border-bottom: none !important;
 }
 
 #statuspanel-label {
-  background-color: var(--remielle-surface) !important;
-  color: var(--remielle-moonlight) !important;
-  border: 1px solid var(--remielle-moonlight-dim) !important;
+  background-color: var(--ii-hina-surface) !important;
+  color: var(--ii-hina-moonlight) !important;
+  border: 1px solid var(--ii-hina-moonlight-dim) !important;
   border-radius: 8px !important;
 }
 
 .toolbarbutton-1 {
-  color: var(--remielle-fg) !important;
+  color: var(--ii-hina-fg) !important;
   border-radius: 10px !important;
   border: none !important;
 }
 
 .toolbarbutton-1:hover {
-  background-color: var(--remielle-moonlight-soft) !important;
+  background-color: var(--ii-hina-moonlight-soft) !important;
 }

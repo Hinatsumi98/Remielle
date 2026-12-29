@@ -28,7 +28,7 @@ ApplicationWindow {
         Quickshell.execDetached(["notify-send", Translation.tr("Welcome app"), Translation.tr("Enjoy! You can reopen the welcome app any time with <tt>Super+Shift+Alt+/</tt>. To open the settings app, hit <tt>Super+I</tt>"), "-a", "Shell"]);
         Qt.quit();
     }
-    title: Translation.tr("Remielle Welcome")
+    title: Translation.tr("ii-hina Welcome")
 
     Component.onCompleted: {
         Config.readWriteDelay = 0 // Welcome app always only sets one var at a time so delay isn't needed
@@ -349,7 +349,7 @@ ApplicationWindow {
                             nerdIcon: "󰊤"
                             mainText: Translation.tr("GitHub")
                             onClicked: {
-                                Qt.openUrlExternally("https://github.com/Hinatsumi98/Remielle");
+                                Qt.openUrlExternally("https://github.com/Hinatsumi98/ii-hina");
                             }
                         }
                         RippleButtonWithIcon {

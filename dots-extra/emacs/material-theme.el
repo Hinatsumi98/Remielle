@@ -1,27 +1,27 @@
-;;; material-theme.el --- Remielle (Moonlight Whispers / New Eridu) theme
+;;; material-theme.el --- ii-hina (Moonlight Whispers / New Eridu) theme
 
 ;; Copyright (C) 2025
 
-;; Author: Generated (Improved); Remielle palette adaptation
+;; Author: Generated (Improved); ii-hina palette adaptation
 ;; Version: 1.3
 ;; Package-Requires: ((emacs "24.1"))
 ;; Keywords: faces
 
 ;;; Commentary:
 
-;; A static Remielle (Genshin Impact / New Eridu Moonlight) theme:
+;; A static ii-hina (Genshin Impact / New Eridu Moonlight) theme:
 ;; - Better source block distinction
 ;; - Improved text visibility when selected
 ;; - Refined org-mode styling with hidden asterisks
 ;; - Enhanced contrast and readability
 ;; - Seamless integration of source blocks with consistent styling
 ;;
-;; Colors are defined directly from the Remielle palette; no generated
+;; Colors are defined directly from the ii-hina palette; no generated
 ;; theme or SCSS files are read at runtime.
 
 ;;; Code:
 
-(deftheme material "Remielle Moonlight static theme.")
+(deftheme material "ii-hina Moonlight static theme.")
 
 (let* (
       (bg "#0b0a12")

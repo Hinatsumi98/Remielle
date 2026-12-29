@@ -1,4 +1,4 @@
-/* Remielle Moonlight — NightTab, Settings (about:*), Rounded Cards & Scrollbars */
+/* ii-hina Moonlight — NightTab, Settings (about:*), Rounded Cards & Scrollbars */
 :root,
 :host {
   --in-content-page-background: {{ colors.background.default.hex }} !important;

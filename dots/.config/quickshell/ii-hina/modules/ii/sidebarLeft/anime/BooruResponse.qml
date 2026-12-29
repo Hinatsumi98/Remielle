@@ -15,6 +15,10 @@ Rectangle {
 
     property string previewDownloadPath
     property string downloadPath
+    property string providerName: Booru.providerName
+    property string postActionLabel: Translation.tr("Open Danbooru post")
+    property string downloadUserAgent: Booru.userAgent
+    property bool preferPreviewForDisplay: false
 
     signal nextPageRequested(int page)
 
@@ -73,7 +77,7 @@ Rectangle {
                     anchors.centerIn: parent
                     font.pixelSize: Appearance.font.pixelSize.large
                     color: Appearance.m3colors.m3onSecondaryContainer
-                    text: Booru.providerName
+                    text: root.providerName
                 }
             }
             Item { Layout.fillWidth: true }
@@ -182,6 +186,9 @@ Rectangle {
                         manualDownload: true
                         previewDownloadPath: root.previewDownloadPath
                         downloadPath: root.downloadPath
+                        postActionLabel: root.postActionLabel
+                        downloadUserAgent: root.downloadUserAgent
+                        preferPreviewForDisplay: root.preferPreviewForDisplay
                     }
                 }
             }
@@ -189,7 +196,7 @@ Rectangle {
 
         RippleButton { // Next page button
             id: button
-            visible: root.responseData.page > 0
+            visible: root.responseData.page > 0 && (root.responseData.hasMore ?? true)
             Layout.alignment: Qt.AlignRight
             implicitHeight: 30
             leftPadding: 10

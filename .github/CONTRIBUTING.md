@@ -1,4 +1,4 @@
-# Contributing to remielle
+# Contributing to ii-hina
 
 This repository is a Moonlight-themed fork based on [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland).
 

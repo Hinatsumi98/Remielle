@@ -64,7 +64,7 @@ ApplicationWindow {
 
     visible: true
     onClosing: Qt.quit()
-    title: "Remielle Settings"
+    title: "ii-hina Settings"
 
     Component.onCompleted: {
         Config.readWriteDelay = 0 // Settings app always only sets one var at a time so delay isn't needed
@@ -124,7 +124,7 @@ ApplicationWindow {
                 spacing: 8
 
                 CustomIcon {
-                    source: "remielle-symbolic"
+                    source: "ii-hina-symbolic"
                     colorize: true
                     color: Appearance.colors.colPrimary
                     width: 22
@@ -135,7 +135,7 @@ ApplicationWindow {
 
                 StyledText {
                     color: Appearance.colors.colOnLayer0
-                    text: Translation.tr("Remielle Settings")
+                    text: Translation.tr("ii-hina Settings")
                     font {
                         family: Appearance.font.family.title
                         pixelSize: Appearance.font.pixelSize.title

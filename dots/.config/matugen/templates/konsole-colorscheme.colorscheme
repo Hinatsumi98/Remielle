@@ -44,6 +44,6 @@ Color={{ colors.on_surface_variant.default.red }},{{ colors.on_surface_variant.d
 Color={{ colors.on_surface.default.red }},{{ colors.on_surface.default.green }},{{ colors.on_surface.default.blue }}
 [General]
 Blur=true
-Description=Remielle (New Eridu Moonlight)
+Description=ii-hina (New Eridu Moonlight)
 Opacity=0.90
 Wallpaper=

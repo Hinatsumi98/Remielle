@@ -5,7 +5,7 @@
 # browser without the picture, because Lens ties the results to the client that uploaded.
 # So this writes a page that holds the image inline and posts it to Lens as a form when the
 # browser opens it, then deletes the page a minute later.
-# The page is on screen while the upload runs, so it matches the static dark Remielle
+# The page is on screen while the upload runs, so it matches the static dark ii-hina
 # palette and says what it is doing instead of flashing white. (PNG stays: JPEG came out
 # larger for UI screenshots.)
 set -euo pipefail

@@ -21,7 +21,7 @@ if [[ ! -f "$MATUGEN_CONFIG" || ! -d "$MATUGEN_DIR/templates" ]]; then
     exit 2
 fi
 if ! command -v matugen >/dev/null 2>&1; then
-    echo "Matugen is not installed; install it with the Remielle setup installer." >&2
+    echo "Matugen is not installed; install it with the ii-hina setup installer." >&2
     exit 127
 fi
 
@@ -65,16 +65,16 @@ copy_generated gtk-3.css "$XDG_CONFIG_HOME/gtk-3.0/gtk.css"
 copy_generated gtk-4.css "$XDG_CONFIG_HOME/gtk-4.0/gtk.css"
 
 # Desktop apps keep their configured names while receiving fresh Matugen colors.
-SPICETIFY_THEME="Remielle"
-KDE_SCHEME="RemielleMoonlight"
+SPICETIFY_THEME="ii-hina"
+KDE_SCHEME="ii-hina-moonlight"
 copy_generated spicetify-color.ini "$XDG_CONFIG_HOME/spicetify/Themes/$SPICETIFY_THEME/color.ini"
 copy_generated spicetify-user.css "$XDG_CONFIG_HOME/spicetify/Themes/$SPICETIFY_THEME/user.css"
 copy_generated kde-colorscheme.colors "$XDG_DATA_HOME/color-schemes/$KDE_SCHEME.colors"
-copy_generated konsole-colorscheme.colorscheme "$XDG_DATA_HOME/konsole/Remielle.colorscheme"
-copy_generated kate-syntax.theme "$XDG_DATA_HOME/org.kde.syntax-highlighting/themes/remielle-moonlight.theme"
+copy_generated konsole-colorscheme.colorscheme "$XDG_DATA_HOME/konsole/ii-hina.colorscheme"
+copy_generated kate-syntax.theme "$XDG_DATA_HOME/org.kde.syntax-highlighting/themes/ii-hina-moonlight.theme"
 
 # NightTab remains a staged import preset; it carries Hina's static quote.
-copy_generated nighttab.json "$XDG_CONFIG_HOME/illogical-impulse/nighttab/remielle-moonlight.json"
+copy_generated nighttab.json "$XDG_CONFIG_HOME/illogical-impulse/nighttab/ii-hina-moonlight.json"
 
 # Apply the Matugen Firefox CSS to every discovered profile.
 for css in userChrome userContent; do

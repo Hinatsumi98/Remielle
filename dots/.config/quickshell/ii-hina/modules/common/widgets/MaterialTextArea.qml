@@ -5,7 +5,7 @@ import QtQuick.Controls.Material
 import QtQuick.Controls
 
 /**
- * Material 3 styled TextArea (Remielle Moonlight glass style)
+ * Material 3 styled TextArea (ii-hina Moonlight glass style)
  */
 TextArea {
     id: root

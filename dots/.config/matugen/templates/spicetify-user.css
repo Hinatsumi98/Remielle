@@ -1,7 +1,7 @@
-/* Remielle Moonlight / New Eridu Spicetify Remodel */
+/* ii-hina Moonlight / New Eridu Spicetify Remodel */
 :root {
-  --spice-remielle-rose: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.24);
-  --spice-remielle-violet: rgba({{ colors.tertiary.default.red }}, {{ colors.tertiary.default.green }}, {{ colors.tertiary.default.blue }}, 0.22);
+  --spice-ii-hina-rose: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.24);
+  --spice-ii-hina-violet: rgba({{ colors.tertiary.default.red }}, {{ colors.tertiary.default.green }}, {{ colors.tertiary.default.blue }}, 0.22);
 }
 
 .Root__main-view,
@@ -13,11 +13,11 @@
 
 .Root__nav-bar,
 .Root__right-sidebar {
-  border-right: 1px solid var(--spice-remielle-rose);
+  border-right: 1px solid var(--spice-ii-hina-rose);
 }
 
 .Root__now-playing-bar {
-  border-top: 1px solid var(--spice-remielle-rose);
+  border-top: 1px solid var(--spice-ii-hina-rose);
 }
 
 .main-card-card,
@@ -32,7 +32,7 @@
 }
 
 .main-card-card:hover {
-  border-color: var(--spice-remielle-rose);
+  border-color: var(--spice-ii-hina-rose);
 }
 
 .main-playButton-button,

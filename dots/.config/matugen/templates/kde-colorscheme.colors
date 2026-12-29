@@ -123,8 +123,8 @@ ForegroundNormal={{ colors.on_background.default.red }},{{ colors.on_background.
 ForegroundPositive={{ colors.secondary.default.red }},{{ colors.secondary.default.green }},{{ colors.secondary.default.blue }}
 ForegroundVisited={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
 [General]
-ColorScheme=RemielleMoonlight
-Name=Remielle Moonlight
+ColorScheme=ii-hina-moonlight
+Name=ii-hina Moonlight
 shadeSortColumn=true
 
 [KDE]

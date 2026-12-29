@@ -2,7 +2,7 @@
 # It's not for directly running.
 # shellcheck shell=bash
 
-printf "${STY_CYAN}=== Remielle Selective Uninstaller ===${STY_RST}\n"
+printf "${STY_CYAN}=== ii-hina Selective Uninstaller ===${STY_RST}\n"
 printf "${STY_YELLOW}Note:${STY_RST} Pick and choose which components installed by \"./setup install\" you want to remove.\n"
 if [[ "${UNINSTALL_DRY_RUN}" == true ]]; then
   printf "${STY_GREEN}[DRY-RUN] No files, groups, or packages will be modified.${STY_RST}\n"
@@ -132,11 +132,11 @@ MENU_IDS=(
 MENU_LABELS=(
   "Config files & dotfiles (from INSTALLED_LISTFILE)"
   "Empty config directories (~/.config, ~/.local/share/konsole)"
-  "Firefox Remielle Moonlight CSS & NightTab preset (chrome/)"
+  "Firefox ii-hina Moonlight CSS & NightTab preset (chrome/)"
   "NightTab Firefox extension XPI (nighttab@zombieFox.xpi)"
-  "Spicetify Remielle theme (~/.config/spicetify/Themes/Remielle)"
-  "Kate syntax theme (remielle-moonlight.theme)"
-  "KDE color scheme (RemielleMoonlight.colors)"
+  "Spicetify ii-hina theme (~/.config/spicetify/Themes/ii-hina)"
+  "Kate syntax theme (ii-hina-moonlight.theme)"
+  "KDE color scheme (ii-hina-moonlight.colors)"
   "Fastfetch config & portrait (~/.config/fastfetch)"
   "System groups & i2c-dev.conf (video, i2c, input)"
   "Installed distro packages/dependencies (uninstall-deps.sh)"
@@ -244,11 +244,11 @@ fi
 mapfile -t FF_PROFILES < <(find "$HOME/.config/mozilla/firefox" "$HOME/.mozilla/firefox" -maxdepth 2 -name "prefs.js" 2>/dev/null | xargs -r -n1 dirname)
 
 if [[ "${DO_REMOVE[firefox_theme]:-0}" -eq 1 ]]; then
-  printf "${STY_CYAN}[3] Firefox Remielle Moonlight CSS & NightTab preset...${STY_RST}\n"
+  printf "${STY_CYAN}[3] Firefox ii-hina Moonlight CSS & NightTab preset...${STY_RST}\n"
   for profile in "${FF_PROFILES[@]}"; do
     remove_path "$profile/chrome/userChrome.css"
     remove_path "$profile/chrome/userContent.css"
-    remove_path "$profile/chrome/nighttab-remielle-moonlight.json"
+    remove_path "$profile/chrome/nighttab-ii-hina-moonlight.json"
   done
 fi
 
@@ -260,18 +260,18 @@ if [[ "${DO_REMOVE[nighttab_ext]:-0}" -eq 1 ]]; then
 fi
 
 if [[ "${DO_REMOVE[spicetify_theme]:-0}" -eq 1 ]]; then
-  printf "${STY_CYAN}[5] Spicetify Remielle theme...${STY_RST}\n"
-  remove_path "${XDG_CONFIG_HOME:-$HOME/.config}/spicetify/Themes/Remielle"
+  printf "${STY_CYAN}[5] Spicetify ii-hina theme...${STY_RST}\n"
+  remove_path "${XDG_CONFIG_HOME:-$HOME/.config}/spicetify/Themes/ii-hina"
 fi
 
 if [[ "${DO_REMOVE[kate_theme]:-0}" -eq 1 ]]; then
   printf "${STY_CYAN}[6] Kate syntax theme...${STY_RST}\n"
-  remove_path "${XDG_DATA_HOME:-$HOME/.local/share}/org.kde.syntax-highlighting/themes/remielle-moonlight.theme"
+  remove_path "${XDG_DATA_HOME:-$HOME/.local/share}/org.kde.syntax-highlighting/themes/ii-hina-moonlight.theme"
 fi
 
 if [[ "${DO_REMOVE[kde_colors]:-0}" -eq 1 ]]; then
   printf "${STY_CYAN}[7] KDE color scheme...${STY_RST}\n"
-  remove_path "${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/RemielleMoonlight.colors"
+  remove_path "${XDG_DATA_HOME:-$HOME/.local/share}/color-schemes/ii-hina-moonlight.colors"
 fi
 
 if [[ "${DO_REMOVE[fastfetch]:-0}" -eq 1 ]]; then

@@ -43,12 +43,12 @@ hl.window_rule({match = {class = ".*plasmawindowed.*" },                     flo
 hl.window_rule({match = {class = "kcm_.*" },                                  float = true})
 hl.window_rule({match = {class = ".*bluedevilwizard" },                      float = true})
 hl.window_rule({match = {title = ".*Welcome" },                              float = true})
-hl.window_rule({match = {title = "^(Remielle Settings|illogical-impulse Settings)$" }, float = true})
-hl.window_rule({match = {title = "^(Remielle Settings|illogical-impulse Settings)$" }, center = true})
-hl.window_rule({match = {title = "^(Remielle Settings|illogical-impulse Settings)$" }, no_blur = false})
+hl.window_rule({match = {title = "^(ii-hina Settings|illogical-impulse Settings)$" }, float = true})
+hl.window_rule({match = {title = "^(ii-hina Settings|illogical-impulse Settings)$" }, center = true})
+hl.window_rule({match = {title = "^(ii-hina Settings|illogical-impulse Settings)$" }, no_blur = false})
 hl.window_rule({match = {title = ".*Welcome" }, center = true})
 hl.window_rule({match = {title = ".*Welcome" }, no_blur = false})
--- Remielle frosted glass blur for Dolphin & terminals
+-- ii-hina frosted glass blur for Dolphin & terminals
 hl.window_rule({match = {class = "^(org\\.kde\\.dolphin)$" }, no_blur = false})
 hl.window_rule({match = {class = "^(org\\.kde\\.dolphin)$" }, opacity = "0.94 0.88"})
 hl.window_rule({match = {class = "^(kitty|foot|org\\.kde\\.konsole)$" }, no_blur = false})
