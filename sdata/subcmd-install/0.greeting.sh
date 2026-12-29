@@ -32,14 +32,22 @@ pause
 
 case $ask in
   false) true ;;
-  *) 
-    printf "${STY_BLUE}"
-    printf "${STY_BOLD}Do you want to confirm every time before a command executes?${STY_RST}\n"
-    printf "${STY_BLUE}"
-    printf "  y = Yes, ask me before executing each of them. (DEFAULT)\n"
-    printf "  n = No, I know everything this script will do, just execute them automatically.\n"
-    printf "  a = Abort.\n"
-    read -p "===> [Y/n/a]: " p
+  *)
+    if tui_can_use; then
+      p=$(tui_menu "Command confirmation" \
+        "Do you want to confirm every time before a command executes?" 15 82 3 \
+        "y" "Yes, ask me before each command (default)" \
+        "n" "No, execute them automatically" \
+        "a" "Abort") || p="a"
+    else
+      printf "${STY_BLUE}"
+      printf "${STY_BOLD}Do you want to confirm every time before a command executes?${STY_RST}\n"
+      printf "${STY_BLUE}"
+      printf "  y = Yes, ask me before executing each of them. (DEFAULT)\n"
+      printf "  n = No, I know everything this script will do, just execute them automatically.\n"
+      printf "  a = Abort.\n"
+      read -p "===> [Y/n/a]: " p
+    fi
     case $p in
       n) ask=false ;;
       a) exit 1 ;;

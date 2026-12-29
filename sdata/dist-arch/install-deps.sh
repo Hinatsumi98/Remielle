@@ -114,6 +114,10 @@ install_ii_hina_terminal_deps(){
     printf "${STY_CYAN}[$0]: Installing ii-hina terminal/fastfetch dependencies: ${pkgs[*]}${STY_RST}\n"
     x sudo pacman -S --needed --noconfirm "${pkgs[@]}"
   fi
+  if ! command -v upscayl >/dev/null 2>&1; then
+    printf "${STY_CYAN}[$0]: Installing wallpaper upscaler: upscayl-bin${STY_RST}\n"
+    x yay -S --needed --noconfirm upscayl-bin
+  fi
 }
 showfun install_ii_hina_terminal_deps
 v install_ii_hina_terminal_deps
@@ -146,10 +150,21 @@ case $SKIP_PLASMAINTG in
   true) true;;
   *)
     if $ask;then
-      echo -e "${STY_YELLOW}[$0]: NOTE: The size of \"plasma-browser-integration\" is ~600 KiB, but if you don't yet have KDE on your system it'll pull an extra ~600MiB of packages.${STY_RST}"
-      echo -e "${STY_YELLOW}It is needed if you want playtime of media in Firefox to be shown on the music controls widget.${STY_RST}"
-      echo -e "${STY_YELLOW}Install it? [y/N]${STY_RST}"
-      read -p "====> " p
+      if tui_can_use; then
+        if tui_yesno "Optional dependency" "Install plasma-browser-integration?
+
+It is ~600 KiB, but without KDE it can pull ~600 MiB of packages.
+It enables Firefox media playtime in the music controls widget." 12 78; then
+          p=y
+        else
+          p=n
+        fi
+      else
+        echo -e "${STY_YELLOW}[$0]: NOTE: The size of \"plasma-browser-integration\" is ~600 KiB, but if you don't yet have KDE on your system it'll pull an extra ~600MiB of packages.${STY_RST}"
+        echo -e "${STY_YELLOW}It is needed if you want playtime of media in Firefox to be shown on the music controls widget.${STY_RST}"
+        echo -e "${STY_YELLOW}Install it? [y/N]${STY_RST}"
+        read -p "====> " p
+      fi
     else
       p=y
     fi

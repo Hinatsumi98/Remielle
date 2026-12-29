@@ -11,12 +11,21 @@ function v(){
   local execute=true
   if $ask;then
     while true;do
-      echo -e "${STY_BLUE}Execute? ${STY_RST}"
-      echo "  y = Yes"
-      echo "  e = Exit now"
-      echo "  s = Skip this command (NOT recommended - your setup might not work correctly)"
-      echo "  yesforall = Yes and don't ask again; NOT recommended unless you really sure"
-      local p; read -p "====> " p
+      local p
+      if tui_can_use; then
+        p=$(tui_menu "Run this command?" "$*" 15 82 4 \
+          "y" "Yes - execute this command" \
+          "e" "Exit now" \
+          "s" "Skip this command (not recommended)" \
+          "yesforall" "Yes and don't ask again") || p="e"
+      else
+        echo -e "${STY_BLUE}Execute? ${STY_RST}"
+        echo "  y = Yes"
+        echo "  e = Exit now"
+        echo "  s = Skip this command (NOT recommended - your setup might not work correctly)"
+        echo "  yesforall = Yes and don't ask again; NOT recommended unless you really sure"
+        read -p "====> " p
+      fi
       case $p in
         [yY]) echo -e "${STY_BLUE}OK, executing...${STY_RST}" ;break ;;
         [eE]) echo -e "${STY_BLUE}Exiting...${STY_RST}" ;exit ;break ;;
@@ -34,13 +43,24 @@ function v(){
 function x(){
   if "$@";then local cmdstatus=0;else local cmdstatus=1;fi # 0=normal; 1=failed; 2=failed but ignored
   while [ $cmdstatus == 1 ] ;do
-    echo -e "${STY_RED}[$0]: Command \"${STY_GREEN}$*${STY_RED}\" has failed."
-    echo -e "You may need to resolve the problem manually BEFORE repeating this command."
-    echo -e "[Tip] If a certain package is failing to install, try installing it separately in another terminal.${STY_RST}"
-    echo "  r = Repeat this command (DEFAULT)"
-    echo "  e = Exit now"
-    echo "  i = Ignore this error and continue (your setup might not work correctly)"
-    local p; read -p " [R/e/i]: " p
+    local p
+    if tui_can_use; then
+      p=$(tui_menu "Command failed" "Command: $*
+
+Resolve the problem manually before repeating it.
+Tip: if a package is failing, try installing it separately in another terminal." 16 82 3 \
+        "r" "Repeat this command (default)" \
+        "e" "Exit now" \
+        "i" "Ignore this error and continue") || p="e"
+    else
+      echo -e "${STY_RED}[$0]: Command \"${STY_GREEN}$*${STY_RED}\" has failed."
+      echo -e "You may need to resolve the problem manually BEFORE repeating this command."
+      echo -e "[Tip] If a certain package is failing to install, try installing it separately in another terminal.${STY_RST}"
+      echo "  r = Repeat this command (DEFAULT)"
+      echo "  e = Exit now"
+      echo "  i = Ignore this error and continue (your setup might not work correctly)"
+      read -p " [R/e/i]: " p
+    fi
     case $p in
       [iI]) echo -e "${STY_BLUE}Alright, ignore and continue...${STY_RST}";cmdstatus=2;;
       [eE]) echo -e "${STY_BLUE}Alright, will exit.${STY_RST}";break;;
@@ -63,9 +83,14 @@ function showfun(){
 }
 function pause(){
   if [ ! "$ask" == "false" ];then
-    printf "${STY_FAINT}${STY_SLANT}"
-    local p; read -p "(Ctrl-C to abort, Enter to proceed)" p
-    printf "${STY_RST}"
+    if tui_can_use; then
+      tui_msgbox "ii-hina" "Press OK to continue.
+(Ctrl-C to abort)" 8 52 >/dev/null || true
+    else
+      printf "${STY_FAINT}${STY_SLANT}"
+      local p; read -p "(Ctrl-C to abort, Enter to proceed)" p
+      printf "${STY_RST}"
+    fi
   fi
 }
 function remove_bashcomments_emptylines(){

@@ -97,6 +97,17 @@ Button {
         Quickshell.execDetached(["bash", "-c", script]);
     }
 
+    function setAsTerminalImage() {
+        if (!root.fullUrl || root.fullUrl.length === 0 || root.isVideo) return;
+        root.showActions = false;
+        Quickshell.execDetached([
+            "bash",
+            Directories.setTerminalImageScriptPath,
+            root.fullUrl,
+            root.downloadUserAgent ?? ""
+        ]);
+    }
+
     StyledToolTip {
         text: `${StringUtils.wordWrap(root.imageData?.tooltip ?? root.imageData?.tags ?? "", root.maxTagStringLineLength)}`
     }
@@ -229,6 +240,14 @@ Button {
                             enabled: root.fullUrl.length > 0
                             buttonText: Translation.tr("Set as background")
                             onClicked: root.setAsBackground()
+                        }
+                        MenuButton {
+                            id: setTerminalImageButton
+                            Layout.fillWidth: true
+                            visible: !root.isVideo
+                            enabled: root.fullUrl.length > 0
+                            buttonText: Translation.tr("Set as terminal image")
+                            onClicked: root.setAsTerminalImage()
                         }
                         MenuButton {
                             id: downloadButton

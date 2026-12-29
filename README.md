@@ -26,13 +26,13 @@
 ## Latest Features
 
 - **Matugen dynamic theming** — Wallpaper changes regenerate a Material You palette with Matugen and update Quickshell, Hyprland/Hyprlock, Kitty, Foot, Fuzzel, Starship, Fastfetch, KDE/Dolphin/Kate/Konsole, Spicetify, GTK 3/4, Kvantum, wlogout, swaylock, Firefox `userChrome`/`userContent` CSS for detected profiles, and the staged NightTab import preset. Manual theme switching, snapshots, and the theme-selector keybind were removed; colors follow the current wallpaper automatically. The desktop quote and NightTab preset keep Hina's line: *“The rules will not protect you, but I will.”*
-- **Danbooru sidebar** — Search free-form Danbooru tags with autocomplete and no fixed constraints; extra tags are persisted at `~/.local/state/ii-hina/booru-extra-tags`. Anonymous searches are limited by Danbooru to 2 tags; type `/api <username> <api_key>` in the tag input to connect an account (members can search 3 tags, Gold+ unlimited). `/api status`, `/api clear`, and `/api help` manage the connection; credentials are validated before saving and stored with `0600` permissions at `~/.local/state/ii-hina/api-keys.json`. Click an image to open the Danbooru post in your browser, or right-click it (or use the menu button) and choose **Set as background** to download the original into `~/Pictures/ii-hina` and run the wallpaper switcher, which regenerates all Matugen colors.
+- **Danbooru sidebar** — Search free-form Danbooru tags with autocomplete and no fixed constraints; extra tags are persisted at `~/.local/state/ii-hina/booru-extra-tags`. Anonymous searches are limited by Danbooru to 2 tags; type `/api <username> <api_key>` in the tag input to connect an account (members can search 3 tags, Gold+ unlimited). `/api status`, `/api clear`, and `/api help` manage the connection; credentials are validated before saving and stored with `0600` permissions at `~/.local/state/ii-hina/api-keys.json`. Click an image to open the Danbooru post in your browser, or right-click it (or use the menu button) and choose **Set as background** to download the original into `~/Pictures/ii-hina` and run the wallpaper switcher, which regenerates all Matugen colors. Right-click and choose **Set as terminal image** to replace the Fastfetch portrait with that image.
 - **Wallpaper sidebar** — The third left-sidebar tab searches [Wallhaven](https://wallhaven.cc/) with a collapsible panel where every filter is toggleable: categories, purity, sorting/order, toplist range, aspect ratios, minimum resolution, exact resolutions, and color swatches. Right-click (or use the menu button) and choose **Set as background** to download the original into `~/Pictures/ii-hina` and run `switchwall.sh`. The `/api` command belongs to the Danbooru tab, not the Wallpaper tab.
 - **Glass Quickshell UI** — The `ii-hina` Quickshell config renders readable frosted-glass panels with a bottom-anchored bar, Matugen-derived tints, soft sheen, and Hyprland backdrop blur. The left sidebar keeps Danbooru first, Translator second, and Wallpaper third (all enabled by default; each can be toggled in Settings). The old manual theme-switcher and `kde-material-you-colors` setups were removed.
 
 ## Install
 
-Requires **Hyprland 0.55+** with Lua config support, **Quickshell**, and **Matugen** (installed by `./setup install-deps` on supported distros). Run as a normal user — never with `root` or `sudo`.
+Requires **Hyprland 0.55+** with Lua config support, **Quickshell**, **Matugen**, and **Upscayl** (installed by `./setup install-deps` on supported distros). Run as a normal user — never with `root` or `sudo`.
 
 ```bash
 git clone --recurse-submodules https://github.com/Hinatsumi98/ii-hina.git ~/ii-hina
@@ -41,7 +41,7 @@ chmod +x ./setup ./diagnose ./publish.sh
 ./setup install
 ```
 
-The interactive installer lets you pick individual steps (or run all):
+The interactive installer and uninstaller use a whiptail terminal UI (falling back to plain terminal prompts if whiptail is unavailable). The installer lets you pick individual steps (or run all):
 
 1. Install dependencies (including Matugen)
 2. Set up permissions, defaults, and services
@@ -80,12 +80,12 @@ Installed extras include the `ii-hina` Quickshell config under `~/.config/quicks
 - **Hyprland (Lua)** — Matugen-driven two-tone active borders, frosted-glass blur for Quickshell surfaces, Dolphin, terminals, Kate, and Spotify, centered floating Settings and Welcome windows, and custom overrides in `dots/.config/hypr/custom/`.
 - **Quickshell (`ii-hina`)** — Frosted-glass bottom bar, left/right sidebars, dock, notifications, OSD, settings, and wallpaper selector. Reads the live Matugen palette from `~/.config/matugen/generated/palette.json` with static fallbacks; all glass tints, borders, and sheen derive from Matugen variables. ii-hina branding uses the `ii-hina` emblem and custom Settings title.
 - **Sidebar** — Danbooru tab first (enabled by default) with free-form tags, tag suggestions, persisted extra tags, and optional `/api` account connection for higher tag limits; Translator tab second (enabled by default) using `trans`; Wallpaper tab third (enabled by default) with Wallhaven search and toggleable filters. Work-safety options to hide sensitive clipboard images and wallpapers remain in Settings.
-- **Terminals & shell** — Kitty, Foot, Fish, Starship, and Fastfetch with the fixed ii-hina portrait and real image protocols (Kitty `kitty-direct`, Konsole and Foot Sixel) using `--pipe false`.
+- **Terminals & shell** — Kitty, Foot, Fish, Starship, and Fastfetch with the default ii-hina portrait (changeable from the Danbooru image context menu) and real image protocols (Kitty `kitty-direct`, Konsole and Foot Sixel) using `--pipe false`.
 - **Apps & extras** — Matugen refreshes KDE/Dolphin colors (`kdeglobals` + `ii-hina-moonlight.colors`), Kate highlighting, Konsole, Spicetify `ii-hina`, Kvantum, wlogout, swaylock, Firefox `userChrome`/`userContent`, and the staged NightTab preset.
-- **Wallpapers & lock screens** — Bundled 4K (3840×2160) ii-hina default wallpaper. Hyprlock uses that wallpaper and receives Matugen colors; swaylock's config is Matugen-generated.
+- **Wallpapers & lock screens** — Bundled 5K (5120×2160) default wallpaper, with Upscayl available for upscaling low-resolution images from the wallpaper switcher. Hyprlock uses the default wallpaper and receives Matugen colors; swaylock's config is Matugen-generated.
 
 ## Credits & License
 
 - Based on [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse`) and [Hinatsumi98/anastasya](https://github.com/Hinatsumi98/anastasya), with [Quickshell](https://quickshell.outfoxxed.me/).
-- *Zenless Zone Zero* and its characters are © HoYoverse. Wallpaper art is fan/official work sourced via [Danbooru](https://danbooru.donmai.us): Moonlight Whispers — [post #11882349](https://danbooru.donmai.us/posts/11882349); night scene — [post #11061701](https://danbooru.donmai.us/posts/11061701) by m3ru; Fastfetch portrait — [post #12786019](https://danbooru.donmai.us/posts/12786019) by haru_(hoyaru_art). The desktop/NightTab quote preserves Sorasaki Hina's line. Artwork rights belong to their respective creators.
+- *Zenless Zone Zero* and its characters are © HoYoverse. Wallpaper art is fan/official work sourced via [Danbooru](https://danbooru.donmai.us): Moonlight Whispers — [post #11882349](https://danbooru.donmai.us/posts/11882349); night scene — [post #11061701](https://danbooru.donmai.us/posts/11061701) by m3ru; Fastfetch portrait — [post #12786019](https://danbooru.donmai.us/posts/12786019) by haru_(hoyaru_art). The bundled *Northern Twilight / 北国朝暮* default wallpaper is by 乃乃 (pwboss, 2026.12). The desktop/NightTab quote preserves Sorasaki Hina's line. Artwork rights belong to their respective creators.
 - Licensed under **GPL-3.0** — see [LICENSE](/LICENSE).

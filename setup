@@ -4,6 +4,7 @@ cd "$(dirname "$0")"
 REPO_ROOT="$(pwd)"
 source ./sdata/lib/environment-variables.sh
 source ./sdata/lib/functions.sh
+source ./sdata/lib/tui.sh
 source ./sdata/lib/package-installers.sh
 source ./sdata/lib/dist-determine.sh
 
@@ -50,20 +51,19 @@ select_install_steps() {
   local -a keys=("greeting" "deps" "setups" "files")
   local -a selected=()
 
-  if command -v whiptail &>/dev/null; then
+  if tui_can_use; then
     local choices
-    choices=$(whiptail --title "ii-hina Installer" \
-      --checklist "Use SPACE to toggle steps to install, ENTER to continue:" 14 72 4 \
+    choices=$(tui_checklist "ii-hina Installer" \
+      "Use SPACE to toggle steps to install, ENTER to continue:" 14 72 4 \
       "greeting" "0. Greeting & notes" ON \
       "deps"     "1. Install dependencies" ON \
       "setups"   "2. Setup permissions & services" ON \
-      "files"    "3. Copy config files" ON \
-      3>&1 1>&2 2>&3) || {
+      "files"    "3. Copy config files" ON) || {
         printf "${STY_YELLOW}Install cancelled.${STY_RST}\n"
         exit 0
       }
     for item in $choices; do
-      selected+=("${item//\"/}")
+      selected+=("$item")
     done
   else
     printf "${STY_BOLD}${STY_CYAN}=== ii-hina Pick-and-Choose Installer ===${STY_RST}\n"

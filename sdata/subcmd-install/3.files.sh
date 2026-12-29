@@ -12,23 +12,33 @@ function warning_overwrite(){
 function auto_backup_configs(){
   local backup=false
   case $ask in
-    false) if [[ ! -d "$BACKUP_DIR" ]]; then local backup=true;fi;;
+    false) if [[ ! -d "$BACKUP_DIR" ]]; then backup=true;fi;;
     *)
-      printf "${STY_RED}"
-      printf "Would you like to backup clashing dirs/files to \"$BACKUP_DIR\"?\n"
-      printf "${STY_RST}"
-      while true;do
-        echo "  y = Yes, backup"
-        echo "  n/s = No, skip to next"
-        local p; read -p "====> " p
-        case $p in
-          [yY]) echo -e "${STY_BLUE}OK, doing backup...${STY_RST}"
-            local backup=true;break ;;
-          [nNsS]) echo -e "${STY_BLUE}Alright, skipping...${STY_RST}"
-            local backup=false;break ;;
-          *) echo -e "${STY_RED}Please enter [y/n/s].${STY_RST}";;
-        esac
-      done
+      if tui_can_use; then
+        if tui_yesno "Backup conflicting files" "Would you like to backup clashing dirs/files to \"$BACKUP_DIR\"?" 11 78; then
+          echo -e "${STY_BLUE}OK, doing backup...${STY_RST}"
+          backup=true
+        else
+          echo -e "${STY_BLUE}Alright, skipping...${STY_RST}"
+          backup=false
+        fi
+      else
+        printf "${STY_RED}"
+        printf "Would you like to backup clashing dirs/files to \"$BACKUP_DIR\"?\n"
+        printf "${STY_RST}"
+        while true;do
+          echo "  y = Yes, backup"
+          echo "  n/s = No, skip to next"
+          local p; read -p "====> " p
+          case $p in
+            [yY]) echo -e "${STY_BLUE}OK, doing backup...${STY_RST}"
+              backup=true;break ;;
+            [nNsS]) echo -e "${STY_BLUE}Alright, skipping...${STY_RST}"
+              backup=false;break ;;
+            *) echo -e "${STY_RED}Please enter [y/n/s].${STY_RST}";;
+          esac
+        done
+      fi
       ;;
   esac
   if $backup;then
@@ -232,7 +242,7 @@ install_ii_hina_extras() {
   fi
   if [ -d "dots/.config/fastfetch" ]; then
     install_dir__ignore_existing "dots/.config/fastfetch" "${XDG_CONFIG_HOME}/fastfetch"
-    if [ -f "dots/.config/fastfetch/ii-hina.png" ]; then
+    if [ -f "dots/.config/fastfetch/ii-hina.png" ] && [ ! -f "${XDG_CONFIG_HOME}/fastfetch/ii-hina.png" ]; then
       install_file "dots/.config/fastfetch/ii-hina.png" "${XDG_CONFIG_HOME}/fastfetch/ii-hina.png"
     fi
   fi

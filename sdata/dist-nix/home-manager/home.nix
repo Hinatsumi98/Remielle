@@ -82,6 +82,8 @@ quickshell, home_attrs, ... }:
       ripgrep #ripgrep
       jq #jq
       xdg-user-dirs #xdg-user-dirs
+      newt #whiptail for the interactive TUI setup
+      upscayl #wallpaper upscaling helper
       rsync #rsync
       yq-go #go-yq
 

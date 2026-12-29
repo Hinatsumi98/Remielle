@@ -11,7 +11,13 @@ case "${SKIP_MISCCONF}" in
     for i in $(find dots/.config/ -mindepth 1 -maxdepth 1 ! -name 'quickshell' ! -name 'fish' ! -name 'hypr' ! -name 'fontconfig' -exec basename {} \;); do
 #      i="dots/.config/$i"
       echo "[$0]: Found target: dots/.config/$i"
-      if [ -d "dots/.config/$i" ];then install_dir__sync "dots/.config/$i" "$XDG_CONFIG_HOME/$i"
+      if [ -d "dots/.config/$i" ];then
+        if [ "$i" = "fastfetch" ]; then
+          # Preserve a custom terminal image selected from the Danbooru sidebar.
+          install_dir__sync_exclude "dots/.config/$i" "$XDG_CONFIG_HOME/$i" "ii-hina.png"
+        else
+          install_dir__sync "dots/.config/$i" "$XDG_CONFIG_HOME/$i"
+        fi
       elif [ -f "dots/.config/$i" ];then install_file "dots/.config/$i" "$XDG_CONFIG_HOME/$i"
       fi
     done

@@ -92,6 +92,12 @@ elif [[ "$OS_GROUP_ID" =~ ^(arch|gentoo|fedora)$ ]]; then
       if ! [[ "$IGNORE_OUTDATE_CHECK" = "true" ]]; then
         if [ "$ask" = "false" ]; then
           printf "${STY_RED}Urgent problem encountered, aborting...${STY_RST}\n";exit 1
+        elif tui_can_use; then
+          if tui_yesno "Outdated distro files" "Still proceed with the outdated sdata/dist-${TARGET_ID} scripts?" 10 76; then
+            true
+          else
+            echo "Aborting..."; exit 1
+          fi
         else
           printf "${STY_RED}Still proceed?${STY_RST}\n"
           read -p "[y/N]: " p

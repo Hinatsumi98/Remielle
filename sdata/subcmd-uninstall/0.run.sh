@@ -14,7 +14,9 @@ echo
 # ------------------------------------------------------------------------------
 view_listfile(){
   local listfile="$1"
-  if command -v less >/dev/null 2>&1; then
+  if tui_can_use; then
+    tui_textbox "List: $(basename "$listfile")" "$listfile" 22 88 || true
+  elif command -v less >/dev/null 2>&1; then
     less "$listfile"
   else
     cat "$listfile"
@@ -47,6 +49,16 @@ remove_path(){
       x rm -rf -- "$path"
     else
       x rm -f -- "$path"
+    fi
+  elif tui_can_use; then
+    if tui_yesno "Delete outside \$HOME?" "WARNING: \"$path\" is outside \$HOME. Still delete?" 10 78; then
+      if [[ -d "$path" ]]; then
+        x rm -rf -- "$path"
+      else
+        x rm -f -- "$path"
+      fi
+    else
+      printf "  Skipped %s\n" "$path"
     fi
   else
     while true; do
@@ -89,10 +101,18 @@ deletion_prompt(){
   local listfile="$1"
   local label="$2"
   while true; do
-    printf "${STY_BOLD}%s${STY_RST} (%s)\n" "$label" "$listfile"
-    printf "  v=View list  e=Edit list  s=Skip  y=Delete listed items\n"
-    read -n1 -r -p "> " choice < /dev/tty
-    echo
+    if tui_can_use; then
+      choice=$(tui_menu "$label" "List: $listfile" 15 82 4 \
+        "y" "Delete listed items" \
+        "v" "View list" \
+        "e" "Edit list" \
+        "s" "Skip") || choice="s"
+    else
+      printf "${STY_BOLD}%s${STY_RST} (%s)\n" "$label" "$listfile"
+      printf "  v=View list  e=Edit list  s=Skip  y=Delete listed items\n"
+      read -n1 -r -p "> " choice < /dev/tty
+      echo
+    fi
     case "$choice" in
       s|S|q|Q)
         printf "  Skipped.\n"
@@ -150,47 +170,72 @@ for i in "${!MENU_IDS[@]}"; do
   SELECTED[$i]=$default_state
 done
 
-while true; do
-  echo
-  printf "${STY_CYAN}${STY_BOLD}Select items to uninstall:${STY_RST}\n"
+if tui_can_use; then
+  checklist_items=()
   for i in "${!MENU_IDS[@]}"; do
-    mark="[ ]"
-    [[ "${SELECTED[$i]}" -eq 1 ]] && mark="${STY_GREEN}[x]${STY_RST}"
-    printf "  %2d) %b %s\n" $((i + 1)) "$mark" "${MENU_LABELS[$i]}"
+    state="OFF"
+    [[ "${SELECTED[$i]}" -eq 1 ]] && state="ON"
+    checklist_items+=("${MENU_IDS[$i]}" "${MENU_LABELS[$i]}" "$state")
   done
-  echo
-  printf "Commands: numbers (e.g. \"1 3 5\") to toggle | a=All | n=None | d=Done & run | q=Quit\n"
-  read -r -p "> " input < /dev/tty
-  case "$input" in
-    q|Q)
-      printf "Cancelled. Nothing was removed.\n"
-      exit 0
-      ;;
-    a|A)
-      for i in "${!MENU_IDS[@]}"; do SELECTED[$i]=1; done
-      ;;
-    n|N)
-      for i in "${!MENU_IDS[@]}"; do SELECTED[$i]=0; done
-      ;;
-    d|D)
-      break
-      ;;
-    *)
-      for tok in $input; do
-        if [[ "$tok" =~ ^[0-9]+$ ]]; then
-          idx=$((tok - 1))
-          if (( idx >= 0 && idx < ${#MENU_IDS[@]} )); then
-            if [[ "${SELECTED[$idx]}" -eq 1 ]]; then
-              SELECTED[$idx]=0
-            else
-              SELECTED[$idx]=1
+  if ! choices=$(tui_checklist "ii-hina Uninstaller" \
+    "Use SPACE to toggle components to remove, ENTER to confirm:" 22 88 11 \
+    "${checklist_items[@]}"); then
+    printf "Cancelled. Nothing was removed.\n"
+    exit 0
+  fi
+  for i in "${!MENU_IDS[@]}"; do SELECTED[$i]=0; done
+  while IFS= read -r chosen; do
+    [[ -z "$chosen" ]] && continue
+    for i in "${!MENU_IDS[@]}"; do
+      if [[ "${MENU_IDS[$i]}" == "$chosen" ]]; then
+        SELECTED[$i]=1
+        break
+      fi
+    done
+  done <<< "$choices"
+else
+  while true; do
+    echo
+    printf "${STY_CYAN}${STY_BOLD}Select items to uninstall:${STY_RST}\n"
+    for i in "${!MENU_IDS[@]}"; do
+      mark="[ ]"
+      [[ "${SELECTED[$i]}" -eq 1 ]] && mark="${STY_GREEN}[x]${STY_RST}"
+      printf "  %2d) %b %s\n" $((i + 1)) "$mark" "${MENU_LABELS[$i]}"
+    done
+    echo
+    printf "Commands: numbers (e.g. \"1 3 5\") to toggle | a=All | n=None | d=Done & run | q=Quit\n"
+    read -r -p "> " input < /dev/tty
+    case "$input" in
+      q|Q)
+        printf "Cancelled. Nothing was removed.\n"
+        exit 0
+        ;;
+      a|A)
+        for i in "${!MENU_IDS[@]}"; do SELECTED[$i]=1; done
+        ;;
+      n|N)
+        for i in "${!MENU_IDS[@]}"; do SELECTED[$i]=0; done
+        ;;
+      d|D)
+        break
+        ;;
+      *)
+        for tok in $input; do
+          if [[ "$tok" =~ ^[0-9]+$ ]]; then
+            idx=$((tok - 1))
+            if (( idx >= 0 && idx < ${#MENU_IDS[@]} )); then
+              if [[ "${SELECTED[$idx]}" -eq 1 ]]; then
+                SELECTED[$idx]=0
+              else
+                SELECTED[$idx]=1
+              fi
             fi
           fi
-        fi
-      done
-      ;;
-  esac
-done
+        done
+        ;;
+    esac
+  done
+fi
 
 # Collect selected IDs
 has_selected=false
