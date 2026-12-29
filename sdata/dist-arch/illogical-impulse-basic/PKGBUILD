@@ -1,7 +1,7 @@
 groups=(illogical-impulse)
 pkgname=illogical-impulse-basic
 pkgver=1.0
-pkgrel=4
+pkgrel=5
 pkgdesc='Illogical Impulse Basic Dependencies'
 arch=(any)
 license=(None)
@@ -19,6 +19,9 @@ depends=(
   libnewt
   # Wallpaper upscaling helper
   upscayl-bin
+  # Skwd wallpaper selector and daemon
+  skwd-daemon-bin
+  skwd-wall
   # Used in install script
   rsync
   go-yq # https://github.com/mikefarah/yq

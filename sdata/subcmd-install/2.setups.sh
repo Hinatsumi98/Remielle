@@ -98,6 +98,21 @@ else
   pause
 fi
 
+function enable_skwd_daemon(){
+  if ! command -v skwd-daemon >/dev/null 2>&1; then
+    return 0
+  fi
+  if [[ -d /run/systemd/system ]] && systemctl --version >/dev/null 2>&1; then
+    if [[ ! -z "${DBUS_SESSION_BUS_ADDRESS}" ]]; then
+      v systemctl --user enable --now skwd-daemon
+    else
+      v sudo systemctl --machine=$(whoami)@.host --user enable --now skwd-daemon
+    fi
+  fi
+}
+showfun enable_skwd_daemon
+v enable_skwd_daemon
+
 if [[ "$OS_GROUP_ID" == "gentoo" ]]; then
   v sudo chown -R $(whoami):$(whoami) ~/.local/
 fi

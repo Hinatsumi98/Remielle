@@ -118,6 +118,10 @@ install_ii_hina_terminal_deps(){
     printf "${STY_CYAN}[$0]: Installing wallpaper upscaler: upscayl-bin${STY_RST}\n"
     x yay -S --needed --noconfirm upscayl-bin
   fi
+  if ! command -v skwd >/dev/null 2>&1 || [[ ! -f /usr/share/skwd-wall/shell.qml ]]; then
+    printf "${STY_CYAN}[$0]: Installing Skwd wallpaper selector: skwd-daemon-bin skwd-wall${STY_RST}\n"
+    x yay -S --needed --noconfirm skwd-daemon-bin skwd-wall
+  fi
 }
 showfun install_ii_hina_terminal_deps
 v install_ii_hina_terminal_deps

@@ -6,7 +6,8 @@ repos = [
   "sdegler/hyprland",
   "deltacopy/darkly",
   "alternateved/eza",
-  "atim/starship"
+  "atim/starship",
+  "piixini/skwd"
 ]
 
 # Fedora dependencies list
@@ -209,6 +210,7 @@ packages = [
   "matugen",
   "mpvpaper",
   "plasma-systemmonitor",
+  "skwd-wall",
   "unzip"
 ]
 install_opts = ["--setopt=install_weak_deps=False"]

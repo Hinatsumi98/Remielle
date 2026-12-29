@@ -32,7 +32,7 @@
 
 ## Install
 
-Requires **Hyprland 0.55+** with Lua config support, **Quickshell**, **Matugen**, and **Upscayl** (installed by `./setup install-deps` on supported distros). Run as a normal user — never with `root` or `sudo`.
+Requires **Hyprland 0.55+** with Lua config support, **Quickshell**, **Matugen**, **Upscayl**, and **Skwd-wall** (installed by `./setup install-deps` on supported distros). Run as a normal user — never with `root` or `sudo`.
 
 ```bash
 git clone --recurse-submodules https://github.com/Hinatsumi98/ii-hina.git ~/ii-hina
@@ -72,6 +72,7 @@ Installed extras include the `ii-hina` Quickshell config under `~/.config/quicks
 | `Super + Shift + T` | Translate screen content |
 | `Ctrl + Super + T` | Wallpaper selector |
 | `Ctrl + Super + Alt + T` | Random wallpaper |
+| `Super + Alt + W` | Skwd-wall wallpaper selector |
 | `Super + Enter` | Terminal |
 | `Super + I` | Settings app |
 
@@ -82,7 +83,7 @@ Installed extras include the `ii-hina` Quickshell config under `~/.config/quicks
 - **Sidebar** — Danbooru tab first (enabled by default) with free-form tags, tag suggestions, persisted extra tags, and optional `/api` account connection for higher tag limits; Translator tab second (enabled by default) using `trans`; Wallpaper tab third (enabled by default) with Wallhaven search and toggleable filters. Work-safety options to hide sensitive clipboard images and wallpapers remain in Settings.
 - **Terminals & shell** — Kitty, Foot, Fish, Starship, and Fastfetch with the default ii-hina portrait (changeable from the Danbooru image context menu) and real image protocols (Kitty `kitty-direct`, Konsole and Foot Sixel) using `--pipe false`.
 - **Apps & extras** — Matugen refreshes KDE/Dolphin colors (`kdeglobals` + `ii-hina-moonlight.colors`), Kate highlighting, Konsole, Spicetify `ii-hina`, Kvantum, wlogout, swaylock, Firefox `userChrome`/`userContent`, and the staged NightTab preset.
-- **Wallpapers & lock screens** — Bundled 5K (5120×2160) default wallpaper, with Upscayl available for upscaling low-resolution images from the wallpaper switcher. Hyprlock uses the default wallpaper and receives Matugen colors; swaylock's config is Matugen-generated.
+- **Wallpapers & lock screens** — Bundled 5K (5120×2160) default wallpaper, with Upscayl available for upscaling low-resolution images from the wallpaper switcher. **Skwd-wall** is available on `Super + Alt + W` (`skwd wall toggle`) and uses `~/Pictures/ii-hina`; its external wallpaper command delegates to `switchwall.sh` so Matugen and all ii-hina app colors stay in sync. Hyprlock uses the default wallpaper and receives Matugen colors; swaylock's config is Matugen-generated.
 
 ## Credits & License
 

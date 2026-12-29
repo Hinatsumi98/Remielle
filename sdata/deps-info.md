@@ -54,6 +54,8 @@ Tips:
   - Provides `whiptail`, used by the interactive installer and uninstaller TUI.
 - `upscayl-bin`
   - AI image upscaler offered by the wallpaper switcher for low-resolution images.
+- `skwd-wall`, `skwd-daemon-bin`
+  - Skwd wallpaper selector and its daemon, bound to `SUPER + ALT + W` (`skwd wall toggle`).
 - `rsync`
   - Used in install script.
 - `go-yq`
