@@ -467,6 +467,7 @@ Singleton {
                 }
                 property JsonObject wallpaper: JsonObject {
                     property bool enable: true
+                    property string mode: "wallhaven" // "wallhaven" or "konachan"
                 }
                 property JsonObject ai: JsonObject {
                     property bool textFadeIn: false

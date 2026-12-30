@@ -10,14 +10,25 @@ import Qt5Compat.GraphicalEffects
 import Quickshell
 
 /**
- * Wallhaven wallpaper results for the active theme.
- * Every Wallhaven search filter is toggleable.
+ * Wallpaper search for the active theme. Supports Wallhaven (default) and
+ * Konachan modes with provider-specific toggleable filters.
  */
 Item {
     id: wallpaperRoot
     property real padding: 4
 
-    readonly property var responses: Wallhaven.responses
+    readonly property string mode: Config.options?.sidebar?.wallpaper?.mode === "konachan" ? "konachan" : "wallhaven"
+    readonly property var activeService: wallpaperRoot.mode === "konachan" ? Konachan : Wallhaven
+    readonly property var responses: wallpaperRoot.activeService.responses
+    readonly property bool activeFiltersActive: wallpaperRoot.activeService.filtersActive
+    readonly property string activePostActionLabel: wallpaperRoot.mode === "konachan"
+        ? Translation.tr("Open Konachan page")
+        : Translation.tr("Open Wallhaven page")
+    readonly property string activeEmptyDescription: wallpaperRoot.activeService.query.length > 0
+        ? wallpaperRoot.activeService.query
+        : (wallpaperRoot.mode === "konachan"
+            ? Translation.tr("Search Konachan tags")
+            : Translation.tr("Search Wallhaven wallpapers"))
     readonly property bool filterPanelVisible: wallpaperRoot.filtersExpanded
     property bool filtersExpanded: false
     property string previewDownloadPath: Directories.booruPreviews
@@ -30,7 +41,7 @@ Item {
         { "label": Translation.tr("4K"), "value": "3840x2160" },
         { "label": Translation.tr("Ultrawide"), "value": "3440x1440" }
     ]
-    readonly property var sortingOptions: [
+    readonly property var wallhavenSortingOptions: [
         { "label": Translation.tr("Relevance"), "value": "relevance" },
         { "label": Translation.tr("Random"), "value": "random" },
         { "label": Translation.tr("Date added"), "value": "date_added" },
@@ -38,7 +49,7 @@ Item {
         { "label": Translation.tr("Favorites"), "value": "favorites" },
         { "label": Translation.tr("Toplist"), "value": "toplist" }
     ]
-    readonly property var topRangeOptions: [
+    readonly property var wallhavenTopRangeOptions: [
         { "label": Translation.tr("Day"), "value": "1d" },
         { "label": Translation.tr("3 days"), "value": "3d" },
         { "label": Translation.tr("Week"), "value": "1w" },
@@ -47,25 +58,57 @@ Item {
         { "label": Translation.tr("6 months"), "value": "6M" },
         { "label": Translation.tr("Year"), "value": "1y" }
     ]
+    readonly property var konachanRatingOptions: [
+        { "label": Translation.tr("All"), "value": "all" },
+        { "label": Translation.tr("Safe"), "value": "safe" },
+        { "label": Translation.tr("Questionable"), "value": "questionable" },
+        { "label": Translation.tr("Explicit"), "value": "explicit" }
+    ]
+    readonly property var konachanSortingOptions: [
+        { "label": Translation.tr("Newest"), "value": "date_desc" },
+        { "label": Translation.tr("Oldest"), "value": "date_asc" },
+        { "label": Translation.tr("Top score"), "value": "score_desc" },
+        { "label": Translation.tr("Low score"), "value": "score_asc" },
+        { "label": Translation.tr("Random"), "value": "random" }
+    ]
+    readonly property var konachanMinScoreOptions: [10, 50, 100, 250, 500, 1000]
+
+    function serviceForMode(mode) {
+        return mode === "konachan" ? Konachan : Wallhaven;
+    }
+
+    function ensureLoaded(service) {
+        if (service.responses.length === 0 && service.runningRequests === 0 && service.pendingPage <= 0) {
+            service.makeRequest(1);
+        }
+    }
+
+    function switchMode(nextMode) {
+        if (nextMode !== "wallhaven" && nextMode !== "konachan") return;
+        if (wallpaperRoot.mode === nextMode) return;
+        queryTimer.stop();
+        Config.options.sidebar.wallpaper.mode = nextMode;
+        const service = wallpaperRoot.serviceForMode(nextMode);
+        queryInput.text = service.query;
+        wallpaperRoot.ensureLoaded(service);
+    }
 
     function commitQuery() {
         queryTimer.stop();
-        Wallhaven.setQuery(queryInput.text);
+        wallpaperRoot.activeService.setQuery(queryInput.text);
         queryInput.focus = false;
     }
 
     Component.onCompleted: {
-        queryInput.text = Wallhaven.query;
-        if (Wallhaven.responses.length === 0 && Wallhaven.runningRequests === 0 && Wallhaven.pendingPage <= 0) {
-            Wallhaven.makeRequest(1);
-        }
+        queryInput.text = wallpaperRoot.activeService.query;
+        wallpaperRoot.ensureLoaded(wallpaperRoot.activeService);
     }
 
     Connections {
-        target: Wallhaven
+        target: wallpaperRoot.activeService
         function onQueryChanged() {
-            if (queryInput.text !== Wallhaven.query) {
-                queryInput.text = Wallhaven.query;
+            if (queryInput.text !== wallpaperRoot.activeService.query) {
+                queryInput.text = wallpaperRoot.activeService.query;
             }
         }
     }
@@ -75,7 +118,7 @@ Item {
         interval: 450
         repeat: false
         onTriggered: {
-            Wallhaven.setQuery(queryInput.text);
+            wallpaperRoot.activeService.setQuery(queryInput.text);
         }
     }
 
@@ -114,6 +157,24 @@ Item {
         }
         spacing: wallpaperRoot.padding
 
+        RowLayout { // Wallpaper provider mode switcher
+            Layout.fillWidth: true
+            spacing: wallpaperRoot.padding
+
+            ToggleChip {
+                Layout.fillWidth: true
+                label: Translation.tr("Wallhaven")
+                active: wallpaperRoot.mode === "wallhaven"
+                onClicked: wallpaperRoot.switchMode("wallhaven")
+            }
+            ToggleChip {
+                Layout.fillWidth: true
+                label: Translation.tr("Konachan")
+                active: wallpaperRoot.mode === "konachan"
+                onClicked: wallpaperRoot.switchMode("konachan")
+            }
+        }
+
         Rectangle { // Search query bar
             Layout.fillWidth: true
             implicitHeight: queryRow.implicitHeight + 10
@@ -143,7 +204,9 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width
                         visible: queryInput.text.length === 0
-                        text: Translation.tr("Search Wallhaven wallpapers…")
+                        text: wallpaperRoot.mode === "konachan"
+                            ? Translation.tr("Search Konachan tags…")
+                            : Translation.tr("Search Wallhaven wallpapers…")
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.font.pixelSize.smaller
                         color: Appearance.colors.colOnLayer2Disabled
@@ -164,7 +227,7 @@ Item {
                         onActiveFocusChanged: {
                             if (!activeFocus) {
                                 queryTimer.stop();
-                                Wallhaven.setQuery(text);
+                                wallpaperRoot.activeService.setQuery(text);
                             }
                         }
                         Keys.onReturnPressed: (event) => {
@@ -202,7 +265,7 @@ Item {
                     onClicked: wallpaperRoot.filtersExpanded = !wallpaperRoot.filtersExpanded
 
                     Rectangle {
-                        visible: Wallhaven.filtersActive
+                        visible: wallpaperRoot.activeFiltersActive
                         anchors {
                             top: parent.top
                             right: parent.right
@@ -216,7 +279,7 @@ Item {
                     }
 
                     StyledToolTip {
-                        text: Translation.tr("Toggle Wallhaven filters")
+                        text: Translation.tr("Toggle %1 filters").arg(wallpaperRoot.activeService.providerName)
                     }
                 }
 
@@ -225,7 +288,7 @@ Item {
                     implicitWidth: 30
                     implicitHeight: 30
                     buttonRadius: Appearance.rounding.full
-                    enabled: Wallhaven.runningRequests === 0
+                    enabled: wallpaperRoot.activeService.runningRequests === 0
                     colBackground: Appearance.colors.colLayer2
                     colBackgroundHover: Appearance.colors.colLayer2Hover
                     colRipple: Appearance.colors.colLayer2Active
@@ -238,12 +301,12 @@ Item {
                         text: "refresh"
                     }
 
-                    onClicked: Wallhaven.reload()
+                    onClicked: wallpaperRoot.activeService.reload()
                 }
             }
         }
 
-        Rectangle { // Collapsible Wallhaven filters
+        Rectangle { // Collapsible provider filters
             id: filterPanel
             Layout.fillWidth: true
             visible: wallpaperRoot.filterPanelVisible
@@ -274,13 +337,13 @@ Item {
 
                         StyledText {
                             Layout.fillWidth: true
-                            text: Translation.tr("Wallhaven filters")
+                            text: Translation.tr("%1 filters").arg(wallpaperRoot.activeService.providerName)
                             font.pixelSize: Appearance.font.pixelSize.smaller
                             color: Appearance.colors.colOnLayer1
                         }
 
                         RippleButton {
-                            visible: Wallhaven.filtersActive
+                            visible: wallpaperRoot.activeFiltersActive
                             implicitWidth: resetChipText.implicitWidth + 12
                             implicitHeight: 22
                             padding: 0
@@ -295,7 +358,7 @@ Item {
                                 font.pixelSize: Appearance.font.pixelSize.smallest
                                 color: Appearance.colors.colOnLayer2
                             }
-                            onClicked: Wallhaven.resetFilters()
+                            onClicked: wallpaperRoot.activeService.resetFilters()
                         }
 
                         RippleButton {
@@ -316,251 +379,357 @@ Item {
                         }
                     }
 
-                    FilterLabel { text: Translation.tr("Categories") }
-                    Flow {
+                    ColumnLayout {
                         Layout.fillWidth: true
-                        spacing: 4
-                        ToggleChip {
-                            label: Translation.tr("General")
-                            active: Wallhaven.categoryGeneral
-                            onClicked: Wallhaven.toggleCategory("general")
-                        }
-                        ToggleChip {
-                            label: Translation.tr("Anime")
-                            active: Wallhaven.categoryAnime
-                            onClicked: Wallhaven.toggleCategory("anime")
-                        }
-                        ToggleChip {
-                            label: Translation.tr("People")
-                            active: Wallhaven.categoryPeople
-                            onClicked: Wallhaven.toggleCategory("people")
-                        }
-                    }
-
-                    FilterLabel { text: Translation.tr("Purity") }
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 4
-                        ToggleChip {
-                            label: Translation.tr("SFW")
-                            active: Wallhaven.puritySfw
-                            onClicked: Wallhaven.togglePurity("sfw")
-                        }
-                        ToggleChip {
-                            label: Translation.tr("Sketchy")
-                            active: Wallhaven.puritySketchy
-                            onClicked: Wallhaven.togglePurity("sketchy")
-                        }
-                        ToggleChip {
-                            label: Translation.tr("NSFW")
-                            active: Wallhaven.purityNsfw
-                            onClicked: Wallhaven.togglePurity("nsfw")
-                        }
-                    }
-                    StyledText {
-                        Layout.fillWidth: true
-                        visible: Wallhaven.purityNsfw
-                        text: Translation.tr("Wallhaven needs its own API key for NSFW results.")
-                        wrapMode: Text.WordWrap
-                        font.pixelSize: Appearance.font.pixelSize.smallest
-                        color: Appearance.colors.colError
-                    }
-
-                    FilterLabel { text: Translation.tr("Sorting") }
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 4
-                        Repeater {
-                            model: wallpaperRoot.sortingOptions
-                            delegate: ToggleChip {
-                                required property var modelData
-                                label: modelData.label
-                                active: Wallhaven.sorting === modelData.value
-                                onClicked: Wallhaven.setSorting(modelData.value)
-                            }
-                        }
-                    }
-
-                    FilterLabel {
-                        visible: Wallhaven.sorting === "toplist"
-                        text: Translation.tr("Toplist range")
-                    }
-                    Flow {
-                        Layout.fillWidth: true
-                        visible: Wallhaven.sorting === "toplist"
-                        spacing: 4
-                        Repeater {
-                            model: wallpaperRoot.topRangeOptions
-                            delegate: ToggleChip {
-                                required property var modelData
-                                label: modelData.label
-                                active: Wallhaven.topRange === modelData.value
-                                onClicked: Wallhaven.setTopRange(modelData.value)
-                            }
-                        }
-                    }
-
-                    FilterLabel { text: Translation.tr("Order") }
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 4
-                        ToggleChip {
-                            label: Translation.tr("Descending")
-                            active: Wallhaven.order === "desc"
-                            onClicked: Wallhaven.setOrder("desc")
-                        }
-                        ToggleChip {
-                            label: Translation.tr("Ascending")
-                            active: Wallhaven.order === "asc"
-                            onClicked: Wallhaven.setOrder("asc")
-                        }
-                    }
-
-                    FilterLabel { text: Translation.tr("Aspect ratio") }
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 4
-                        Repeater {
-                            model: Wallhaven.ratioOptions
-                            delegate: ToggleChip {
-                                required property string modelData
-                                label: modelData.replace("x", ":")
-                                active: Wallhaven.ratios.includes(modelData)
-                                onClicked: Wallhaven.toggleRatio(modelData)
-                            }
-                        }
-                    }
-
-                    FilterLabel { text: Translation.tr("Minimum resolution") }
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 4
-                        ToggleChip {
-                            label: Translation.tr("Any")
-                            active: Wallhaven.atleast.length === 0
-                            onClicked: {
-                                if (Wallhaven.atleast.length > 0) Wallhaven.setAtleast("");
-                            }
-                        }
-                        Repeater {
-                            model: wallpaperRoot.minResolutionOptions
-                            delegate: ToggleChip {
-                                required property var modelData
-                                label: modelData.label
-                                active: Wallhaven.atleast === modelData.value
-                                onClicked: Wallhaven.setAtleast(modelData.value)
-                            }
-                        }
-                    }
-
-                    FilterLabel { text: Translation.tr("Exact resolution") }
-                    Flow {
-                        Layout.fillWidth: true
-                        visible: Wallhaven.resolutions.length > 0
-                        spacing: 4
-                        Repeater {
-                            model: Wallhaven.resolutions
-                            delegate: ToggleChip {
-                                required property string modelData
-                                label: modelData
-                                active: true
-                                onClicked: Wallhaven.toggleResolution(modelData)
-                            }
-                        }
-                    }
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 4
-
-                        Rectangle {
-                            Layout.fillWidth: true
-                            implicitHeight: 28
-                            radius: Appearance.rounding.small
-                            color: Appearance.colors.colLayer2
-
-                            StyledText {
-                                anchors {
-                                    left: parent.left
-                                    verticalCenter: parent.verticalCenter
-                                    leftMargin: 8
-                                }
-                                visible: resolutionInput.text.length === 0
-                                text: Translation.tr("WxH, e.g. 1920x1080")
-                                font.pixelSize: Appearance.font.pixelSize.smallest
-                                color: Appearance.colors.colOnLayer2Disabled
-                            }
-
-                            StyledTextInput {
-                                id: resolutionInput
-                                anchors {
-                                    fill: parent
-                                    leftMargin: 8
-                                    rightMargin: 8
-                                }
-                                verticalAlignment: TextInput.AlignVCenter
-                                clip: true
-                                color: Appearance.colors.colOnLayer2
-                                selectionColor: Appearance.colors.colSecondaryContainer
-                                selectedTextColor: Appearance.m3colors.m3onSecondaryContainer
-                                font.pixelSize: Appearance.font.pixelSize.smallest
-                                Keys.onReturnPressed: (event) => {
-                                    if (Wallhaven.addResolution(resolutionInput.text)) resolutionInput.text = "";
-                                    event.accepted = true;
-                                }
-                                Keys.onEnterPressed: (event) => {
-                                    if (Wallhaven.addResolution(resolutionInput.text)) resolutionInput.text = "";
-                                    event.accepted = true;
-                                }
-                            }
-                        }
-
-                        RippleButton {
-                            implicitWidth: 28
-                            implicitHeight: 28
-                            buttonRadius: Appearance.rounding.full
-                            colBackground: Appearance.colors.colLayer2
-                            colBackgroundHover: Appearance.colors.colLayer2Hover
-                            colRipple: Appearance.colors.colLayer2Active
-                            contentItem: MaterialSymbol {
-                                anchors.centerIn: parent
-                                iconSize: Appearance.font.pixelSize.smaller
-                                color: Appearance.colors.colOnLayer2
-                                text: "add"
-                            }
-                            onClicked: {
-                                if (Wallhaven.addResolution(resolutionInput.text)) resolutionInput.text = "";
-                            }
-                        }
-                    }
-
-                    FilterLabel { text: Translation.tr("Colors") }
-                    Flow {
-                        Layout.fillWidth: true
+                        visible: wallpaperRoot.mode === "wallhaven"
                         spacing: 5
-                        Repeater {
-                            model: Wallhaven.colorOptions
-                            delegate: Rectangle {
-                                id: colorSwatch
-                                required property string modelData
-                                readonly property bool selected: Wallhaven.colors.includes(modelData)
-                                implicitWidth: 20
-                                implicitHeight: 20
-                                radius: width / 2
-                                color: selected ? Appearance.colors.colPrimary : "transparent"
 
-                                Rectangle {
-                                    anchors.fill: parent
-                                    anchors.margins: 2
-                                    radius: width / 2
-                                    color: `#${colorSwatch.modelData}`
-                                    border.width: 1
-                                    border.color: Appearance.colors.colOutlineVariant
+                        FilterLabel { text: Translation.tr("Categories") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            ToggleChip {
+                                label: Translation.tr("General")
+                                active: Wallhaven.categoryGeneral
+                                onClicked: Wallhaven.toggleCategory("general")
+                            }
+                            ToggleChip {
+                                label: Translation.tr("Anime")
+                                active: Wallhaven.categoryAnime
+                                onClicked: Wallhaven.toggleCategory("anime")
+                            }
+                            ToggleChip {
+                                label: Translation.tr("People")
+                                active: Wallhaven.categoryPeople
+                                onClicked: Wallhaven.toggleCategory("people")
+                            }
+                        }
+
+                        FilterLabel { text: Translation.tr("Purity") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            ToggleChip {
+                                label: Translation.tr("SFW")
+                                active: Wallhaven.puritySfw
+                                onClicked: Wallhaven.togglePurity("sfw")
+                            }
+                            ToggleChip {
+                                label: Translation.tr("Sketchy")
+                                active: Wallhaven.puritySketchy
+                                onClicked: Wallhaven.togglePurity("sketchy")
+                            }
+                            ToggleChip {
+                                label: Translation.tr("NSFW")
+                                active: Wallhaven.purityNsfw
+                                onClicked: Wallhaven.togglePurity("nsfw")
+                            }
+                        }
+                        StyledText {
+                            Layout.fillWidth: true
+                            visible: Wallhaven.purityNsfw
+                            text: Translation.tr("Wallhaven needs its own API key for NSFW results.")
+                            wrapMode: Text.WordWrap
+                            font.pixelSize: Appearance.font.pixelSize.smallest
+                            color: Appearance.colors.colError
+                        }
+
+                        FilterLabel { text: Translation.tr("Sorting") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            Repeater {
+                                model: wallpaperRoot.wallhavenSortingOptions
+                                delegate: ToggleChip {
+                                    required property var modelData
+                                    label: modelData.label
+                                    active: Wallhaven.sorting === modelData.value
+                                    onClicked: Wallhaven.setSorting(modelData.value)
+                                }
+                            }
+                        }
+
+                        FilterLabel {
+                            visible: Wallhaven.sorting === "toplist"
+                            text: Translation.tr("Toplist range")
+                        }
+                        Flow {
+                            Layout.fillWidth: true
+                            visible: Wallhaven.sorting === "toplist"
+                            spacing: 4
+                            Repeater {
+                                model: wallpaperRoot.wallhavenTopRangeOptions
+                                delegate: ToggleChip {
+                                    required property var modelData
+                                    label: modelData.label
+                                    active: Wallhaven.topRange === modelData.value
+                                    onClicked: Wallhaven.setTopRange(modelData.value)
+                                }
+                            }
+                        }
+
+                        FilterLabel { text: Translation.tr("Order") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            ToggleChip {
+                                label: Translation.tr("Descending")
+                                active: Wallhaven.order === "desc"
+                                onClicked: Wallhaven.setOrder("desc")
+                            }
+                            ToggleChip {
+                                label: Translation.tr("Ascending")
+                                active: Wallhaven.order === "asc"
+                                onClicked: Wallhaven.setOrder("asc")
+                            }
+                        }
+
+                        FilterLabel { text: Translation.tr("Aspect ratio") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            Repeater {
+                                model: Wallhaven.ratioOptions
+                                delegate: ToggleChip {
+                                    required property string modelData
+                                    label: modelData.replace("x", ":")
+                                    active: Wallhaven.ratios.includes(modelData)
+                                    onClicked: Wallhaven.toggleRatio(modelData)
+                                }
+                            }
+                        }
+
+                        FilterLabel { text: Translation.tr("Minimum resolution") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            ToggleChip {
+                                label: Translation.tr("Any")
+                                active: Wallhaven.atleast.length === 0
+                                onClicked: {
+                                    if (Wallhaven.atleast.length > 0) Wallhaven.setAtleast("");
+                                }
+                            }
+                            Repeater {
+                                model: wallpaperRoot.minResolutionOptions
+                                delegate: ToggleChip {
+                                    required property var modelData
+                                    label: modelData.label
+                                    active: Wallhaven.atleast === modelData.value
+                                    onClicked: Wallhaven.setAtleast(modelData.value)
+                                }
+                            }
+                        }
+
+                        FilterLabel { text: Translation.tr("Exact resolution") }
+                        Flow {
+                            Layout.fillWidth: true
+                            visible: Wallhaven.resolutions.length > 0
+                            spacing: 4
+                            Repeater {
+                                model: Wallhaven.resolutions
+                                delegate: ToggleChip {
+                                    required property string modelData
+                                    label: modelData
+                                    active: true
+                                    onClicked: Wallhaven.toggleResolution(modelData)
+                                }
+                            }
+                        }
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 4
+
+                            Rectangle {
+                                Layout.fillWidth: true
+                                implicitHeight: 28
+                                radius: Appearance.rounding.small
+                                color: Appearance.colors.colLayer2
+
+                                StyledText {
+                                    anchors {
+                                        left: parent.left
+                                        verticalCenter: parent.verticalCenter
+                                        leftMargin: 8
+                                    }
+                                    visible: resolutionInput.text.length === 0
+                                    text: Translation.tr("WxH, e.g. 1920x1080")
+                                    font.pixelSize: Appearance.font.pixelSize.smallest
+                                    color: Appearance.colors.colOnLayer2Disabled
                                 }
 
-                                MouseArea {
-                                    anchors.fill: parent
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: Wallhaven.toggleColor(colorSwatch.modelData)
+                                StyledTextInput {
+                                    id: resolutionInput
+                                    anchors {
+                                        fill: parent
+                                        leftMargin: 8
+                                        rightMargin: 8
+                                    }
+                                    verticalAlignment: TextInput.AlignVCenter
+                                    clip: true
+                                    color: Appearance.colors.colOnLayer2
+                                    selectionColor: Appearance.colors.colSecondaryContainer
+                                    selectedTextColor: Appearance.m3colors.m3onSecondaryContainer
+                                    font.pixelSize: Appearance.font.pixelSize.smallest
+                                    Keys.onReturnPressed: (event) => {
+                                        if (Wallhaven.addResolution(resolutionInput.text)) resolutionInput.text = "";
+                                        event.accepted = true;
+                                    }
+                                    Keys.onEnterPressed: (event) => {
+                                        if (Wallhaven.addResolution(resolutionInput.text)) resolutionInput.text = "";
+                                        event.accepted = true;
+                                    }
+                                }
+                            }
+
+                            RippleButton {
+                                implicitWidth: 28
+                                implicitHeight: 28
+                                buttonRadius: Appearance.rounding.full
+                                colBackground: Appearance.colors.colLayer2
+                                colBackgroundHover: Appearance.colors.colLayer2Hover
+                                colRipple: Appearance.colors.colLayer2Active
+                                contentItem: MaterialSymbol {
+                                    anchors.centerIn: parent
+                                    iconSize: Appearance.font.pixelSize.smaller
+                                    color: Appearance.colors.colOnLayer2
+                                    text: "add"
+                                }
+                                onClicked: {
+                                    if (Wallhaven.addResolution(resolutionInput.text)) resolutionInput.text = "";
+                                }
+                            }
+                        }
+
+                        FilterLabel { text: Translation.tr("Colors") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 5
+                            Repeater {
+                                model: Wallhaven.colorOptions
+                                delegate: Rectangle {
+                                    id: colorSwatch
+                                    required property string modelData
+                                    readonly property bool selected: Wallhaven.colors.includes(modelData)
+                                    implicitWidth: 20
+                                    implicitHeight: 20
+                                    radius: width / 2
+                                    color: selected ? Appearance.colors.colPrimary : "transparent"
+
+                                    Rectangle {
+                                        anchors.fill: parent
+                                        anchors.margins: 2
+                                        radius: width / 2
+                                        color: `#${colorSwatch.modelData}`
+                                        border.width: 1
+                                        border.color: Appearance.colors.colOutlineVariant
+                                    }
+
+                                    MouseArea {
+                                        anchors.fill: parent
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: Wallhaven.toggleColor(colorSwatch.modelData)
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        visible: wallpaperRoot.mode === "konachan"
+                        spacing: 5
+
+                        FilterLabel { text: Translation.tr("Rating") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            Repeater {
+                                model: wallpaperRoot.konachanRatingOptions
+                                delegate: ToggleChip {
+                                    required property var modelData
+                                    label: modelData.label
+                                    active: Konachan.rating === modelData.value
+                                    onClicked: Konachan.setRating(modelData.value)
+                                }
+                            }
+                        }
+
+                        FilterLabel { text: Translation.tr("Sorting") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            Repeater {
+                                model: wallpaperRoot.konachanSortingOptions
+                                delegate: ToggleChip {
+                                    required property var modelData
+                                    label: modelData.label
+                                    active: Konachan.sorting === modelData.value
+                                    onClicked: Konachan.setSorting(modelData.value)
+                                }
+                            }
+                        }
+
+                        FilterLabel { text: Translation.tr("Minimum score") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            ToggleChip {
+                                label: Translation.tr("Any")
+                                active: Konachan.minScore === 0
+                                onClicked: Konachan.setMinScore(0)
+                            }
+                            Repeater {
+                                model: wallpaperRoot.konachanMinScoreOptions
+                                delegate: ToggleChip {
+                                    required property int modelData
+                                    label: `${modelData}+`
+                                    active: Konachan.minScore === modelData
+                                    onClicked: Konachan.setMinScore(modelData)
+                                }
+                            }
+                        }
+
+                        FilterLabel { text: Translation.tr("Minimum resolution") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            ToggleChip {
+                                label: Translation.tr("Any")
+                                active: Konachan.minResolution.length === 0
+                                onClicked: {
+                                    if (Konachan.minResolution.length > 0) Konachan.setMinResolution("");
+                                }
+                            }
+                            Repeater {
+                                model: wallpaperRoot.minResolutionOptions
+                                delegate: ToggleChip {
+                                    required property var modelData
+                                    label: modelData.label
+                                    active: Konachan.minResolution === modelData.value
+                                    onClicked: Konachan.setMinResolution(modelData.value)
+                                }
+                            }
+                        }
+
+                        FilterLabel { text: Translation.tr("Aspect ratio") }
+                        Flow {
+                            Layout.fillWidth: true
+                            spacing: 4
+                            ToggleChip {
+                                label: Translation.tr("Any")
+                                active: Konachan.ratio.length === 0
+                                onClicked: {
+                                    if (Konachan.ratio.length > 0) Konachan.setRatio("");
+                                }
+                            }
+                            Repeater {
+                                model: Konachan.ratioOptions
+                                delegate: ToggleChip {
+                                    required property string modelData
+                                    label: modelData.replace("x", ":")
+                                    active: Konachan.ratio === modelData
+                                    onClicked: Konachan.setRatio(modelData)
                                 }
                             }
                         }
@@ -575,7 +744,7 @@ Item {
             }
         }
 
-        Item { // Wallhaven results
+        Item { // Wallpaper results
             Layout.fillWidth: true
             Layout.fillHeight: true
 
@@ -610,25 +779,23 @@ Item {
                 delegate: BooruResponse {
                     required property var modelData
                     responseData: modelData
-                    providerName: Wallhaven.providerName
-                    postActionLabel: Translation.tr("Open Wallhaven page")
-                    downloadUserAgent: Wallhaven.userAgent
+                    providerName: wallpaperRoot.activeService.providerName
+                    postActionLabel: wallpaperRoot.activePostActionLabel
+                    downloadUserAgent: wallpaperRoot.activeService.userAgent
                     preferPreviewForDisplay: true
                     previewDownloadPath: wallpaperRoot.previewDownloadPath
                     downloadPath: wallpaperRoot.downloadPath
-                    onNextPageRequested: (page) => Wallhaven.makeRequest(page)
+                    onNextPageRequested: (page) => wallpaperRoot.activeService.makeRequest(page)
                 }
             }
 
             PagePlaceholder {
                 id: placeholderItem
                 z: 2
-                shown: Wallhaven.responses.length === 0 && Wallhaven.runningRequests === 0
+                shown: wallpaperRoot.activeService.responses.length === 0 && wallpaperRoot.activeService.runningRequests === 0
                 icon: "wallpaper"
                 title: Translation.tr("Wallpaper")
-                description: Wallhaven.query.length > 0
-                    ? Wallhaven.query
-                    : Translation.tr("Search Wallhaven wallpapers")
+                description: wallpaperRoot.activeEmptyDescription
                 shape: MaterialShape.Shape.Bun
             }
 
@@ -645,7 +812,7 @@ Item {
                     bottom: parent.bottom
                     bottomMargin: 20
                 }
-                loading: Wallhaven.runningRequests > 0
+                loading: wallpaperRoot.activeService.runningRequests > 0
                 visible: loading
             }
         }
