@@ -21,9 +21,27 @@ body:
   # TODO: Use GitHub Action to auto add folding tag if the log contains more than 15 lines, instead of tell user to "paste here" cuz many users actually does not know its meaning (It's also not convenient anyway).
   - type: textarea
     attributes:
-      label: "Step 2. Quick diagnose info"
-      description: "Run `./diagnose` inside the repo, and paste the result (which is also saved as file `./diagnose.result`) below."
-      value: "<details><summary>Quick diagnose</summary>\n\n```\n<!-- Run `./diagnose` inside the repo, and paste the result here! -->\n```\n\n</details>"
+      label: "Step 2. System info"
+      description: "Run the commands below inside the repo and paste their output under each one. Skip any that don't apply to your distro, and check for private info before posting."
+      value: |
+        <details><summary>System info</summary>
+
+        ```
+        $ git rev-parse HEAD
+
+        $ git status --short
+
+        $ cat /etc/os-release
+
+        $ Hyprland --version
+
+        $ qs --version
+
+        $ pacman -Q | grep -E 'quickshell|qt6-base|^illogical-impulse-'
+
+        ```
+
+        </details>
     validations:
       required: true
 

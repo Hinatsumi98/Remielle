@@ -22,7 +22,7 @@ Requires **Hyprland 0.55+** with Lua config support, **Quickshell**, **Matugen**
 ```bash
 git clone --recurse-submodules https://github.com/Hinatsumi98/ii-hina.git ~/ii-hina
 cd ~/ii-hina
-chmod +x ./setup ./diagnose ./publish.sh
+chmod +x ./setup
 ./setup install
 ```
 
@@ -40,7 +40,6 @@ Common subcommands:
 ./setup install-setups   # permissions/services only
 ./setup install-files    # config files only
 ./setup uninstall        # selective uninstaller
-./diagnose               # collect environment/version info
 ```
 
 Installed extras include the `ii-hina` Quickshell config under `~/.config/quickshell/ii-hina/`, the single Matugen template set under `~/.config/matugen/templates/`, `~/.config/matugen/apply-matugen.sh`, generated app configs under `~/.config/matugen/generated/`, the Skwd-wall config under `~/.config/skwd-wall/`, the KDE color scheme, Konsole/Kate themes, Fastfetch, the Spicetify theme, Firefox user CSS, and the NightTab import preset staged at `~/.config/illogical-impulse/nighttab/ii-hina-moonlight.json`. Import it from NightTab's **Menu → Data → Restore** screen. The installer seeds the generated palette from the current/default wallpaper. Change the wallpaper from Quickshell (`Ctrl + Super + T`), Skwd-wall (`Super + Alt + W`), or a Danbooru/Wallpaper image's **Set as background** action to recolor all apps automatically; to regenerate colors from an image without changing the wallpaper, run:
