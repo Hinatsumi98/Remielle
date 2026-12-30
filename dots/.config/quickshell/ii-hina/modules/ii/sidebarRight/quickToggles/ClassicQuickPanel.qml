@@ -21,21 +21,23 @@ AbstractQuickPanel {
         color: Appearance.colors.colLayer1
 
         NetworkToggle {
+            visible: QuickToggleCatalog.isEnabled("network")
             altAction: () => {
                 root.openWifiDialog();
             }
         }
         BluetoothToggle {
+            visible: QuickToggleCatalog.isEnabled("bluetooth") && BluetoothStatus.available
             altAction: () => {
                 root.openBluetoothDialog();
             }
         }
-        NightLight {}
-        GameMode {}
-        GoonerMode {}
-        Updates {}
-        IdleInhibitor {}
-        EasyEffectsToggle {}
+        NightLight { visible: QuickToggleCatalog.isEnabled("nightLight") }
+        GameMode { visible: QuickToggleCatalog.isEnabled("gameMode") }
+        GoonerMode { visible: QuickToggleCatalog.isEnabled("gooner") }
+        Updates { visible: QuickToggleCatalog.isEnabled("updates") }
+        IdleInhibitor { visible: QuickToggleCatalog.isEnabled("idleInhibitor") }
+        EasyEffectsToggle { visible: QuickToggleCatalog.isEnabled("easyEffects") && EasyEffects.available }
         CloudflareWarp {}
     }
 }

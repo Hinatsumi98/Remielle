@@ -208,7 +208,9 @@ Item {
                 active: !Booru.nsfwFilter
                 onClicked: Booru.setNsfwFilter(false)
                 StyledToolTip {
-                    text: Translation.tr("General and Safe ratings only (rating:g,s)")
+                    text: Booru.ratingGate
+                        ? Translation.tr("General rating only (rating:g)")
+                        : Translation.tr("General and Safe ratings only (rating:g,s)")
                 }
             }
             ToggleChip {

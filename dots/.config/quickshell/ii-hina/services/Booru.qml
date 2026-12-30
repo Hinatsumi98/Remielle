@@ -12,9 +12,9 @@ import QtQuick
  * Minimal Danbooru client for the sidebar.
  * All search tags are user-provided so any Danbooru query (including character,
  * ratio, and rating tags) can be searched. The SFW/NSFW filter adds
- * `rating:g,s` for SFW and leaves the query unrestricted for NSFW (all
- * ratings). An optional account connected via /api raises the tag limit
- * (member: 3 tags, Gold+: unlimited).
+ * `rating:g,s` for SFW (or `rating:g` when the settings rating gate is on) and
+ * leaves the query unrestricted for NSFW (all ratings). An optional account
+ * connected via /api raises the tag limit (member: 3 tags, Gold+: unlimited).
  */
 Singleton {
     id: root
@@ -31,10 +31,14 @@ Singleton {
     readonly property bool queryReady: extraTagsReady
     readonly property string queryString: root.extraTags.join(" ")
     readonly property bool nsfwFilter: Config.options?.sidebar?.booru?.nsfw ?? false
+    readonly property bool ratingGate: Config.options?.sidebar?.booru?.ratingGate ?? false
+    onRatingGateChanged: {
+        if (root.queryReady) root.searchFromFirstPage();
+    }
     // Danbooru combines comma-separated rating values as an OR search.
     readonly property string effectiveQueryString: {
         const tags = root.extraTags.slice();
-        if (!root.nsfwFilter) tags.push("rating:g,s");
+        if (!root.nsfwFilter) tags.push(root.ratingGate ? "rating:g" : "rating:g,s");
         return tags.join(" ");
     }
 

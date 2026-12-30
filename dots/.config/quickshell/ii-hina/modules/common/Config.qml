@@ -463,7 +463,8 @@ Singleton {
                 property JsonObject booru: JsonObject {
                     property bool enable: true
                     property int limit: 20
-                    property bool nsfw: false // false = SFW (rating:g,s), true = all ratings
+                    property bool nsfw: false // false = SFW (rating:g,s or rating:g with ratingGate), true = all ratings
+                    property bool ratingGate: false // false = SFW uses rating:g,s; true = SFW uses rating:g only
                 }
                 property JsonObject wallpaper: JsonObject {
                     property bool enable: true
@@ -487,6 +488,7 @@ Singleton {
 
                 property JsonObject quickToggles: JsonObject {
                     property string style: "android" // Options: classic, android
+                    property list<string> disabled: [] // Toggle types hidden from the right sidebar and edit mode
                     property JsonObject android: JsonObject {
                         property int columns: 5
                         property list<var> toggles: [

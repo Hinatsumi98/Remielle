@@ -29,9 +29,14 @@ AbstractQuickPanel {
     readonly property real baseCellHeight: 56
 
     // Toggles
-    readonly property list<string> availableToggleTypes: ["network", "bluetooth", "idleInhibitor", "easyEffects", "nightLight", "cloudflareWarp", "gameMode", "gooner", "screenSnip", "colorPicker", "onScreenKeyboard", "mic", "audio", "notifications", "powerProfile", "musicRecognition", "antiFlashbang", "updates"]
+    readonly property list<string> disabledToggleTypes: QuickToggleCatalog.disabledTypes
+    readonly property list<string> availableToggleTypes: QuickToggleCatalog.types.filter(type => !root.disabledToggleTypes.includes(type))
     readonly property int columns: Config.options.sidebar.quickToggles.android.columns
-    readonly property list<var> toggles: Config.ready ? Config.options.sidebar.quickToggles.android.toggles : []
+    readonly property list<var> toggles: {
+        if (!Config.ready) return [];
+        const disabled = root.disabledToggleTypes;
+        return Config.options.sidebar.quickToggles.android.toggles.filter(toggle => toggle && !disabled.includes(toggle.type));
+    }
     readonly property list<var> toggleRows: toggleRowsForList(toggles)
     readonly property list<var> unusedToggles: {
         const types = availableToggleTypes.filter(type => !toggles.some(toggle => (toggle && toggle.type === type)))

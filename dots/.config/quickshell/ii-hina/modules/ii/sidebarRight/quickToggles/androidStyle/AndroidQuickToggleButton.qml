@@ -186,11 +186,17 @@ GroupButton {
         hoverEnabled: true
         acceptedButtons: Qt.AllButtons
 
+        // The panel hides disabled toggle types from its filtered view, so
+        // locate persisted entries by type instead of relying on visual index.
+        function toggleIndex(toggleList, buttonType) {
+            return toggleList.findIndex(toggle => toggle && toggle.type === buttonType);
+        }
+
         function toggleEnabled() {
-            const index = root.buttonIndex;
             const toggleList = Config.options.sidebar.quickToggles.android.toggles;
             const buttonType = root.buttonData.type;
-            if (!toggleList.find(toggle => toggle.type === buttonType)) {
+            const index = toggleIndex(toggleList, buttonType);
+            if (index === -1) {
                 toggleList.push({ type: buttonType, size: 1 });
             } else {
                 toggleList.splice(index, 1);
@@ -198,19 +204,23 @@ GroupButton {
         }
 
         function toggleSize() {
-            const index = root.buttonIndex;
             const toggleList = Config.options.sidebar.quickToggles.android.toggles;
             const buttonType = root.buttonData.type;
-            if (!toggleList.find(toggle => toggle.type === buttonType)) return;
+            const index = toggleIndex(toggleList, buttonType);
+            if (index === -1) return;
             toggleList[index].size = 3 - toggleList[index].size; // Alternate between 1 and 2
         }
 
         function movePositionBy(offset) {
-            const index = root.buttonIndex;
             const toggleList = Config.options.sidebar.quickToggles.android.toggles;
             const buttonType = root.buttonData.type;
-            const targetIndex = index + offset;
-            if (!toggleList.find(toggle => toggle.type === buttonType)) return;
+            const index = toggleIndex(toggleList, buttonType);
+            if (index === -1) return;
+            let targetIndex = index + offset;
+            while (targetIndex >= 0 && targetIndex < toggleList.length
+                    && (!toggleList[targetIndex] || !QuickToggleCatalog.isEnabled(toggleList[targetIndex].type))) {
+                targetIndex += offset;
+            }
             if (targetIndex < 0 || targetIndex >= toggleList.length) return;
             const temp = toggleList[index];
             toggleList[index] = toggleList[targetIndex];
