@@ -33,7 +33,14 @@ Singleton {
         property string summary: notification?.summary ?? ""
         property double time
         property string urgency: notification?.urgency.toString() ?? "normal"
-        property Timer timer
+        property Timer timer // Null when the notification doesn't expire or already timed out
+
+        function clearTimer() {
+            if (!timer) return;
+            timer.stop();
+            timer.destroy();
+            timer = null;
+        }
 
         onNotificationChanged: {
             if (notification === null) {
@@ -60,16 +67,15 @@ Singleton {
     }
 
     component NotifTimer: Timer {
-        required property int notificationId
+        required property Notif notif
         interval: 7000
         running: true
         onTriggered: () => {
-            const index = root.list.findIndex((notif) => notif.notificationId === notificationId);
-            const notifObject = root.list[index];
-            print("[Notifications] Notification timer triggered for ID: " + notificationId + ", transient: " + notifObject?.isTransient);
-            if (notifObject.isTransient) root.discardNotification(notificationId);
-            else root.timeoutNotification(notificationId);
-            destroy()
+            const id = notif.notificationId;
+            print("[Notifications] Notification timer triggered for ID: " + id + ", transient: " + notif.isTransient);
+            notif.clearTimer();
+            if (notif.isTransient) root.discardNotification(id);
+            else root.timeoutNotification(id);
         }
     }
 
@@ -173,7 +179,7 @@ Singleton {
                 newNotifObject.popup = true;
                 if (notification.expireTimeout != 0) {
                     newNotifObject.timer = notifTimerComponent.createObject(root, {
-                        "notificationId": newNotifObject.notificationId,
+                        "notif": newNotifObject,
                         "interval": notification.expireTimeout < 0 ? (Config?.options.notifications.timeout ?? 7000) : notification.expireTimeout,
                     });
                 }
@@ -194,6 +200,7 @@ Singleton {
         const index = root.list.findIndex((notif) => notif.notificationId === id);
         const notifServerIndex = notifServer.trackedNotifications.values.findIndex((notif) => notif.id + root.idOffset === id);
         if (index !== -1) {
+            root.list[index].clearTimer(); // Or it'd fire for a notification that's gone
             root.list.splice(index, 1);
             notifFileView.setText(stringifyList(root.list));
             triggerListChange()
@@ -205,6 +212,7 @@ Singleton {
     }
 
     function discardAllNotifications() {
+        root.list.forEach((notif) => notif.clearTimer());
         root.list = []
         triggerListChange()
         notifFileView.setText(stringifyList(root.list));
@@ -217,7 +225,7 @@ Singleton {
     function cancelTimeout(id) {
         const index = root.list.findIndex((notif) => notif.notificationId === id);
         if (root.list[index] != null)
-            root.list[index].timer.stop();
+            root.list[index].clearTimer();
     }
 
     function timeoutNotification(id) {
