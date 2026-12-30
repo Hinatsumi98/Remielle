@@ -178,6 +178,7 @@ Singleton {
         property color settingsCardTop: ColorUtils.applyAlpha(ColorUtils.mix(ColorUtils.mix(tintRaised, m3colors.m3onSurface, 0.935), m3colors.m3primary, 0.94), Math.max(0.34, root.glassBaseOpacity * 0.82))
         property color settingsCard: ColorUtils.applyAlpha(ColorUtils.mix(ColorUtils.mix(tintRaised, m3colors.m3onSurface, 0.95), m3colors.m3primary, 0.95), Math.max(0.30, root.glassBaseOpacity * 0.76))
         property color settingsCardBottom: ColorUtils.applyAlpha(ColorUtils.mix(tint, m3colors.m3background, 0.86), Math.max(0.26, root.glassBaseOpacity * 0.68))
+        property color settingsMenu: ColorUtils.applyAlpha(ColorUtils.mix(ColorUtils.mix(tintRaised, m3colors.m3onSurface, 0.95), m3colors.m3primary, 0.95), Math.min(1, root.glassBaseOpacity + 0.40))
         property color settingsInsetStrong: ColorUtils.applyAlpha(ColorUtils.mix(tintLow, m3colors.m3primary, 0.97), Math.max(0.24, root.glassBaseOpacity * 0.50))
         property color settingsInset: ColorUtils.applyAlpha(ColorUtils.mix(tintLow, m3colors.m3background, 0.82), Math.max(0.20, root.glassBaseOpacity * 0.42))
         property color settingsTile: ColorUtils.applyAlpha(ColorUtils.mix(ColorUtils.mix(tintRaised, m3colors.m3onSurface, 0.925), m3colors.m3primary, 0.95), Math.max(0.24, root.glassBaseOpacity * 0.55))

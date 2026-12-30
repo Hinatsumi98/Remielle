@@ -23,7 +23,7 @@ StyledFlickable {
             horizontalCenter: parent.horizontalCenter
             margins: 20
         }
-        spacing: 20
+        spacing: 30
     }
 
 }

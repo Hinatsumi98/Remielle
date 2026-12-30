@@ -109,16 +109,15 @@ ComboBox {
         required property int index
         property color color: {
             if (root.currentIndex === itemDelegate.index) {
-                if (itemDelegate.down) return Appearance.colors.colSecondaryContainerActive;
-                if (itemDelegate.hovered) return Appearance.colors.colSecondaryContainerHover;
-                return Appearance.colors.colSecondaryContainer;
+                if (itemDelegate.down || itemDelegate.hovered) return Appearance.glass.settingsTileSelectedHover;
+                return Appearance.glass.settingsTileSelected;
             } else {
-                if (itemDelegate.down) return Appearance.colors.colLayer3Active;
-                if (itemDelegate.hovered) return Appearance.colors.colLayer3Hover;
-                return ColorUtils.transparentize(Appearance.colors.colLayer3);
+                if (itemDelegate.down) return Appearance.glass.settingsTileActive;
+                if (itemDelegate.hovered) return Appearance.glass.settingsTileHover;
+                return ColorUtils.transparentize(Appearance.glass.settingsTile);
             }
         }
-        property color colText: (root.currentIndex === itemDelegate.index) ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer3
+        property color colText: (root.currentIndex === itemDelegate.index) ? Appearance.colors.colOnLayer0 : Appearance.colors.colOnLayer1
 
         background: Rectangle {
             anchors.fill: parent
@@ -207,9 +206,9 @@ ComboBox {
                 id: popupBackground
                 anchors.fill: parent
                 radius: Appearance.rounding.normal
-                color: Appearance.glass.panelStrong
+                color: Appearance.glass.settingsMenu
                 border.width: 1
-                border.color: Appearance.glass.border
+                border.color: Appearance.glass.settingsBorder
             }
         }
 
