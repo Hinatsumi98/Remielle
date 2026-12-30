@@ -16,9 +16,9 @@ Item {
     property bool danbooruEnabled: Config.options.sidebar.booru.enable
     property bool wallpaperEnabled: Config.options.sidebar.wallpaper.enable
     property var tabButtonList: [
-        ...(root.danbooruEnabled ? [{"icon": "bookmark_heart", "name": Translation.tr("Danbooru")}] : []),
-        ...(root.translatorEnabled ? [{"icon": "translate", "name": Translation.tr("Translator")}] : []),
-        ...(root.wallpaperEnabled ? [{"icon": "wallpaper", "name": Translation.tr("Wallpaper")}] : [])
+        ...(root.danbooruEnabled ? [{"type": "danbooru", "icon": "bookmark_heart", "name": Translation.tr("Danbooru")}] : []),
+        ...(root.translatorEnabled ? [{"type": "translator", "icon": "translate", "name": Translation.tr("Translator")}] : []),
+        ...(root.wallpaperEnabled ? [{"type": "wallpaper", "icon": "wallpaper", "name": Translation.tr("Wallpaper")}] : [])
     ]
     property int tabCount: swipeView.count
 
@@ -60,7 +60,10 @@ Item {
                 id: tabBar
                 Layout.alignment: Qt.AlignHCenter
                 tabButtonList: root.tabButtonList
-                currentIndex: swipeView.currentIndex
+
+                Synchronizer on currentIndex {
+                    property alias source: swipeView.currentIndex
+                }
             }
         }
 
@@ -76,7 +79,6 @@ Item {
                 id: swipeView
                 anchors.fill: parent
                 spacing: 10
-                currentIndex: tabBar.currentIndex
 
                 clip: true
                 layer.enabled: true
@@ -88,35 +90,26 @@ Item {
                     }
                 }
 
-                contentChildren: [
-                    ...(root.danbooruEnabled ? [danbooru.createObject()] : []),
-                    ...(root.translatorEnabled ? [translator.createObject()] : []),
-                    ...(root.wallpaperEnabled ? [wallpaper.createObject()] : []),
-                    ...(root.tabButtonList.length === 0 ? [placeholder.createObject()] : []),
-                ]
-            }
-        }
-
-        Component {
-            id: translator
-            Translator {}
-        }
-        Component {
-            id: danbooru
-            Danbooru {}
-        }
-        Component {
-            id: wallpaper
-            Wallpaper {}
-        }
-        Component {
-            id: placeholder
-            Item {
-                StyledText {
-                    anchors.centerIn: parent
-                    text: Translation.tr("Enjoy your empty sidebar...")
-                    color: Appearance.colors.colSubtext
+                // The repeater owns the pages. Parentless createObject() pages in a binding
+                // leak on every re-evaluation and get garbage collected while still connected.
+                Repeater {
+                    // Not a ScriptModel: with a DelegateChooser it drops the wrong page
+                    // when a middle entry is removed.
+                    model: root.tabButtonList
+                    delegate: DelegateChooser {
+                        role: "type"
+                        DelegateChoice { roleValue: "danbooru"; Danbooru {} }
+                        DelegateChoice { roleValue: "translator"; Translator {} }
+                        DelegateChoice { roleValue: "wallpaper"; Wallpaper {} }
+                    }
                 }
+            }
+
+            StyledText {
+                anchors.centerIn: parent
+                visible: root.tabButtonList.length === 0
+                text: Translation.tr("Enjoy your empty sidebar...")
+                color: Appearance.colors.colSubtext
             }
         }
     }

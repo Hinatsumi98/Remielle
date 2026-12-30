@@ -39,11 +39,12 @@ Item {
         root.showLanguageSelector = true
     }
 
-    onFocusChanged: (focus) => {
-        if (focus) {
-            root.inputField.forceActiveFocus()
-        }
+    function focusInput() {
+        if (root.focus) root.inputField.forceActiveFocus()
     }
+
+    // The swipe view can focus this page before its children exist, so wait for them
+    onFocusChanged: Qt.callLater(root.focusInput)
 
     Timer {
         id: translateTimer

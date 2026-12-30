@@ -43,6 +43,7 @@ Singleton {
         id: credentialsView
         path: root.credentialsPath
         watchChanges: true
+        printErrors: false // Missing file just means not connected, see onLoadFailed
         onLoaded: root.acceptCredentialsText(credentialsView.text())
         onFileChanged: credentialsReloadTimer.restart()
         onLoadFailed: error => {

@@ -20,6 +20,7 @@ Item {
         anchors.fill: parent
         sourceComponent: StyledRectangularShadow {
             target: fabWidget
+            anchors.fill: undefined // The loader's anchors act on this
             radius: fabWidget.buttonRadius
         }
     }

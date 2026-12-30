@@ -127,6 +127,7 @@ Singleton {
             translationReader.reload();
         }
         path: ""
+        printErrors: false // Generated translations are optional, see onLoadFailed
 
         onLoaded: {
             var textContent = "";
