@@ -496,7 +496,8 @@ Singleton {
                             { "size": 1, "type": "mic" },
                             { "size": 2, "type": "audio" },
                             { "size": 2, "type": "nightLight" },
-                            { "size": 2, "type": "gooner" }
+                            { "size": 2, "type": "gooner" },
+                            { "size": 2, "type": "updates" }
                         ]
                     }
                 }
@@ -540,7 +541,7 @@ Singleton {
 
             property JsonObject updates: JsonObject {
                 property bool enableCheck: true
-                property int checkInterval: 120 // minutes
+                property int checkInterval: 15 // minutes
                 property int adviseUpdateThreshold: 75 // packages
                 property int stronglyAdviseUpdateThreshold: 200 // packages
             }
