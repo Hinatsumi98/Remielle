@@ -170,6 +170,26 @@ Singleton {
         property color shadow: ColorUtils.applyAlpha(m3colors.m3shadow, 0.50)
         property color glow: ColorUtils.applyAlpha(m3colors.m3primary, 0.20)
         property int borderWidth: 1
+
+        // Layered liquid-glass surfaces used by the settings app.
+        property color settingsPaneTop: ColorUtils.applyAlpha(ColorUtils.mix(tintRaised, m3colors.m3primary, 0.96), Math.max(0.20, root.glassBaseOpacity * 0.42))
+        property color settingsPane: ColorUtils.applyAlpha(ColorUtils.mix(tint, m3colors.m3primary, 0.97), Math.max(0.16, root.glassBaseOpacity * 0.34))
+        property color settingsPaneBottom: ColorUtils.applyAlpha(ColorUtils.mix(tintLow, m3colors.m3background, 0.90), Math.max(0.18, root.glassBaseOpacity * 0.38))
+        property color settingsCardTop: ColorUtils.applyAlpha(ColorUtils.mix(ColorUtils.mix(tintRaised, m3colors.m3onSurface, 0.935), m3colors.m3primary, 0.94), Math.max(0.34, root.glassBaseOpacity * 0.82))
+        property color settingsCard: ColorUtils.applyAlpha(ColorUtils.mix(ColorUtils.mix(tintRaised, m3colors.m3onSurface, 0.95), m3colors.m3primary, 0.95), Math.max(0.30, root.glassBaseOpacity * 0.76))
+        property color settingsCardBottom: ColorUtils.applyAlpha(ColorUtils.mix(tint, m3colors.m3background, 0.86), Math.max(0.26, root.glassBaseOpacity * 0.68))
+        property color settingsInsetStrong: ColorUtils.applyAlpha(ColorUtils.mix(tintLow, m3colors.m3primary, 0.97), Math.max(0.24, root.glassBaseOpacity * 0.50))
+        property color settingsInset: ColorUtils.applyAlpha(ColorUtils.mix(tintLow, m3colors.m3background, 0.82), Math.max(0.20, root.glassBaseOpacity * 0.42))
+        property color settingsTile: ColorUtils.applyAlpha(ColorUtils.mix(ColorUtils.mix(tintRaised, m3colors.m3onSurface, 0.925), m3colors.m3primary, 0.95), Math.max(0.24, root.glassBaseOpacity * 0.55))
+        property color settingsTileHover: ColorUtils.applyAlpha(ColorUtils.mix(ColorUtils.mix(tintRaised, m3colors.m3onSurface, 0.88), m3colors.m3primary, 0.94), Math.max(0.28, root.glassBaseOpacity * 0.62))
+        property color settingsTileActive: ColorUtils.applyAlpha(ColorUtils.mix(ColorUtils.mix(tintRaised, m3colors.m3onSurface, 0.84), m3colors.m3primary, 0.93), Math.max(0.32, root.glassBaseOpacity * 0.70))
+        property color settingsTileSelected: ColorUtils.applyAlpha(ColorUtils.mix(m3colors.m3primaryContainer, m3colors.m3primary, 0.88), Math.max(0.30, root.glassBaseOpacity * 0.66))
+        property color settingsTileSelectedHover: ColorUtils.applyAlpha(ColorUtils.mix(m3colors.m3primaryContainer, m3colors.m3primary, 0.82), Math.max(0.34, root.glassBaseOpacity * 0.74))
+        property color settingsBorder: ColorUtils.applyAlpha(ColorUtils.mix(m3colors.m3primary, m3colors.m3onSurface, 0.72), 0.30)
+        property color settingsBorderSoft: ColorUtils.applyAlpha(ColorUtils.mix(m3colors.m3outlineVariant, m3colors.m3onSurface, 0.30), 0.30)
+        property color settingsBorderStrong: ColorUtils.applyAlpha(ColorUtils.mix(m3colors.m3primary, m3colors.m3onSurface, 0.55), 0.46)
+        property color settingsGlow: ColorUtils.applyAlpha(m3colors.m3primary, 0.13)
+        property color settingsGlowSoft: ColorUtils.applyAlpha(m3colors.m3tertiary, 0.08)
     }
 
     colors: QtObject {

@@ -1,4 +1,5 @@
 import qs.modules.common
+import qs.modules.common.functions
 import QtQuick
 import QtQuick.Controls
 
@@ -11,7 +12,7 @@ Switch {
     implicitHeight: 32 * root.scale
     implicitWidth: 52 * root.scale
     property color activeColor: Appearance?.colors.colPrimary ?? "#ee9fbe"
-    property color inactiveColor: Appearance?.colors.colSurfaceContainerHighest ?? "#262233"
+    property color inactiveColor: Appearance?.glass.settingsTileHover ?? "#262233"
 
     PointingHandInteraction {}
 
@@ -21,8 +22,10 @@ Switch {
         height: parent.height
         radius: Appearance?.rounding.full ?? 9999
         color: root.checked ? root.activeColor : root.inactiveColor
-        border.width: 2 * root.scale
-        border.color: root.checked ? root.activeColor : Appearance.m3colors.m3outline
+        border.width: 1.25
+        border.color: root.checked
+            ? ColorUtils.applyAlpha(Appearance.colors.colOnPrimary, 0.28)
+            : Appearance.glass.settingsBorder
 
         Behavior on color {
             animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
@@ -37,7 +40,7 @@ Switch {
         width: (root.pressed || root.down) ? (28 * root.scale) : root.checked ? (24 * root.scale) : (16 * root.scale)
         height: (root.pressed || root.down) ? (28 * root.scale) : root.checked ? (24 * root.scale) : (16 * root.scale)
         radius: Appearance.rounding.full
-        color: root.checked ? Appearance.m3colors.m3onPrimary : Appearance.m3colors.m3outline
+        color: root.checked ? Appearance.m3colors.m3onPrimary : Appearance.colors.colOutline
         anchors.verticalCenter: parent.verticalCenter
         anchors.left: parent.left
         anchors.leftMargin: root.checked ? ((root.pressed || root.down) ? (22 * root.scale) : 24 * root.scale) : ((root.pressed || root.down) ? (2 * root.scale) : 8 * root.scale)

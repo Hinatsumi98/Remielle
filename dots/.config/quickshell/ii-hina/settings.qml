@@ -20,7 +20,7 @@ ApplicationWindow {
     id: root
     property string firstRunFilePath: CF.FileUtils.trimFileProtocol(`${Directories.state}/user/first_run.txt`)
     property string firstRunFileContent: "This file is just here to confirm you've been greeted :>"
-    property real contentPadding: 8
+    property real contentPadding: 10
     property bool showNextTime: false
     property var pages: [
         {
@@ -66,6 +66,7 @@ ApplicationWindow {
         }
     ]
     property int currentPage: 0
+    readonly property bool compactTabs: root.width < 900
 
     visible: true
     onClosing: Qt.quit()
@@ -79,11 +80,31 @@ ApplicationWindow {
     minimumHeight: 500
     width: 1100
     height: 750
-    color: CF.ColorUtils.applyAlpha(Appearance.m3colors.m3background, 0.56)
+    color: CF.ColorUtils.applyAlpha(Appearance.m3colors.m3background, 0.42)
+
+    // Ambient tinted backdrop so the frosted surfaces have depth.
+    Rectangle {
+        anchors.fill: parent
+        gradient: Gradient {
+            GradientStop {
+                position: 0.0
+                color: CF.ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.09)
+            }
+            GradientStop {
+                position: 0.42
+                color: "transparent"
+            }
+            GradientStop {
+                position: 1.0
+                color: CF.ColorUtils.applyAlpha(Appearance.colors.colTertiary, 0.08)
+            }
+        }
+    }
 
     GlassSheen {
         anchors.fill: parent
         radius: 0
+        opacity: 0.55
     }
 
     ColumnLayout {
@@ -91,13 +112,15 @@ ApplicationWindow {
             fill: parent
             margins: contentPadding
         }
+        spacing: 8
+        focus: true
 
         Keys.onPressed: (event) => {
             if (event.modifiers === Qt.ControlModifier) {
                 if (event.key === Qt.Key_PageDown) {
                     root.currentPage = Math.min(root.currentPage + 1, root.pages.length - 1)
                     event.accepted = true;
-                } 
+                }
                 else if (event.key === Qt.Key_PageUp) {
                     root.currentPage = Math.max(root.currentPage - 1, 0)
                     event.accepted = true;
@@ -114,28 +137,41 @@ ApplicationWindow {
         }
 
         Item { // Titlebar
+            id: titlebar
             visible: Config.options?.windows.showTitlebar
             Layout.fillWidth: true
             Layout.fillHeight: false
             implicitHeight: Math.max(titleText.implicitHeight, windowControlsRow.implicitHeight)
+
             RowLayout {
                 id: titleText
                 anchors {
                     left: Config.options.windows.centerTitle ? undefined : parent.left
                     horizontalCenter: Config.options.windows.centerTitle ? parent.horizontalCenter : undefined
                     verticalCenter: parent.verticalCenter
-                    leftMargin: 12
+                    leftMargin: 4
                 }
-                spacing: 8
+                spacing: 10
 
-                CustomIcon {
-                    source: "ii-hina-symbolic"
-                    colorize: true
-                    color: Appearance.colors.colPrimary
-                    width: 22
-                    height: 22
-                    Layout.preferredWidth: 22
-                    Layout.preferredHeight: 22
+                Rectangle {
+                    implicitWidth: 32
+                    implicitHeight: 32
+                    radius: Appearance.rounding.small
+                    gradient: Gradient {
+                        GradientStop { position: 0.0; color: CF.ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.26) }
+                        GradientStop { position: 1.0; color: CF.ColorUtils.applyAlpha(Appearance.colors.colTertiary, 0.12) }
+                    }
+                    border.width: 1
+                    border.color: Appearance.glass.settingsBorder
+
+                    CustomIcon {
+                        anchors.centerIn: parent
+                        source: "ii-hina-symbolic"
+                        colorize: true
+                        color: Appearance.colors.colPrimary
+                        width: 20
+                        height: 20
+                    }
                 }
 
                 StyledText {
@@ -148,199 +184,236 @@ ApplicationWindow {
                     }
                 }
             }
+
             RowLayout { // Window controls row
                 id: windowControlsRow
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.right: parent.right
+                anchors {
+                    verticalCenter: parent.verticalCenter
+                    right: parent.right
+                }
+                spacing: 4
+
                 RippleButton {
+                    implicitWidth: 34
+                    implicitHeight: 34
                     buttonRadius: Appearance.rounding.full
-                    implicitWidth: 35
-                    implicitHeight: 35
+                    colBackground: Appearance.glass.settingsTile
+                    colBackgroundHover: Appearance.glass.settingsTileHover
+                    colBorder: Appearance.glass.settingsBorderSoft
+                    colBorderHover: Appearance.glass.settingsBorder
+                    colBorderWidth: 1
+                    colRipple: CF.ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.18)
                     onClicked: root.close()
                     contentItem: MaterialSymbol {
                         anchors.centerIn: parent
                         horizontalAlignment: Text.AlignHCenter
                         text: "close"
                         iconSize: 20
+                        color: Appearance.colors.colOnLayer0
                     }
                 }
             }
         }
 
+        // Top navigation shelf with little glass bar tabs.
         Rectangle {
-            visible: Config.options?.windows.showTitlebar
+            id: navBar
             Layout.fillWidth: true
-            implicitHeight: 1
+            implicitHeight: 50
+            radius: Appearance.rounding.large
             gradient: Gradient {
-                orientation: Gradient.Horizontal
-                GradientStop { position: 0.0; color: "transparent" }
-                GradientStop { position: 0.25; color: CF.ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.55) }
-                GradientStop { position: 0.75; color: CF.ColorUtils.applyAlpha(Appearance.colors.colTertiary, 0.45) }
-                GradientStop { position: 1.0; color: "transparent" }
+                GradientStop { position: 0.0; color: Appearance.glass.settingsCardTop }
+                GradientStop { position: 0.46; color: Appearance.glass.settingsCard }
+                GradientStop { position: 1.0; color: Appearance.glass.settingsCardBottom }
+            }
+            border.width: 1
+            border.color: Appearance.glass.settingsBorder
+            clip: true
+
+            GlassSheen {
+                anchors.fill: parent
+                radius: parent.radius
+                opacity: 0.78
+            }
+
+            Rectangle {
+                anchors {
+                    top: parent.top
+                    left: parent.left
+                    right: parent.right
+                    topMargin: 1
+                    leftMargin: parent.radius
+                    rightMargin: parent.radius
+                }
+                height: 1
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0.0; color: "transparent" }
+                    GradientStop { position: 0.25; color: CF.ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.45) }
+                    GradientStop { position: 0.70; color: CF.ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.35) }
+                    GradientStop { position: 1.0; color: "transparent" }
+                }
+            }
+
+            Flickable {
+                id: navFlick
+                anchors {
+                    fill: parent
+                    leftMargin: 10
+                    rightMargin: 10
+                    topMargin: 8
+                    bottomMargin: 8
+                }
+                contentWidth: navRow.width
+                contentHeight: navRow.height
+                clip: true
+                interactive: contentWidth > width
+                boundsBehavior: Flickable.StopAtBounds
+                flickableDirection: Flickable.HorizontalFlick
+
+                RowLayout {
+                    id: navRow
+                    width: implicitWidth
+                    height: implicitHeight
+                    spacing: 5
+                    x: Math.max(0, (navFlick.width - width) / 2)
+                    y: Math.max(0, (navFlick.height - height) / 2)
+
+                    Repeater {
+                        model: root.pages
+                        delegate: RippleButton {
+                            id: navTab
+                            required property int index
+                            required property var modelData
+                            readonly property bool active: root.currentPage === index
+
+                            toggled: active
+                            implicitHeight: 32
+                            implicitWidth: contentItem.implicitWidth + leftPadding + rightPadding
+                            leftPadding: 10
+                            rightPadding: 11
+                            topPadding: 0
+                            bottomPadding: 0
+                            buttonRadius: Appearance.rounding.full
+                            colBackground: Appearance.glass.settingsTile
+                            colBackgroundHover: Appearance.glass.settingsTileHover
+                            colBackgroundToggled: Appearance.glass.settingsTileSelected
+                            colBackgroundToggledHover: Appearance.glass.settingsTileSelectedHover
+                            colBorder: active ? Appearance.glass.settingsBorderStrong : Appearance.glass.settingsBorderSoft
+                            colBorderHover: active ? Appearance.colors.colPrimary : Appearance.glass.settingsBorder
+                            colBorderWidth: 1
+                            colRipple: CF.ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.16)
+                            colRippleToggled: CF.ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.22)
+
+                            onClicked: root.currentPage = index
+
+                            StyledToolTip {
+                                text: modelData.name
+                            }
+
+                            contentItem: RowLayout {
+                                spacing: 5
+
+                                MaterialSymbol {
+                                    text: navTab.modelData.icon
+                                    rotation: navTab.modelData.iconRotation || 0
+                                    iconSize: 17
+                                    fill: navTab.active ? 1 : 0
+                                    color: navTab.active ? Appearance.colors.colPrimary : Appearance.colors.colOnLayer1
+                                }
+
+                                StyledText {
+                                    visible: !root.compactTabs
+                                    text: navTab.modelData.name
+                                    font.pixelSize: 13
+                                    font.weight: navTab.active ? Font.DemiBold : Font.Medium
+                                    color: navTab.active ? Appearance.colors.colOnLayer0 : Appearance.colors.colOnLayer1
+                                }
+                            }
+                        }
+                    }
+                }
             }
         }
 
-        RowLayout { // Window content with navigation rail and content pane
+        Rectangle { // Content container
             Layout.fillWidth: true
             Layout.fillHeight: true
-            spacing: contentPadding
-            Rectangle {
-                id: navRailWrapper
-                Layout.fillHeight: true
-                Layout.margins: 5
-                implicitWidth: navRail.expanded ? 150 : fab.baseSize
-                color: Appearance.glass.panel
-                radius: Appearance.rounding.windowRounding - root.contentPadding
-                border.width: 1
-                border.color: Appearance.glass.border
-
-                GlassSheen {
-                    anchors.fill: parent
-                    radius: parent.radius
-                }
-
-                Behavior on implicitWidth {
-                    animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
-                }
-                NavigationRail { // Window content with navigation rail and content pane
-                    id: navRail
-                    anchors {
-                        left: parent.left
-                        top: parent.top
-                        bottom: parent.bottom
-                    }
-                    spacing: 10
-                    expanded: root.width > 900
-                    
-                    NavigationRailExpandButton {
-                        focus: root.visible
-                    }
-
-                    FloatingActionButton {
-                        id: fab
-                        property bool justCopied: false
-                        iconText: justCopied ? "check" : "edit"
-                        buttonText: justCopied ? Translation.tr("Path copied") : Translation.tr("Config file")
-                        expanded: navRail.expanded
-                        downAction: () => {
-                            Qt.openUrlExternally(Directories.shellConfigPath);
-                        }
-                        altAction: () => {
-                            Quickshell.clipboardText = Directories.shellConfigPath;
-                            fab.justCopied = true;
-                            revertTextTimer.restart()
-                        }
-
-                        Timer {
-                            id: revertTextTimer
-                            interval: 1500
-                            onTriggered: {
-                                fab.justCopied = false;
-                            }
-                        }
-
-                        StyledToolTip {
-                            text: Translation.tr("Open the shell config file\nAlternatively right-click to copy path")
-                        }
-                    }
-
-                    NavigationRailTabArray {
-                        currentIndex: root.currentPage
-                        expanded: navRail.expanded
-                        Repeater {
-                            model: root.pages
-                            NavigationRailButton {
-                                required property var index
-                                required property var modelData
-                                toggled: root.currentPage === index
-                                onPressed: root.currentPage = index;
-                                expanded: navRail.expanded
-                                buttonIcon: modelData.icon
-                                buttonIconRotation: modelData.iconRotation || 0
-                                buttonText: modelData.name
-                                showToggledHighlight: false
-                            }
-                        }
-                    }
-
-                    Item {
-                        Layout.fillHeight: true
-                    }
-                }
+            radius: Appearance.rounding.large
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: Appearance.glass.settingsPaneTop }
+                GradientStop { position: 0.46; color: Appearance.glass.settingsPane }
+                GradientStop { position: 1.0; color: Appearance.glass.settingsPaneBottom }
             }
-            Rectangle { // Content container
-                Layout.fillWidth: true
-                Layout.fillHeight: true
-                color: Appearance.glass.panelSoft
-                radius: Appearance.rounding.windowRounding - root.contentPadding
-                border.width: 1
-                border.color: Appearance.glass.border
+            border.width: 1
+            border.color: Appearance.glass.settingsBorder
+            clip: true
 
-                GlassSheen {
-                    anchors.fill: parent
-                    radius: parent.radius
+            GlassSheen {
+                anchors.fill: parent
+                radius: parent.radius
+                opacity: 0.55
+            }
+
+            Loader {
+                id: pageLoader
+                anchors.fill: parent
+                opacity: 1.0
+
+                active: Config.ready
+                Component.onCompleted: {
+                    source = root.pages[root.currentPage].component
                 }
 
-                Loader {
-                    id: pageLoader
-                    anchors.fill: parent
-                    opacity: 1.0
-
-                    active: Config.ready
-                    Component.onCompleted: {
-                        source = root.pages[0].component
+                Connections {
+                    target: root
+                    function onCurrentPageChanged() {
+                        switchAnim.complete();
+                        switchAnim.start();
                     }
+                }
 
-                    Connections {
-                        target: root
-                        function onCurrentPageChanged() {
-                            switchAnim.complete();
-                            switchAnim.start();
+                SequentialAnimation {
+                    id: switchAnim
+
+                    NumberAnimation {
+                        target: pageLoader
+                        properties: "opacity"
+                        from: 1
+                        to: 0
+                        duration: 100
+                        easing.type: Appearance.animation.elementMoveExit.type
+                        easing.bezierCurve: Appearance.animationCurves.emphasizedFirstHalf
+                    }
+                    ParallelAnimation {
+                        PropertyAction {
+                            target: pageLoader
+                            property: "source"
+                            value: root.pages[root.currentPage].component
+                        }
+                        PropertyAction {
+                            target: pageLoader
+                            property: "anchors.topMargin"
+                            value: 20
                         }
                     }
-
-                    SequentialAnimation {
-                        id: switchAnim
-
+                    ParallelAnimation {
                         NumberAnimation {
                             target: pageLoader
                             properties: "opacity"
-                            from: 1
+                            from: 0
+                            to: 1
+                            duration: 200
+                            easing.type: Appearance.animation.elementMoveEnter.type
+                            easing.bezierCurve: Appearance.animationCurves.emphasizedLastHalf
+                        }
+                        NumberAnimation {
+                            target: pageLoader
+                            properties: "anchors.topMargin"
                             to: 0
-                            duration: 100
-                            easing.type: Appearance.animation.elementMoveExit.type
-                            easing.bezierCurve: Appearance.animationCurves.emphasizedFirstHalf
-                        }
-                        ParallelAnimation {
-                            PropertyAction {
-                                target: pageLoader
-                                property: "source"
-                                value: root.pages[root.currentPage].component
-                            }
-                            PropertyAction {
-                                target: pageLoader
-                                property: "anchors.topMargin"
-                                value: 20
-                            }
-                        }
-                        ParallelAnimation {
-                            NumberAnimation {
-                                target: pageLoader
-                                properties: "opacity"
-                                from: 0
-                                to: 1
-                                duration: 200
-                                easing.type: Appearance.animation.elementMoveEnter.type
-                                easing.bezierCurve: Appearance.animationCurves.emphasizedLastHalf
-                            }
-                            NumberAnimation {
-                                target: pageLoader
-                                properties: "anchors.topMargin"
-                                to: 0
-                                duration: 200
-                                easing.type: Appearance.animation.elementMoveEnter.type
-                                easing.bezierCurve: Appearance.animationCurves.emphasizedLastHalf
-                            }
+                            duration: 200
+                            easing.type: Appearance.animation.elementMoveEnter.type
+                            easing.bezierCurve: Appearance.animationCurves.emphasizedLastHalf
                         }
                     }
                 }

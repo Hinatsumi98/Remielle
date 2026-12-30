@@ -8,7 +8,7 @@ import qs.modules.common.functions
 Flow {
     id: root
     Layout.fillWidth: true
-    spacing: 2
+    spacing: 6
     property list<var> options: [
         {
             "displayName": "Option 1",
@@ -46,6 +46,12 @@ Flow {
             buttonIcon: modelData.icon || ""
             buttonText: modelData.displayName
             toggled: root.currentValue == modelData.value
+            colBackground: Appearance.glass.settingsTile
+            colBackgroundHover: Appearance.glass.settingsTileHover
+            colBackgroundActive: Appearance.glass.settingsTileActive
+            colBackgroundToggled: ColorUtils.applyAlpha(ColorUtils.mix(Appearance.colors.colPrimary, Appearance.colors.colTertiary, 0.82), 0.90)
+            colBackgroundToggledHover: ColorUtils.applyAlpha(ColorUtils.mix(Appearance.colors.colPrimary, Appearance.m3colors.m3onSurface, 0.90), 0.94)
+            colBackgroundToggledActive: Appearance.colors.colPrimaryActive
             onClicked: {
                 root.selected(modelData.value);
             }

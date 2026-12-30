@@ -29,6 +29,10 @@ Button {
     property color colBackgroundToggledHover: Appearance?.colors.colPrimaryHover ?? "#c9c6d8"
     property color colRipple: Appearance?.colors.colLayer1Active ?? "#262233"
     property color colRippleToggled: Appearance?.colors.colPrimaryActive ?? "#ab9be0"
+    property color colBorder: "transparent"
+    property color colBorderHover: root.colBorder
+    property real colBorderWidth: 0
+    property var backgroundGradient: null
 
     opacity: root.enabled ? 1 : 0.4
     property color buttonColor: ColorUtils.transparentize(root.toggled ? 
@@ -137,7 +141,13 @@ Button {
         implicitHeight: 30
 
         color: root.buttonColor
+        gradient: root.backgroundGradient
+        border.width: root.colBorderWidth
+        border.color: (root.hovered || root.down) ? root.colBorderHover : root.colBorder
         Behavior on color {
+            animation: Appearance?.animation.elementMoveFast.colorAnimation.createObject(this)
+        }
+        Behavior on border.color {
             animation: Appearance?.animation.elementMoveFast.colorAnimation.createObject(this)
         }
 

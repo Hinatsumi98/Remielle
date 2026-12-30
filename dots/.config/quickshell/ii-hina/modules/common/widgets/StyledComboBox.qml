@@ -12,18 +12,33 @@ ComboBox {
 
     property string buttonIcon: ""
     property real buttonRadius: height / 2
-    property color colBackground: Appearance.colors.colSecondaryContainer
-    property color colBackgroundHover: Appearance.colors.colSecondaryContainerHover
-    property color colBackgroundActive: Appearance.colors.colSecondaryContainerActive
+    property color colBackground: Appearance.glass.settingsTile
+    property color colBackgroundHover: Appearance.glass.settingsTileHover
+    property color colBackgroundActive: Appearance.glass.settingsTileActive
 
     implicitHeight: 40
     Layout.fillWidth: true
 
     background: Rectangle {
         radius: root.buttonRadius
-        color: (root.down && !root.popup.visible) ? root.colBackgroundActive : root.hovered ? root.colBackgroundHover : root.colBackground
+        gradient: Gradient {
+            GradientStop {
+                position: 0.0
+                color: ColorUtils.mix((root.down && !root.popup.visible) ? root.colBackgroundActive : root.hovered ? root.colBackgroundHover : root.colBackground, Appearance.m3colors.m3onSurface, 0.96)
+            }
+            GradientStop {
+                position: 1.0
+                color: (root.down && !root.popup.visible) ? root.colBackgroundActive : root.hovered ? root.colBackgroundHover : root.colBackground
+            }
+        }
+        border.width: 1
+        border.color: root.popup.visible
+            ? Appearance.colors.colPrimary
+            : root.hovered
+                ? Appearance.glass.settingsBorder
+                : Appearance.glass.settingsBorderSoft
 
-        Behavior on color {
+        Behavior on border.color {
             animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
         }
 

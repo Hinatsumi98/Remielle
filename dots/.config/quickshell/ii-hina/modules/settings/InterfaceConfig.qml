@@ -6,6 +6,7 @@ import qs.modules.common.widgets
 
 ContentPage {
     forceWidth: true
+    baseWidth: 700
 
     ContentSection {
         icon: "keyboard"

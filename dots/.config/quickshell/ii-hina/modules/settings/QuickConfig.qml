@@ -2,7 +2,6 @@ import QtQuick
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
-import Quickshell.Io
 import qs.services
 import qs.modules.common
 import qs.modules.common.widgets
@@ -10,18 +9,7 @@ import qs.modules.common.functions
 
 ContentPage {
     forceWidth: true
-
-    Process {
-        id: randomWallProc
-        property string status: ""
-        property string scriptPath: `${Directories.scriptPath}/colors/random/random_osu_wall.sh`
-        command: ["bash", "-c", FileUtils.trimFileProtocol(randomWallProc.scriptPath)]
-        stdout: SplitParser {
-            onRead: data => {
-                randomWallProc.status = data.trim();
-            }
-        }
-    }
+    baseWidth: 700
 
     // Wallpaper selection
     ContentSection {
@@ -29,88 +17,112 @@ ContentPage {
         title: Translation.tr("Wallpaper")
         Layout.fillWidth: true
 
-        RowLayout {
+        Item {
+            id: wallpaperPreviewContainer
+            property real radius: Appearance.rounding.normal + 2
             Layout.fillWidth: true
+            implicitHeight: 200
 
-            Item {
-                implicitWidth: 340
-                implicitHeight: 200
-
-                StyledImage {
-                    id: wallpaperPreview
-                    anchors.fill: parent
-                    fillMode: Image.PreserveAspectCrop
-                    source: Config.options.background.wallpaperPath
-                    cache: false
-                    layer.enabled: true
-                    layer.effect: OpacityMask {
-                        maskSource: Rectangle {
-                            width: wallpaperPreview.width
-                            height: wallpaperPreview.height
-                            radius: Appearance.rounding.normal
-                        }
+            StyledImage {
+                id: wallpaperPreview
+                anchors.fill: parent
+                fillMode: Image.PreserveAspectCrop
+                source: Config.options.background.wallpaperPath
+                cache: false
+                asynchronous: true
+                layer.enabled: true
+                layer.effect: OpacityMask {
+                    maskSource: Rectangle {
+                        width: wallpaperPreview.width
+                        height: wallpaperPreview.height
+                        radius: wallpaperPreviewContainer.radius
                     }
-                }
-
-                Rectangle {
-                    anchors.fill: parent
-                    color: "transparent"
-                    radius: Appearance.rounding.normal
-                    border.width: 1.5
-                    border.color: ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.45)
                 }
             }
 
-            ColumnLayout {
-                RippleButtonWithIcon {
-                    enabled: !randomWallProc.running
-                    Layout.fillWidth: true
-                    buttonRadius: Appearance.rounding.small
-                    materialIcon: "ifl"
-                    mainText: randomWallProc.running ? Translation.tr("Be patient...") : Translation.tr("Random: osu! seasonal")
-                    onClicked: {
-                        randomWallProc.scriptPath = `${Directories.scriptPath}/colors/random/random_osu_wall.sh`;
-                        randomWallProc.running = true;
+            // Bottom scrim keeps the wallpaper hint readable.
+            Rectangle {
+                anchors {
+                    left: parent.left
+                    right: parent.right
+                    bottom: parent.bottom
+                }
+                height: 96
+                bottomLeftRadius: wallpaperPreviewContainer.radius
+                bottomRightRadius: wallpaperPreviewContainer.radius
+                gradient: Gradient {
+                    GradientStop { position: 0.0; color: "transparent" }
+                    GradientStop { position: 1.0; color: ColorUtils.applyAlpha(Appearance.m3colors.m3background, 0.72) }
+                }
+            }
+
+            Rectangle {
+                anchors.fill: parent
+                radius: wallpaperPreviewContainer.radius
+                color: "transparent"
+                border.width: previewMouseArea.containsMouse ? 1.5 : 1
+                border.color: previewMouseArea.containsMouse
+                    ? Appearance.colors.colPrimary
+                    : Appearance.glass.settingsBorder
+                Behavior on border.color {
+                    animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
+                }
+            }
+
+            Rectangle {
+                anchors {
+                    right: parent.right
+                    bottom: parent.bottom
+                    margins: 12
+                }
+                implicitWidth: changeWallpaperRow.implicitWidth + 22
+                implicitHeight: 34
+                radius: Appearance.rounding.full
+                color: ColorUtils.mix(
+                    previewMouseArea.containsMouse ? Appearance.glass.settingsTileSelectedHover : Appearance.glass.settingsTile,
+                    Appearance.glass.tooltip,
+                    0.45)
+                border.width: 1
+                border.color: previewMouseArea.containsMouse
+                    ? Appearance.colors.colPrimary
+                    : Appearance.glass.settingsBorder
+                Behavior on border.color {
+                    animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
+                }
+
+                RowLayout {
+                    id: changeWallpaperRow
+                    anchors.centerIn: parent
+                    spacing: 6
+
+                    MaterialSymbol {
+                        text: "wallpaper"
+                        iconSize: 18
+                        fill: 1
+                        color: Appearance.colors.colPrimary
                     }
-                    StyledToolTip {
-                        text: Translation.tr("Random osu! seasonal background\nImage is saved to ~/Pictures/Wallpapers")
+
+                    StyledText {
+                        text: Translation.tr("Change wallpaper")
+                        font.pixelSize: Appearance.font.pixelSize.small
+                        font.weight: Font.Medium
+                        color: Appearance.colors.colOnLayer0
                     }
                 }
-                RippleButtonWithIcon {
-                    Layout.fillWidth: true
-                    materialIcon: "wallpaper"
-                    StyledToolTip {
-                        text: Translation.tr("Pick wallpaper image on your system")
-                    }
-                    onClicked: {
-                        Quickshell.execDetached(`${Directories.wallpaperSwitchScriptPath}`);
-                    }
-                    mainContentComponent: Component {
-                        RowLayout {
-                            spacing: 10
-                            StyledText {
-                                font.pixelSize: Appearance.font.pixelSize.small
-                                text: Translation.tr("Choose file")
-                                color: Appearance.colors.colOnSecondaryContainer
-                            }
-                            RowLayout {
-                                spacing: 3
-                                KeyboardKey {
-                                    key: "Ctrl"
-                                }
-                                KeyboardKey {
-                                    key: Config.options.cheatsheet.superKey ?? "󰖳"
-                                }
-                                StyledText {
-                                    Layout.alignment: Qt.AlignVCenter
-                                    text: "+"
-                                }
-                                KeyboardKey {
-                                    key: "T"
-                                }
-                            }
-                        }
-                    }
+            }
+
+            MouseArea {
+                id: previewMouseArea
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: {
+                    Quickshell.execDetached(`${Directories.wallpaperSwitchScriptPath}`);
+                }
+
+                StyledToolTip {
+                    extraVisibleCondition: previewMouseArea.containsMouse
+                    text: Translation.tr("Pick wallpaper image on your system")
                 }
             }
         }
@@ -160,7 +172,7 @@ ContentPage {
 
     NoticeBox {
         Layout.fillWidth: true
-        text: Translation.tr('Not all options are available in this app. You should also check the config file by hitting the "Config file" button on the topleft corner or opening %1 manually.').arg(Directories.shellConfigPath)
+        text: Translation.tr('Not all options are available in this app. You can also edit the config file directly at %1.').arg(Directories.shellConfigPath)
 
         Item {
             Layout.fillWidth: true

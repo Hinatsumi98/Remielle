@@ -3,6 +3,7 @@ import QtQuick.Layouts
 
 RowLayout {
     property bool uniform: false
-    spacing: 4
+    Layout.fillWidth: true
+    spacing: 10
     uniformCellSizes: uniform
 }

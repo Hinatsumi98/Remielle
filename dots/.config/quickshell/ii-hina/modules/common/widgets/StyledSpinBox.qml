@@ -17,8 +17,23 @@ SpinBox {
     opacity: root.enabled ? 1 : 0.4
 
     background: Rectangle {
-        color: Appearance.colors.colLayer2
         radius: root.radius
+        gradient: Gradient {
+            GradientStop {
+                position: 0.0
+                color: ColorUtils.mix(Appearance.glass.settingsInsetStrong, Appearance.m3colors.m3onSurface, 0.95)
+            }
+            GradientStop {
+                position: 1.0
+                color: Appearance.glass.settingsInsetStrong
+            }
+        }
+        border.width: 1
+        border.color: root.activeFocus ? Appearance.colors.colPrimary : Appearance.glass.settingsBorderSoft
+
+        Behavior on border.color {
+            animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
+        }
     }
 
     contentItem: Item {
@@ -29,7 +44,7 @@ SpinBox {
             id: labelText
             anchors.centerIn: parent
             text: root.value // displayText would make the numbers weird like 1,000 instead of 1000
-            color: Appearance.colors.colOnLayer2
+            color: Appearance.colors.colOnLayer0
             font.family: Appearance.font.family.numbers
             font.variableAxes: Appearance.font.variableAxes.numbers
             font.pixelSize: Appearance.font.pixelSize.small
@@ -52,9 +67,9 @@ SpinBox {
         topRightRadius: root.innerButtonRadius
         bottomRightRadius: root.innerButtonRadius
 
-        color: root.down.pressed ? Appearance.colors.colLayer2Active : 
-            root.down.hovered ? Appearance.colors.colLayer2Hover : 
-            ColorUtils.transparentize(Appearance.colors.colLayer2)
+        color: root.down.pressed ? Appearance.glass.settingsTileActive :
+            root.down.hovered ? Appearance.glass.settingsTileHover :
+            ColorUtils.transparentize(Appearance.glass.settingsTile)
         Behavior on color {
             animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
         }
@@ -63,7 +78,7 @@ SpinBox {
             anchors.centerIn: parent
             text: "remove"
             iconSize: 20
-            color: Appearance.colors.colOnLayer2
+            color: Appearance.colors.colOnLayer1
         }
     }
 
@@ -79,9 +94,9 @@ SpinBox {
         topLeftRadius: root.innerButtonRadius
         bottomLeftRadius: root.innerButtonRadius
 
-        color: root.up.pressed ? Appearance.colors.colLayer2Active : 
-            root.up.hovered ? Appearance.colors.colLayer2Hover : 
-            ColorUtils.transparentize(Appearance.colors.colLayer2)
+        color: root.up.pressed ? Appearance.glass.settingsTileActive :
+            root.up.hovered ? Appearance.glass.settingsTileHover :
+            ColorUtils.transparentize(Appearance.glass.settingsTile)
         Behavior on color {
             animation: Appearance.animation.elementMoveFast.colorAnimation.createObject(this)
         }
@@ -90,7 +105,7 @@ SpinBox {
             anchors.centerIn: parent
             text: "add"
             iconSize: 20
-            color: Appearance.colors.colOnLayer2
+            color: Appearance.colors.colOnLayer1
         }
     }
 }
