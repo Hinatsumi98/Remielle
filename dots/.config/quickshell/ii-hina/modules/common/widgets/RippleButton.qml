@@ -191,6 +191,7 @@ Button {
     }
 
     contentItem: StyledText {
+        horizontalAlignment: Text.AlignHCenter
         text: root.buttonText
     }
 }

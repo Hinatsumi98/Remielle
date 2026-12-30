@@ -7,6 +7,7 @@ StyledText {
     property real fill: 0
     property real truncatedFill: fill.toFixed(1) // Reduce memory consumption spikes from constant font remapping
     renderType: Text.NativeRendering
+    horizontalAlignment: Text.AlignHCenter // Single glyph, so center it when stretched
     font {
         hintingPreference: Font.PreferNoHinting
         family: Appearance?.font.family.iconMaterial ?? "Material Symbols Rounded"

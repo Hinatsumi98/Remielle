@@ -122,6 +122,7 @@ ContentPage {
         }
 
         ConfigRow {
+            uniform: true
             ContentSubsection {
                 visible: !Config.options.background.widgets.clock.showOnlyWhenLocked
                 title: Translation.tr("Clock style")
@@ -148,7 +149,7 @@ ContentPage {
 
             ContentSubsection {
                 title: Translation.tr("Clock style (locked)")
-                Layout.fillWidth: false
+                Layout.fillWidth: true
                 ConfigSelectionArray {
                     currentValue: Config.options.background.widgets.clock.styleLocked
                     onSelected: newValue => {
@@ -321,6 +322,7 @@ ContentPage {
             }
 
             ConfigRow {
+                uniform: true
 
                 ConfigSwitch {
                     enabled: Config.options.background.widgets.clock.cookie.dialNumberStyle === "dots" || Config.options.background.widgets.clock.cookie.dialNumberStyle === "full"

@@ -12,7 +12,7 @@ Rectangle {
     default property alias contentData: sectionContent.data
 
     Layout.fillWidth: true
-    implicitWidth: mainColumn.implicitWidth + 40
+    implicitWidth: mainColumn.implicitWidth + 36
     implicitHeight: mainColumn.implicitHeight + 36
     radius: Appearance.rounding.large
     gradient: Gradient {

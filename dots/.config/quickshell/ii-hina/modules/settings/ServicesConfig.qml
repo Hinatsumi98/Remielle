@@ -217,6 +217,7 @@ ContentPage {
         icon: "weather_mix"
         title: Translation.tr("Weather")
         ConfigRow {
+            uniform: true
             ConfigSwitch {
                 buttonIcon: "assistant_navigation"
                 text: Translation.tr("Enable GPS based location")

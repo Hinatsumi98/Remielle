@@ -111,8 +111,9 @@ ContentPage {
             GridLayout {
                 Layout.fillWidth: true
                 columns: 2
-                columnSpacing: 8
-                rowSpacing: 2
+                columnSpacing: 10
+                uniformCellWidths: true
+                rowSpacing: 6
 
                 Repeater {
                     model: QuickToggleCatalog.all

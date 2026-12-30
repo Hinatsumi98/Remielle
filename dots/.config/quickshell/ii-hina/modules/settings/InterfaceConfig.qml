@@ -80,6 +80,7 @@ ContentPage {
         }
 
         ConfigSpinBox {
+            icon: "format_size"
             text: Translation.tr("Keybind font size")
             value: Config.options.cheatsheet.fontSize.key
             from: 8
@@ -90,6 +91,7 @@ ContentPage {
             }
         }
         ConfigSpinBox {
+            icon: "text_fields"
             text: Translation.tr("Description font size")
             value: Config.options.cheatsheet.fontSize.comment
             from: 8
@@ -376,6 +378,7 @@ ContentPage {
         ContentSubsection {
             title: Translation.tr("Hint target regions")
             ConfigRow {
+                uniform: true
                 ConfigSwitch {
                     buttonIcon: "select_window"
                     text: Translation.tr('Windows')
@@ -620,6 +623,7 @@ ContentPage {
                 }
             }
             ConfigRow {
+                uniform: true
                 ConfigSpinBox {
                     icon: "arrow_range"
                     text: Translation.tr("Region width")

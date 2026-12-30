@@ -117,7 +117,7 @@ Item {
 
         contentItem: StyledText {
             id: chipText
-            anchors.centerIn: parent
+            horizontalAlignment: Text.AlignHCenter // contentItem is stretched to the button, so centerIn has no effect
             text: chip.label
             font.pixelSize: Appearance.font.pixelSize.smallest
             color: chip.active ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer2

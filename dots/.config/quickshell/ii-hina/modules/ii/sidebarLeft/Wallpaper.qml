@@ -137,7 +137,7 @@ Item {
 
         contentItem: StyledText {
             id: chipText
-            anchors.centerIn: parent
+            horizontalAlignment: Text.AlignHCenter // contentItem is stretched to the button, so centerIn has no effect
             text: chip.label
             font.pixelSize: Appearance.font.pixelSize.smallest
             color: chip.active ? Appearance.colors.colOnSecondaryContainer : Appearance.colors.colOnLayer2
@@ -353,7 +353,7 @@ Item {
                             colRipple: Appearance.colors.colLayer2Active
                             contentItem: StyledText {
                                 id: resetChipText
-                                anchors.centerIn: parent
+                                horizontalAlignment: Text.AlignHCenter
                                 text: Translation.tr("Reset")
                                 font.pixelSize: Appearance.font.pixelSize.smallest
                                 color: Appearance.colors.colOnLayer2

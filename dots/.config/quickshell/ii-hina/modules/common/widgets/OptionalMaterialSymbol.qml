@@ -15,7 +15,9 @@ Loader {
     visible: active
 
     sourceComponent: Item {
-        implicitWidth: materialSymbol.implicitWidth
+        // Some glyphs are narrower than others. Reserve a square so labels line up.
+        implicitWidth: Math.max(materialSymbol.implicitWidth, root.iconSize)
+        implicitHeight: root.iconSize
 
         MaterialSymbol {
             id: materialSymbol

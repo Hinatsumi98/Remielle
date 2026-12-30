@@ -23,14 +23,14 @@ GroupButton {
     colBackgroundActive: Appearance.colors.colSecondaryContainerActive
 
     contentItem: RowLayout {
-        spacing: 4 * (root.buttonText?.length > 0)
+        spacing: 6 * (root.buttonText?.length > 0)
 
         Loader {
             Layout.alignment: Qt.AlignVCenter
             active: root.buttonIcon && root.buttonIcon.length > 0
             visible: active
             sourceComponent: Item {
-                implicitWidth: materialSymbol.implicitWidth
+                implicitWidth: Math.max(materialSymbol.implicitWidth, materialSymbol.iconSize)
                 MaterialSymbol {
                     id: materialSymbol
                     anchors.centerIn: parent

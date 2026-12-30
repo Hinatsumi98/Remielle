@@ -27,6 +27,7 @@ ContentPage {
             }
         }
         ConfigRow {
+            uniform: true
             enabled: Config.options.audio.protection.enable
             ConfigSpinBox {
                 icon: "arrow_warm_up"
@@ -83,8 +84,7 @@ ContentPage {
             }
         }
         ConfigRow {
-            uniform: false
-            Layout.fillWidth: false
+            uniform: true
             ConfigSwitch {
                 buttonIcon: "pause"
                 text: Translation.tr("Automatic suspend")

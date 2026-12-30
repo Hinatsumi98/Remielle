@@ -60,6 +60,7 @@ Rectangle {
 
         StyledSpinBox {
             id: spinBoxWidget
+            baseHeight: 34 // Keeps the row as tall as a ConfigSwitch
             Layout.fillWidth: false
             value: root.value
         }

@@ -12,7 +12,7 @@ Rectangle {
     Layout.fillWidth: true
     Layout.topMargin: 2
     implicitWidth: sectionColumn.implicitWidth + 24
-    implicitHeight: sectionColumn.implicitHeight + 20
+    implicitHeight: sectionColumn.implicitHeight + 24
     radius: Appearance.rounding.normal
     gradient: Gradient {
         GradientStop { position: 0.0; color: Appearance.glass.settingsInsetStrong }
