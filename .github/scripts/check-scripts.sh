@@ -7,7 +7,8 @@ bad() { echo "::error file=$1::$2"; failed=1; }
 
 while IFS= read -r -d '' file; do
     [[ -f "$file" && ! -L "$file" ]] || continue
-    first="$(head -c 100 "$file" | tr -d '\0' | head -1)"
+    first="$(head -c 100 "$file" | tr -d '\0')"
+    first="${first%%$'\n'*}"
     case "$file" in
         dots/.config/matugen/templates/*) ;; # Placeholders, not valid until Matugen fills them in
         */fuzzel-emoji.sh) ;;                # Has its emoji list after the script's exit

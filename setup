@@ -127,7 +127,7 @@ if [[ -f "${SUBCMD_DIR}/options.sh" ]]; then
 fi
 case ${SUBCMD_NAME} in
   install)
-    for function in ${print_os_group_id_functions[@]}; do
+    for function in "${print_os_group_id_functions[@]}"; do
       $function
     done
     # Show interactive picker unless SKIP_* flags were already passed explicitly
@@ -154,7 +154,7 @@ case ${SUBCMD_NAME} in
     fi
     ;;
   install-deps)
-    for function in ${print_os_group_id_functions[@]}; do
+    for function in "${print_os_group_id_functions[@]}"; do
       $function
     done
     pause
@@ -165,7 +165,7 @@ case ${SUBCMD_NAME} in
     fi
     ;;
   install-setups)
-    for function in ${print_os_group_id_functions[@]}; do
+    for function in "${print_os_group_id_functions[@]}"; do
       $function
     done
     pause
@@ -176,7 +176,7 @@ case ${SUBCMD_NAME} in
     fi
     ;;
   install-files)
-    for function in ${print_os_group_id_functions[@]}; do
+    for function in "${print_os_group_id_functions[@]}"; do
       $function
     done
     pause

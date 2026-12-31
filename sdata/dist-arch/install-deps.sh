@@ -17,7 +17,7 @@ remove_deprecated_dependencies(){
   local list=()
   list+=(illogical-impulse-{microtex,pymyc-aur,oneui4-icons-git})
   list+=(hyprland-qtutils)
-  for i in ${list[@]};do try sudo pacman --noconfirm -Rdd $i;done
+  for i in "${list[@]}";do try sudo pacman --noconfirm -Rdd "$i";done
 }
 # NOTE: `implicitize_old_dependencies()` was for the old days when we just switch from dependencies.conf to local PKGBUILDs.
 # However, let's just keep it as references for other distros writing their `sdata/dist-<OS_GROUP_ID>/install-deps.sh`, if they need it.
