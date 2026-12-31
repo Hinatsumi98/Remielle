@@ -50,13 +50,13 @@ Singleton {
     }
 
     Timer {
-        // Check package repositories every 15 minutes and install any updates found.
+        // Only check here. Installing prompts for a password, so it must be started by the user.
         interval: 15 * 60 * 1000
         repeat: true
         running: Config.ready && Config.options.updates.enableCheck
         onTriggered: {
             print("[Updates] Periodic update check due")
-            root.checkAndUpdate();
+            root.refresh();
         }
     }
 
