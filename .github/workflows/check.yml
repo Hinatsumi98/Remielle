@@ -1,0 +1,37 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scripts:
+    name: Scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/scripts/check-scripts.sh
+
+  interface:
+    name: Interface files
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: archlinux:latest
+    steps:
+      - name: Install Quickshell
+        run: |
+          pacman -Syu --noconfirm --needed git python sway dbus ttf-dejavu quickshell \
+            qt6-5compat qt6-positioning qt6-declarative qt6-svg qt6-wayland kirigami
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: bash .github/scripts/check-qml.sh

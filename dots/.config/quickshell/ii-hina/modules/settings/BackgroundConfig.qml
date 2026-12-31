@@ -9,82 +9,6 @@ ContentPage {
     baseWidth: 700
 
     ContentSection {
-        icon: "slideshow"
-        title: Translation.tr("Wallpaper rotation")
-
-        ConfigSwitch {
-            buttonIcon: "check"
-            text: Translation.tr("Change the wallpaper automatically")
-            checked: Config.options.background.rotation.enable
-            onCheckedChanged: {
-                Config.options.background.rotation.enable = checked;
-            }
-        }
-        ConfigSelectionArray {
-            enabled: Config.options.background.rotation.enable
-            currentValue: Config.options.background.rotation.source
-            onSelected: newValue => {
-                Config.options.background.rotation.source = newValue;
-            }
-            options: [
-                {
-                    displayName: Translation.tr("Folder"),
-                    icon: "folder",
-                    value: "folder"
-                },
-                {
-                    displayName: Translation.tr("Favorites"),
-                    icon: "favorite",
-                    value: "favorites"
-                }
-            ]
-        }
-        MaterialTextArea {
-            Layout.fillWidth: true
-            visible: Config.options.background.rotation.source === "folder"
-            enabled: Config.options.background.rotation.enable
-            placeholderText: Translation.tr("Folder (empty for ~/Pictures/ii-hina)")
-            text: Config.options.background.rotation.folder
-            wrapMode: TextEdit.Wrap
-            onTextChanged: {
-                Config.options.background.rotation.folder = text.trim();
-            }
-        }
-        ConfigSpinBox {
-            enabled: Config.options.background.rotation.enable
-            icon: "timer"
-            text: Translation.tr("Minutes between changes")
-            value: Config.options.background.rotation.interval
-            from: 1
-            to: 1440
-            stepSize: 5
-            onValueChanged: {
-                Config.options.background.rotation.interval = value;
-            }
-        }
-        ConfigRow {
-            uniform: true
-            enabled: Config.options.background.rotation.enable
-            ConfigSwitch {
-                buttonIcon: "shuffle"
-                text: Translation.tr("Shuffle")
-                checked: Config.options.background.rotation.shuffle
-                onCheckedChanged: {
-                    Config.options.background.rotation.shuffle = checked;
-                }
-            }
-            ConfigSwitch {
-                buttonIcon: "fullscreen"
-                text: Translation.tr("Pause in fullscreen")
-                checked: Config.options.background.rotation.pauseWhenFullscreen
-                onCheckedChanged: {
-                    Config.options.background.rotation.pauseWhenFullscreen = checked;
-                }
-            }
-        }
-    }
-
-    ContentSection {
         icon: "sync_alt"
         title: Translation.tr("Parallax")
 
@@ -678,6 +602,81 @@ ContentPage {
                         value: "mostBusy"
                     },
                 ]
+            }
+        }
+    }
+
+    ContentSection {
+        icon: "slideshow"
+        title: Translation.tr("Wallpaper rotation")
+
+        ConfigSwitch {
+            buttonIcon: "check"
+            text: Translation.tr("Change the wallpaper automatically")
+            checked: Config.options.background.rotation.enable
+            onCheckedChanged: {
+                Config.options.background.rotation.enable = checked;
+            }
+        }
+        ConfigSelectionArray {
+            visible: Config.options.background.rotation.enable
+            currentValue: Config.options.background.rotation.source
+            onSelected: newValue => {
+                Config.options.background.rotation.source = newValue;
+            }
+            options: [
+                {
+                    displayName: Translation.tr("Folder"),
+                    icon: "folder",
+                    value: "folder"
+                },
+                {
+                    displayName: Translation.tr("Favorites"),
+                    icon: "favorite",
+                    value: "favorites"
+                }
+            ]
+        }
+        MaterialTextArea {
+            Layout.fillWidth: true
+            visible: Config.options.background.rotation.enable && Config.options.background.rotation.source === "folder"
+            placeholderText: Translation.tr("Folder (empty for ~/Pictures/ii-hina)")
+            text: Config.options.background.rotation.folder
+            wrapMode: TextEdit.Wrap
+            onTextChanged: {
+                Config.options.background.rotation.folder = text.trim();
+            }
+        }
+        ConfigSpinBox {
+            visible: Config.options.background.rotation.enable
+            icon: "timer"
+            text: Translation.tr("Minutes between changes")
+            value: Config.options.background.rotation.interval
+            from: 1
+            to: 1440
+            stepSize: 5
+            onValueChanged: {
+                Config.options.background.rotation.interval = value;
+            }
+        }
+        ConfigRow {
+            uniform: true
+            visible: Config.options.background.rotation.enable
+            ConfigSwitch {
+                buttonIcon: "shuffle"
+                text: Translation.tr("Shuffle")
+                checked: Config.options.background.rotation.shuffle
+                onCheckedChanged: {
+                    Config.options.background.rotation.shuffle = checked;
+                }
+            }
+            ConfigSwitch {
+                buttonIcon: "fullscreen"
+                text: Translation.tr("Pause in fullscreen")
+                checked: Config.options.background.rotation.pauseWhenFullscreen
+                onCheckedChanged: {
+                    Config.options.background.rotation.pauseWhenFullscreen = checked;
+                }
             }
         }
     }
