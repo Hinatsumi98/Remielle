@@ -24,7 +24,7 @@ Item { // Player instance
     property real maxVisualizerValue: 1000 // Max value in the data points
     property int visualizerSmoothing: 2 // Number of points to average for smoothing
     property real radius
-    readonly property real lyricsHeight: Lyrics.enabled ? 70 : 0
+    readonly property real lyricsHeight: Lyrics.enabled ? 90 : 0
 
     property string displayedArtFilePath: root.downloaded ? Qt.resolvedUrl(artFilePath) : ""
 
@@ -205,7 +205,7 @@ Item { // Player instance
                         opacity: Lyrics.enabled ? 1 : 0.6
                         downAction: () => Lyrics.toggle()
                         StyledToolTip {
-                            text: Lyrics.enabled ? Translation.tr("Hide lyrics") : Translation.tr("Show lyrics (sends title and artist to lrclib.net)")
+                            text: Lyrics.enabled ? Translation.tr("Hide lyrics") : Translation.tr("Show lyrics (sends title and artist to lyrics sites)")
                         }
                     }
                 }

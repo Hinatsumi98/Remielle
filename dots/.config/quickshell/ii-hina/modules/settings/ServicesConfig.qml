@@ -9,6 +9,35 @@ ContentPage {
     baseWidth: 700
 
     ContentSection {
+        icon: "lyrics"
+        title: Translation.tr("Lyrics")
+
+        ConfigSwitch {
+            buttonIcon: "check"
+            text: Translation.tr("Show synced lyrics in the media controls")
+            checked: Config.options.media.lyrics.enable
+            onCheckedChanged: {
+                Config.options.media.lyrics.enable = checked;
+            }
+            StyledToolTip {
+                text: Translation.tr("Sends the title and artist of the playing track to the sites below")
+            }
+        }
+        Repeater {
+            model: Lyrics.allSources
+            delegate: ConfigSwitch {
+                id: sourceSwitch
+                required property var modelData
+                visible: Config.options.media.lyrics.enable
+                buttonIcon: "language"
+                text: `${sourceSwitch.modelData.name} (${sourceSwitch.modelData.site})`
+                checked: Config.options.media.lyrics.sources.includes(sourceSwitch.modelData.id)
+                onCheckedChanged: Lyrics.setSourceEnabled(sourceSwitch.modelData.id, checked)
+            }
+        }
+    }
+
+    ContentSection {
         icon: "music_cast"
         title: Translation.tr("Music Recognition")
 

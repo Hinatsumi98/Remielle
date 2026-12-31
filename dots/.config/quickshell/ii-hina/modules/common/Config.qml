@@ -360,7 +360,8 @@ Singleton {
                 // Attempt to remove dupes (the aggregator playerctl one and browsers' native ones when there's plasma browser integration)
                 property bool filterDuplicatePlayers: true
                 property JsonObject lyrics: JsonObject {
-                    property bool enable: false // Sends title and artist to lrclib.net
+                    property bool enable: false // Sends title and artist to the sources below
+                    property list<string> sources: ["lrclib", "netease", "qq"]
                 }
             }
 
