@@ -1,8 +1,8 @@
 # Artwork credits
 
-The wallpapers in `dots/Pictures/ii-hina/` belong to their artists. Artist names come from the Danbooru and Wallhaven pages linked below. Files with `_upscayl` in the name are upscaled copies of the same image.
+The wallpapers in `dots/Pictures/ii-hina/` belong to their artists. Artist names come from the pages linked below. Files with `_upscayl` in the name are upscaled copies of the same image.
 
-If you made one of these and want it removed or credited differently, please open an issue.
+If you know who drew the ones without an artist, or you made one of these and want it removed or credited differently, please open an issue.
 
 | File | Artist | Source | Found on |
 |---|---|---|---|
@@ -11,6 +11,6 @@ If you made one of these and want it removed or credited differently, please ope
 | `2bb2a893957012cb9df7d7e06789306b` | kungonmoy969 | [Source](https://x.com/Kungonmoy969/status/1520051336800501761) | [Post](https://danbooru.donmai.us/posts/12857344) |
 | `be6fa534d3de5513c7a345f3126e51aa` | eraiviolett | [Source](https://x.com/EraiViolett/status/1536323960576610304) | [Post](https://danbooru.donmai.us/posts/12857369) |
 | `c19ef0da89e913c102a4aea899ecc9ec` | hasune | [Source](https://x.com/madostaff/status/1857378011353665922) | [Post](https://danbooru.donmai.us/posts/12856083) |
-| `wallhaven-6dry3q` | Not listed | [Source](https://www.pixiv.net/en/artworks/121829774) | [Post](https://wallhaven.cc/w/6dry3q) |
-| `wallhaven-eod5ow` | Not listed | [Source](https://wallhaven.cc/w/eod5ow) | [Post](https://wallhaven.cc/w/eod5ow) |
+| `wallhaven-6dry3q` | Melon | [Source](https://www.pixiv.net/en/artworks/121829774) | [Post](https://wallhaven.cc/w/6dry3q) |
+| `wallhaven-eod5ow` | Original artist unknown, edited by RaidyHD | Not found | [Post](https://wallhaven.cc/w/eod5ow) |
 | `wallhaven-yq3qjx` | wboss | [Source](https://www.pixiv.net/en/users/23291755) | [Post](https://wallhaven.cc/w/yq3qjx) |
