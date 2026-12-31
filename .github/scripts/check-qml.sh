@@ -11,7 +11,7 @@ chmod 700 "$work/runtime"
 cp "$(command -v sway)" "$work/sway" # Containers refuse the original because of its file capability
 
 python3 - "$work/shell" <<'PY'
-import json, pathlib, sys
+import json, pathlib, re, sys
 root = pathlib.Path(sys.argv[1])
 files = sorted(root.rglob("*.qml"))
 folders = sorted({f.parent.relative_to(root).as_posix() for f in files} - {"."})
@@ -37,10 +37,31 @@ ShellRoot {{
     }}
 }}
 """)
+
+# The settings app loads its pages by path, so they only see what settings.qml itself imports
+settings = (root / "settings.qml").read_text()
+pages = re.findall(r'component: "(modules/settings/[^"]+)"', settings)
+assert pages, "No settings pages found"
+(root / "check-settings.qml").write_text("\n".join(re.findall(r"^import .*$", settings, re.M)) + f"""
+ShellRoot {{
+    Component.onCompleted: {{
+        const files = {json.dumps(pages)};
+        let failed = 0;
+        for (const file of files) {{
+            const component = Qt.createComponent(Qt.resolvedUrl(file));
+            if (component.status !== Component.Error) continue;
+            failed++;
+            console.log("CHECK-BAD " + file + " " + component.errorString().trim().replace(/\\n/g, " | "));
+        }}
+        console.log("CHECK-DONE " + files.length + " settings pages, " + failed + " failed");
+        Qt.callLater(Qt.quit);
+    }}
+}}
+""")
 PY
 
 cat > "$work/sway.conf" <<CONF
-exec "timeout 150 quickshell -p '$work/shell/check.qml' > '$work/log' 2>&1; swaymsg exit"
+exec "timeout 150 quickshell -p '$work/shell/check.qml' > '$work/log' 2>&1; timeout 60 quickshell -p '$work/shell/check-settings.qml' >> '$work/log' 2>&1; swaymsg exit"
 CONF
 
 env -u WAYLAND_DISPLAY -u DISPLAY -u SWAYSOCK -u HYPRLAND_INSTANCE_SIGNATURE -u XDG_DATA_HOME \
@@ -48,12 +69,13 @@ env -u WAYLAND_DISPLAY -u DISPLAY -u SWAYSOCK -u HYPRLAND_INSTANCE_SIGNATURE -u 
     XDG_STATE_HOME="$work/home/.local/state" XDG_CACHE_HOME="$work/home/.cache" \
     WLR_BACKENDS=headless WLR_LIBINPUT_NO_DEVICES=1 WLR_RENDERER=pixman \
     QT_QPA_PLATFORM=wayland QT_QUICK_BACKEND=software \
-    timeout 180 dbus-run-session -- "$work/sway" --config "$work/sway.conf" >"$work/sway.log" 2>&1
+    timeout 240 dbus-run-session -- "$work/sway" --config "$work/sway.conf" >"$work/sway.log" 2>&1
 
 grep -as "CHECK-BAD" "$work/log" | sed 's/.*CHECK-BAD \([^ ]*\) /::error file=dots\/.config\/quickshell\/ii-hina\/\1::/'
-if ! grep -as "CHECK-DONE" "$work/log"; then
+grep -as "CHECK-DONE" "$work/log"
+if [[ "$(grep -acs "CHECK-DONE" "$work/log")" != 2 ]]; then
     echo "::error::The interface didn't load"
     tail -n 40 "$work/sway.log"; [[ -f "$work/log" ]] && tail -n 40 "$work/log"
     exit 1
 fi
-grep -qa "CHECK-DONE.* 0 failed" "$work/log"
+! grep -qa "CHECK-BAD" "$work/log"
