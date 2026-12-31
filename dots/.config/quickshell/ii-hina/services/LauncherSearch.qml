@@ -156,7 +156,33 @@ Singleton {
         if (root.query.startsWith(Config.options.search.prefix.clipboard)) {
             // Clipboard
             const searchString = StringUtils.cleanPrefix(root.query, Config.options.search.prefix.clipboard);
-            return Cliphist.fuzzyQuery(searchString).map((entry, index, array) => {
+            const pinned = Cliphist.queryPins(searchString).map(pin => resultComp.createObject(null, {
+                rawValue: pin.entry,
+                name: pin.name,
+                verb: "",
+                type: Translation.tr("Pinned"),
+                execute: () => {
+                    Cliphist.copyPin(pin);
+                },
+                actions: [resultComp.createObject(null, {
+                        name: Translation.tr("Copy"),
+                        iconName: "content_copy",
+                        iconType: LauncherSearchResult.IconType.Material,
+                        execute: () => {
+                            Cliphist.copyPin(pin);
+                        }
+                    }), resultComp.createObject(null, {
+                        name: Translation.tr("Unpin"),
+                        iconName: "keep_off",
+                        iconType: LauncherSearchResult.IconType.Material,
+                        execute: () => {
+                            Cliphist.unpin(pin);
+                        }
+                    })],
+                blurImage: pin.image && root.clipboardWorkSafetyActive
+            }));
+            return pinned.concat(Cliphist.fuzzyQuery(searchString).map((entry, index, array) => {
+                if (Cliphist.isPinned(entry)) return null;
                 const mightBlurImage = Cliphist.entryIsImage(entry) && root.clipboardWorkSafetyActive;
                 let shouldBlurImage = mightBlurImage;
                 if (mightBlurImage) {
@@ -179,6 +205,13 @@ Singleton {
                                 Cliphist.copy(entry);
                             }
                         }), resultComp.createObject(null, {
+                            name: Translation.tr("Pin"),
+                            iconName: "keep",
+                            iconType: LauncherSearchResult.IconType.Material,
+                            execute: () => {
+                                Cliphist.pin(entry);
+                            }
+                        }), resultComp.createObject(null, {
                             name: Translation.tr("Delete"),
                             iconName: "delete",
                             iconType: LauncherSearchResult.IconType.Material,
@@ -188,7 +221,7 @@ Singleton {
                         })],
                     blurImage: shouldBlurImage
                 });
-            }).filter(Boolean);
+            }).filter(Boolean));
         } else if (root.query.startsWith(Config.options.search.prefix.emojis)) {
             // Clipboard
             const searchString = StringUtils.cleanPrefix(root.query, Config.options.search.prefix.emojis);

@@ -19,6 +19,7 @@ Rectangle {
     property string imageDecodeFileName: `${entryNumber}`
     property string imageDecodeFilePath: `${imageDecodePath}/${imageDecodeFileName}`
     property string source
+    property string filePath: "" // Shown as is instead of decoding the entry
 
     property int entryNumber: {
         if (!root.entry)
@@ -48,7 +49,8 @@ Rectangle {
     implicitWidth: imageWidth * scale
 
     Component.onCompleted: {
-        decodeImageProcess.running = true;
+        if (root.filePath.length > 0) root.source = root.filePath;
+        else decodeImageProcess.running = true;
     }
 
     Process {
@@ -65,6 +67,7 @@ Rectangle {
     }
 
     Component.onDestruction: {
+        if (root.filePath.length > 0) return;
         Quickshell.execDetached(["bash", "-c", `[ -f '${imageDecodeFilePath}' ] && rm -f '${imageDecodeFilePath}'`]);
     }
 

@@ -135,6 +135,32 @@ ContentPage {
                 Config.options.appearance.transparency.enable = checked;
             }
         }
+
+        GlassPreview {
+            Layout.fillWidth: true
+        }
+        ConfigSlider {
+            visible: Config.options.appearance.transparency.enable && !Config.options.appearance.transparency.automatic
+            buttonIcon: "opacity"
+            text: Translation.tr("Glass strength")
+            from: 0.4
+            to: 0.95
+            value: Config.options.appearance.transparency.glassOpacity
+            onValueChanged: {
+                Config.options.appearance.transparency.glassOpacity = value;
+            }
+        }
+        ConfigSwitch {
+            buttonIcon: "visibility"
+            text: Translation.tr("More readable")
+            checked: Config.options.appearance.transparency.moreReadable
+            onCheckedChanged: {
+                Config.options.appearance.transparency.moreReadable = checked;
+            }
+            StyledToolTip {
+                text: Translation.tr("Makes panels nearly solid and brightens small text")
+            }
+        }
     }
 
     ContentSection {

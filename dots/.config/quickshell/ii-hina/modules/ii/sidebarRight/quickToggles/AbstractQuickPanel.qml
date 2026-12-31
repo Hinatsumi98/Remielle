@@ -10,6 +10,7 @@ Rectangle {
     signal openAudioOutputDialog()
     signal openAudioInputDialog()
     signal openBluetoothDialog()
+    signal openKdeConnectDialog()
     signal openNightLightDialog()
     signal openWifiDialog()
 }

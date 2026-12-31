@@ -234,6 +234,7 @@ RippleButton {
                 sourceComponent: CliphistImage {
                     Layout.fillWidth: true
                     entry: root.cliphistRawString
+                    filePath: Cliphist.pinnedImagePath(root.cliphistRawString)
                     maxWidth: contentColumn.width
                     maxHeight: 140
                     blur: root.blurImage

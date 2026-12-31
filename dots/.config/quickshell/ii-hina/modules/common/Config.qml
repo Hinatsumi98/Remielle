@@ -97,6 +97,8 @@ Singleton {
                     property bool automatic: false
                     property real backgroundTransparency: 0.14
                     property real contentTransparency: 0.62
+                    property real glassOpacity: 0.6
+                    property bool moreReadable: false
                 }
             }
 
@@ -357,6 +359,9 @@ Singleton {
             property JsonObject media: JsonObject {
                 // Attempt to remove dupes (the aggregator playerctl one and browsers' native ones when there's plasma browser integration)
                 property bool filterDuplicatePlayers: true
+                property JsonObject lyrics: JsonObject {
+                    property bool enable: false // Sends title and artist to lrclib.net
+                }
             }
 
             property JsonObject networking: JsonObject {

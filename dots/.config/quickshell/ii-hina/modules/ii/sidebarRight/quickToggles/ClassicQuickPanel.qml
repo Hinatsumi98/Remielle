@@ -36,6 +36,10 @@ AbstractQuickPanel {
         GameMode { visible: QuickToggleCatalog.isEnabled("gameMode") }
         GoonerMode { visible: QuickToggleCatalog.isEnabled("gooner") }
         Updates { visible: QuickToggleCatalog.isEnabled("updates") }
+        KdeConnectButton {
+            visible: QuickToggleCatalog.isEnabled("kdeConnect") && model.available
+            onOpenMenu: root.openKdeConnectDialog()
+        }
         IdleInhibitor { visible: QuickToggleCatalog.isEnabled("idleInhibitor") }
         EasyEffectsToggle { visible: QuickToggleCatalog.isEnabled("easyEffects") && EasyEffects.available }
         CloudflareWarp {}

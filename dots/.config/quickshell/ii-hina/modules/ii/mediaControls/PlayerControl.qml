@@ -24,6 +24,7 @@ Item { // Player instance
     property real maxVisualizerValue: 1000 // Max value in the data points
     property int visualizerSmoothing: 2 // Number of points to average for smoothing
     property real radius
+    readonly property real lyricsHeight: Lyrics.enabled ? 70 : 0
 
     property string displayedArtFilePath: root.downloaded ? Qt.resolvedUrl(artFilePath) : ""
 
@@ -131,9 +132,24 @@ Item { // Player instance
             color: Appearance.colors.colPrimary
         }
 
+        Loader {
+            anchors {
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
+                margins: 13
+            }
+            height: root.lyricsHeight - 10
+            active: Lyrics.enabled
+            sourceComponent: LyricsView {
+                player: root.player
+            }
+        }
+
         RowLayout {
             anchors.fill: parent
             anchors.margins: 13
+            anchors.bottomMargin: 13 + root.lyricsHeight
             spacing: 15
 
             Rectangle { // Art background
@@ -171,16 +187,27 @@ Item { // Player instance
                 Layout.fillHeight: true
                 spacing: 2
 
-                StyledText {
-                    id: trackTitle
+                RowLayout {
                     Layout.fillWidth: true
-                    font.pixelSize: Appearance.font.pixelSize.large
-                    color: Appearance.colors.colOnLayer0
-                    elide: Text.ElideRight
-                    text: StringUtils.cleanMusicTitle(root.player?.trackTitle) || "Untitled"
-                    animateChange: true
-                    animationDistanceX: 6
-                    animationDistanceY: 0
+                    StyledText {
+                        id: trackTitle
+                        Layout.fillWidth: true
+                        font.pixelSize: Appearance.font.pixelSize.large
+                        color: Appearance.colors.colOnLayer0
+                        elide: Text.ElideRight
+                        text: StringUtils.cleanMusicTitle(root.player?.trackTitle) || "Untitled"
+                        animateChange: true
+                        animationDistanceX: 6
+                        animationDistanceY: 0
+                    }
+                    TrackChangeButton {
+                        iconName: "lyrics"
+                        opacity: Lyrics.enabled ? 1 : 0.6
+                        downAction: () => Lyrics.toggle()
+                        StyledToolTip {
+                            text: Lyrics.enabled ? Translation.tr("Hide lyrics") : Translation.tr("Show lyrics (sends title and artist to lrclib.net)")
+                        }
+                    }
                 }
                 StyledText {
                     id: trackArtist
