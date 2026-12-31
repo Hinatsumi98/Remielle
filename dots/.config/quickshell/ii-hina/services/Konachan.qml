@@ -156,6 +156,32 @@ Singleton {
         root.searchFromFirstPage();
     }
 
+    readonly property list<string> searchProperties: ["query", "rating", "sorting", "minScore", "minResolution", "ratio"]
+
+    function searchState() {
+        const state = {};
+        for (const name of root.searchProperties) state[name] = root[name];
+        return state;
+    }
+
+    // The query, then whatever sets this search apart
+    function searchName() {
+        const parts = [root.query];
+        if (root.rating !== "safe") parts.push(root.rating);
+        if (root.sorting !== "date_desc") parts.push(root.sorting.replace("_", " "));
+        if (root.minScore > 0) parts.push(`${root.minScore}+`);
+        if (root.minResolution.length > 0) parts.push(`${root.minResolution}+`);
+        if (root.ratio.length > 0) parts.push(root.ratio.replace("x", ":"));
+        return parts.filter(Boolean).join(" · ");
+    }
+
+    function applySearchState(state) {
+        for (const name of root.searchProperties) {
+            if (state[name] !== undefined) root[name] = state[name];
+        }
+        root.searchFromFirstPage();
+    }
+
     function dispatchPendingRequest() {
         if (root.pendingPage <= 0 || root.runningRequests > 0) return;
         const page = root.pendingPage;
@@ -220,7 +246,9 @@ Singleton {
                         if (item.score !== undefined) tooltipParts.push(`Score ${item.score}`);
                         tooltipParts.push(`Rating ${rating}`);
                         return {
+                            "provider": root.providerName,
                             "id": item.id,
+                            "art_source": item.source ?? "",
                             "width": width,
                             "height": height,
                             "aspect_ratio": width / height,

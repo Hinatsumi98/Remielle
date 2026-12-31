@@ -18,7 +18,6 @@ Button {
     property var rowHeight
     property bool manualDownload: false
     property string previewDownloadPath
-    property string downloadPath
     property string postActionLabel: Translation.tr("Open Danbooru post")
     property string downloadUserAgent: Booru.userAgent
     property bool preferPreviewForDisplay: false
@@ -32,18 +31,9 @@ Button {
     readonly property string displayUrl: (root.isVideo || root.preferPreviewForDisplay)
         ? (root.imageData?.preview_url ?? root.imageData?.sample_url ?? root.fullUrl)
         : root.fullUrl
-    function urlFileName(url, fallback) {
-        const value = url ?? "";
-        const lastSlash = value.lastIndexOf("/");
-        const name = lastSlash >= 0 ? value.substring(lastSlash + 1) : fallback;
-        try {
-            return decodeURIComponent(name);
-        } catch (e) {
-            return name;
-        }
-    }
-    readonly property string fileName: root.urlFileName(root.fullUrl, "image")
-    readonly property string cacheFileName: root.urlFileName(root.displayUrl, "image")
+    readonly property string cacheFileName: ArtLibrary.fileName(root.displayUrl)
+    readonly property string artist: ArtLibrary.artistName(root.imageData?.artist)
+    readonly property bool favorite: ArtLibrary.isFavorite(root.imageData)
     readonly property string filePath: `${root.previewDownloadPath}/${root.cacheFileName}`
 
     property bool showActions: false
@@ -80,21 +70,9 @@ Button {
         Hyprland.dispatch("hl.config({cursor = {no_warps = false}})");
     }
 
-    function setAsBackground() {
-        if (!root.fullUrl || root.fullUrl.length === 0) return;
+    function save(options) {
         root.showActions = false;
-        const targetDir = root.downloadPath;
-        const targetPath = `${targetDir}/${root.fileName}`;
-        const userAgent = root.downloadUserAgent;
-        const userAgentHeader = userAgent ? ` -H 'User-Agent: ${StringUtils.shellSingleQuoteEscape(userAgent)}'` : "";
-        const switchwall = Directories.wallpaperSwitchScriptPath;
-        const script = [
-            `mkdir -p '${StringUtils.shellSingleQuoteEscape(targetDir)}'`,
-            `curl -fsSL '${StringUtils.shellSingleQuoteEscape(root.fullUrl)}'${userAgentHeader} -o '${StringUtils.shellSingleQuoteEscape(targetPath)}'`,
-            `bash '${StringUtils.shellSingleQuoteEscape(switchwall)}' --image '${StringUtils.shellSingleQuoteEscape(targetPath)}'`,
-            `notify-send -a 'Shell' '${StringUtils.shellSingleQuoteEscape(Translation.tr("Background updated"))}' '${StringUtils.shellSingleQuoteEscape(root.fileName)}'`
-        ].join(" && ");
-        Quickshell.execDetached(["bash", "-c", script]);
+        ArtLibrary.save(root.imageData, options);
     }
 
     function setAsTerminalImage() {
@@ -180,90 +158,132 @@ Button {
             }
         }
 
+        RippleButton {
+            id: favoriteButton
+            anchors {
+                top: parent.top
+                left: parent.left
+                margins: menuButton.anchors.margins
+            }
+            visible: root.favorite || root.hovered || favoriteButton.hovered
+            implicitHeight: menuButton.buttonSize
+            implicitWidth: menuButton.buttonSize
+            buttonRadius: Appearance.rounding.full
+            colBackground: Appearance.glass.card
+            colBackgroundHover: Appearance.glass.controlHover
+            colRipple: Appearance.glass.controlActive
+            onClicked: ArtLibrary.toggleFavorite(root.imageData)
+
+            contentItem: MaterialSymbol {
+                horizontalAlignment: Text.AlignHCenter
+                iconSize: Appearance.font.pixelSize.large
+                fill: root.favorite ? 1 : 0
+                color: root.favorite ? Appearance.colors.colPrimary : Appearance.m3colors.m3onSurface
+                text: "favorite"
+            }
+        }
+
+        // A popup, so the menu isn't cut off by the tile or covered by the next row
         Loader {
-            id: contextMenuLoader
+            anchors.fill: parent
             active: root.showActions
-            anchors.top: menuButton.bottom
-            anchors.right: parent.right
-            anchors.margins: 8
+            sourceComponent: Popup {
+                id: contextMenu
+                x: parent.width - width - 8
+                y: menuButton.y + menuButton.height + 4
+                margins: 12
+                padding: 0
+                topPadding: Appearance.rounding.small
+                bottomPadding: Appearance.rounding.small
+                visible: true
+                closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+                onClosed: root.showActions = false
 
-            sourceComponent: Item {
-                width: contextMenu.width
-                height: contextMenu.height
-
-                StyledRectangularShadow {
-                    target: contextMenu
+                enter: Transition {
+                    NumberAnimation {
+                        property: "opacity"
+                        from: 0
+                        to: 1
+                        duration: Appearance.animation.elementMoveFast.duration
+                    }
                 }
-                Rectangle {
-                    id: contextMenu
-                    anchors.centerIn: parent
-                    opacity: root.showActions ? 1 : 0
-                    visible: opacity > 0
+
+                background: Rectangle {
                     radius: Appearance.rounding.small
-                    color: Appearance.glass.panelStrong
+                    color: Appearance.glass.settingsMenu
                     border.width: 1
                     border.color: Appearance.glass.border
-                    implicitHeight: contextMenuColumnLayout.implicitHeight + radius * 2
-                    implicitWidth: contextMenuColumnLayout.implicitWidth
 
-                    Behavior on opacity {
-                        NumberAnimation {
-                            duration: Appearance.animation.elementMoveFast.duration
-                            easing.type: Appearance.animation.elementMoveFast.type
-                            easing.bezierCurve: Appearance.animation.elementMoveFast.bezierCurve
+                    GlassSheen {
+                        radius: parent.radius
+                    }
+                }
+
+                contentItem: ColumnLayout {
+                    spacing: 0
+
+                    StyledText {
+                        Layout.maximumWidth: 240
+                        Layout.leftMargin: 14
+                        Layout.rightMargin: 14
+                        Layout.bottomMargin: 6
+                        visible: root.artist.length > 0
+                        text: Translation.tr("Art by %1").arg(root.artist)
+                        elide: Text.ElideRight
+                        font.pixelSize: Appearance.font.pixelSize.smaller
+                        color: Appearance.colors.colOnLayer1
+                    }
+                    PalettePreview {
+                        Layout.leftMargin: 14
+                        Layout.rightMargin: 14
+                        Layout.bottomMargin: 6
+                        imagePath: root.showActions && root.previewReady ? root.filePath : ""
+                    }
+                    MenuButton {
+                        Layout.fillWidth: true
+                        buttonText: root.favorite ? Translation.tr("Remove from favorites") : Translation.tr("Add to favorites")
+                        onClicked: {
+                            root.showActions = false;
+                            ArtLibrary.toggleFavorite(root.imageData);
                         }
                     }
-
-                    ColumnLayout {
-                        id: contextMenuColumnLayout
-                        anchors.centerIn: parent
-                        spacing: 0
-
-                        MenuButton {
-                            id: openFileLinkButton
-                            Layout.fillWidth: true
-                            enabled: root.fullUrl.length > 0
-                            buttonText: Translation.tr("Open original image")
-                            onClicked: root.openOriginal()
-                        }
-                        MenuButton {
-                            id: openPostButton
-                            Layout.fillWidth: true
-                            visible: root.postUrl.length > 0
-                            buttonText: root.postActionLabel
-                            enabled: root.postUrl.length > 0
-                            onClicked: root.openPost()
-                        }
-                        MenuButton {
-                            id: setBackgroundButton
-                            Layout.fillWidth: true
-                            enabled: root.fullUrl.length > 0
-                            buttonText: Translation.tr("Set as background")
-                            onClicked: root.setAsBackground()
-                        }
-                        MenuButton {
-                            id: setTerminalImageButton
-                            Layout.fillWidth: true
-                            visible: !root.isVideo
-                            enabled: root.fullUrl.length > 0
-                            buttonText: Translation.tr("Set as terminal image")
-                            onClicked: root.setAsTerminalImage()
-                        }
-                        MenuButton {
-                            id: downloadButton
-                            Layout.fillWidth: true
-                            enabled: root.fullUrl.length > 0
-                            buttonText: Translation.tr("Download original")
-                            onClicked: {
-                                root.showActions = false;
-                                const targetPath = root.downloadPath;
-                                const userAgent = root.downloadUserAgent
-                                const userAgentHeader = userAgent ? ` -H 'User-Agent: ${StringUtils.shellSingleQuoteEscape(userAgent)}'` : ""
-                                Quickshell.execDetached(["bash", "-c",
-                                    `mkdir -p '${StringUtils.shellSingleQuoteEscape(targetPath)}' && curl -sSL '${StringUtils.shellSingleQuoteEscape(root.fullUrl)}'${userAgentHeader} -o '${StringUtils.shellSingleQuoteEscape(targetPath)}/${StringUtils.shellSingleQuoteEscape(root.fileName)}' && notify-send '${StringUtils.shellSingleQuoteEscape(Translation.tr("Download complete"))}' '${StringUtils.shellSingleQuoteEscape(targetPath)}/${StringUtils.shellSingleQuoteEscape(root.fileName)}' -a 'Shell'`
-                                ])
-                            }
-                        }
+                    MenuButton {
+                        Layout.fillWidth: true
+                        enabled: root.fullUrl.length > 0
+                        buttonText: Translation.tr("Set as background")
+                        onClicked: root.save({ apply: true })
+                    }
+                    MenuButton {
+                        Layout.fillWidth: true
+                        visible: !root.isVideo
+                        enabled: root.fullUrl.length > 0
+                        buttonText: Translation.tr("Upscale and set as background")
+                        onClicked: root.save({ apply: true, upscale: true })
+                    }
+                    MenuButton {
+                        Layout.fillWidth: true
+                        visible: !root.isVideo
+                        enabled: root.fullUrl.length > 0
+                        buttonText: Translation.tr("Set as terminal image")
+                        onClicked: root.setAsTerminalImage()
+                    }
+                    MenuButton {
+                        Layout.fillWidth: true
+                        enabled: root.fullUrl.length > 0
+                        buttonText: Translation.tr("Download original")
+                        onClicked: root.save({})
+                    }
+                    MenuButton {
+                        Layout.fillWidth: true
+                        enabled: root.fullUrl.length > 0
+                        buttonText: Translation.tr("Open original image")
+                        onClicked: root.openOriginal()
+                    }
+                    MenuButton {
+                        Layout.fillWidth: true
+                        visible: root.postUrl.length > 0
+                        buttonText: root.postActionLabel
+                        onClicked: root.openPost()
                     }
                 }
             }

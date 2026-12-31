@@ -50,6 +50,7 @@ Singleton {
             console.log("Failed to load persistent states file:", error);
             if (error == FileViewError.FileNotFound) {
                 fileWriteTimer.restart();
+                root.ready = true; // First run, the defaults apply
             }
         }
 
@@ -140,6 +141,10 @@ Singleton {
                     property real width: 460
                     property real height: 330
                 }
+            }
+
+            property JsonObject wallpaper: JsonObject {
+                property real lastRotation: 0 // ms since epoch
             }
 
             property JsonObject timer: JsonObject {

@@ -192,6 +192,35 @@ Singleton {
         root.searchFromFirstPage();
     }
 
+    readonly property list<string> searchProperties: [
+        "query", "categoryGeneral", "categoryAnime", "categoryPeople", "puritySfw", "puritySketchy", "purityNsfw",
+        "sorting", "order", "topRange", "ratios", "resolutions", "atleast", "colors"
+    ]
+
+    function searchState() {
+        const state = {};
+        for (const name of root.searchProperties) state[name] = root[name];
+        return state;
+    }
+
+    // The query, then whatever sets this search apart
+    function searchName() {
+        const parts = [root.query];
+        if (root.sorting !== "date_added") parts.push(root.sorting === "toplist" ? `${root.sorting} ${root.topRange}` : root.sorting);
+        parts.push(...root.ratios.map(ratio => ratio.replace("x", ":")), ...root.resolutions);
+        if (root.atleast.length > 0) parts.push(`${root.atleast}+`);
+        parts.push(...root.colors.map(color => `#${color}`));
+        if (parts.filter(Boolean).length === 0 && root.filtersActive) parts.push(Translation.tr("Filtered"));
+        return parts.filter(Boolean).join(" · ");
+    }
+
+    function applySearchState(state) {
+        for (const name of root.searchProperties) {
+            if (state[name] !== undefined) root[name] = state[name];
+        }
+        root.searchFromFirstPage();
+    }
+
     function dispatchPendingRequest() {
         if (root.pendingPage <= 0 || root.runningRequests > 0) return;
         const page = root.pendingPage;
@@ -300,7 +329,9 @@ Singleton {
                         if (item.category) tooltipParts.push(item.category);
                         if (item.purity) tooltipParts.push(item.purity);
                         return {
+                            "provider": root.providerName,
                             "id": item.id,
+                            "art_source": item.source ?? "",
                             "width": width,
                             "height": height,
                             "aspect_ratio": width / height,

@@ -133,7 +133,7 @@ switch() {
 
     pre_process
 
-    check_and_prompt_upscale "$imgpath" &
+    [[ -n "$no_upscale_prompt" ]] || check_and_prompt_upscale "$imgpath" &
     kill_existing_mpvpaper
 
     if is_video "$imgpath"; then
@@ -214,6 +214,7 @@ main() {
     color_flag=""
     color=""
     noswitch_flag=""
+    no_upscale_prompt=""
 
     while [[ $# -gt 0 ]]; do
         case "$1" in
@@ -235,6 +236,10 @@ main() {
             --image)
                 imgpath="$2"
                 shift 2
+                ;;
+            --no-upscale-prompt)
+                no_upscale_prompt="1"
+                shift
                 ;;
             --noswitch)
                 noswitch_flag="1"

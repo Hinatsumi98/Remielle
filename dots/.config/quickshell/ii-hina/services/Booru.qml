@@ -161,6 +161,19 @@ Singleton {
         root.acceptExtraTagsText(root.extraTags.filter(item => item !== tag).join(" "), true);
     }
 
+    function searchState() {
+        return { tags: root.extraTags.slice(), nsfw: root.nsfwFilter };
+    }
+
+    function searchName() {
+        return root.extraTags.join(" ");
+    }
+
+    function applySearchState(state) {
+        Config.options.sidebar.booru.nsfw = state.nsfw ?? false;
+        root.acceptExtraTagsText((state.tags ?? []).join(" "), true, true);
+    }
+
     function categoryName(category) {
         switch (category) {
             case 1: return "artist";
@@ -300,7 +313,10 @@ Singleton {
                         const originalUrl = item.file_url ?? item.large_file_url ?? item.preview_file_url;
                         const postUrl = `https://danbooru.donmai.us/posts/${item.id}`;
                         return {
+                            "provider": root.providerName,
                             "id": item.id,
+                            "artist": item.tag_string_artist ?? "",
+                            "art_source": item.source ?? "",
                             "width": width,
                             "height": height,
                             "aspect_ratio": width / height,

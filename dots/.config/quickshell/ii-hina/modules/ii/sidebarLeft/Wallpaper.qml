@@ -19,7 +19,9 @@ Item {
 
     readonly property string mode: Config.options?.sidebar?.wallpaper?.mode === "konachan" ? "konachan" : "wallhaven"
     readonly property var activeService: wallpaperRoot.mode === "konachan" ? Konachan : Wallhaven
-    readonly property var responses: wallpaperRoot.activeService.responses
+    readonly property var responses: wallpaperRoot.showFavorites
+        ? ArtLibrary.favoritePages(["Wallhaven", "Konachan"])
+        : wallpaperRoot.activeService.responses
     readonly property bool activeFiltersActive: wallpaperRoot.activeService.filtersActive
     readonly property string activePostActionLabel: wallpaperRoot.mode === "konachan"
         ? Translation.tr("Open Konachan page")
@@ -32,7 +34,7 @@ Item {
     readonly property bool filterPanelVisible: wallpaperRoot.filtersExpanded
     property bool filtersExpanded: false
     property string previewDownloadPath: Directories.booruPreviews
-    property string downloadPath: Directories.booruDownloads
+    property bool showFavorites: false
 
     readonly property var minResolutionOptions: [
         { "label": Translation.tr("720p"), "value": "1280x720" },
@@ -85,6 +87,7 @@ Item {
 
     function switchMode(nextMode) {
         if (nextMode !== "wallhaven" && nextMode !== "konachan") return;
+        wallpaperRoot.showFavorites = false;
         if (wallpaperRoot.mode === nextMode) return;
         queryTimer.stop();
         Config.options.sidebar.wallpaper.mode = nextMode;
@@ -106,6 +109,9 @@ Item {
 
     Connections {
         target: wallpaperRoot.activeService
+        function onRequestGenerationChanged() { // A new search was started
+            wallpaperRoot.showFavorites = false;
+        }
         function onQueryChanged() {
             if (queryInput.text !== wallpaperRoot.activeService.query) {
                 queryInput.text = wallpaperRoot.activeService.query;
@@ -164,14 +170,20 @@ Item {
             ToggleChip {
                 Layout.fillWidth: true
                 label: Translation.tr("Wallhaven")
-                active: wallpaperRoot.mode === "wallhaven"
+                active: wallpaperRoot.mode === "wallhaven" && !wallpaperRoot.showFavorites
                 onClicked: wallpaperRoot.switchMode("wallhaven")
             }
             ToggleChip {
                 Layout.fillWidth: true
                 label: Translation.tr("Konachan")
-                active: wallpaperRoot.mode === "konachan"
+                active: wallpaperRoot.mode === "konachan" && !wallpaperRoot.showFavorites
                 onClicked: wallpaperRoot.switchMode("konachan")
+            }
+            ToggleChip {
+                Layout.fillWidth: true
+                label: Translation.tr("Favorites")
+                active: wallpaperRoot.showFavorites
+                onClicked: wallpaperRoot.showFavorites = !wallpaperRoot.showFavorites
             }
         }
 
@@ -241,6 +253,16 @@ Item {
                     }
                 }
 
+                SidebarIconButton {
+                    iconName: "bookmark_add"
+                    tooltip: Translation.tr("Save this search")
+                    enabled: wallpaperRoot.activeService.query.length > 0 || wallpaperRoot.activeFiltersActive
+                    onClicked: {
+                        const service = wallpaperRoot.activeService;
+                        ArtLibrary.saveSearch(service.providerName, service.searchName(), service.searchState());
+                    }
+                }
+
                 RippleButton {
                     id: filterButton
                     implicitWidth: 30
@@ -304,6 +326,11 @@ Item {
                     onClicked: wallpaperRoot.activeService.reload()
                 }
             }
+        }
+
+        SavedSearches {
+            Layout.fillWidth: true
+            service: wallpaperRoot.activeService
         }
 
         Rectangle { // Collapsible provider filters
@@ -779,12 +806,11 @@ Item {
                 delegate: BooruResponse {
                     required property var modelData
                     responseData: modelData
-                    providerName: wallpaperRoot.activeService.providerName
-                    postActionLabel: wallpaperRoot.activePostActionLabel
+                    providerName: wallpaperRoot.showFavorites ? Translation.tr("Favorites") : wallpaperRoot.activeService.providerName
+                    postActionLabel: wallpaperRoot.showFavorites ? Translation.tr("Open source page") : wallpaperRoot.activePostActionLabel
                     downloadUserAgent: wallpaperRoot.activeService.userAgent
                     preferPreviewForDisplay: true
                     previewDownloadPath: wallpaperRoot.previewDownloadPath
-                    downloadPath: wallpaperRoot.downloadPath
                     onNextPageRequested: (page) => wallpaperRoot.activeService.makeRequest(page)
                 }
             }
@@ -792,10 +818,10 @@ Item {
             PagePlaceholder {
                 id: placeholderItem
                 z: 2
-                shown: wallpaperRoot.activeService.responses.length === 0 && wallpaperRoot.activeService.runningRequests === 0
-                icon: "wallpaper"
-                title: Translation.tr("Wallpaper")
-                description: wallpaperRoot.activeEmptyDescription
+                shown: wallpaperRoot.responses.length === 0 && (wallpaperRoot.showFavorites || wallpaperRoot.activeService.runningRequests === 0)
+                icon: wallpaperRoot.showFavorites ? "favorite" : "wallpaper"
+                title: wallpaperRoot.showFavorites ? Translation.tr("No favorites yet") : Translation.tr("Wallpaper")
+                description: wallpaperRoot.showFavorites ? Translation.tr("Use the heart on an image to keep it here") : wallpaperRoot.activeEmptyDescription
                 shape: MaterialShape.Shape.Bun
             }
 
@@ -812,7 +838,7 @@ Item {
                     bottom: parent.bottom
                     bottomMargin: 20
                 }
-                loading: wallpaperRoot.activeService.runningRequests > 0
+                loading: wallpaperRoot.activeService.runningRequests > 0 && !wallpaperRoot.showFavorites
                 visible: loading
             }
         }

@@ -172,6 +172,14 @@ Singleton {
                 property string wallpaperPath: ""
                 property string thumbnailPath: ""
                 property bool hideWhenFullscreen: true
+                property JsonObject rotation: JsonObject {
+                    property bool enable: false
+                    property string source: "folder" // "folder" or "favorites"
+                    property string folder: "" // Empty = ~/Pictures/ii-hina
+                    property int interval: 60 // minutes
+                    property bool shuffle: true
+                    property bool pauseWhenFullscreen: true
+                }
                 property JsonObject parallax: JsonObject {
                     property bool vertical: false
                     property bool autoVertical: false

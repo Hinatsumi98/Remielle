@@ -29,6 +29,7 @@ ShellRoot {
         Cliphist.refresh()
         Wallpapers.load()
         Updates.load()
+        WallpaperRotation.load()
     }
 
 

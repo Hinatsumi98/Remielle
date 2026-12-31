@@ -199,6 +199,11 @@ MouseArea {
                                 path: "INTENTIONALLY_INVALID_DIR"
                             },
                             {
+                                icon: "favorite",
+                                name: "ii-hina",
+                                path: Directories.booruDownloads
+                            },
+                            {
                                 icon: "wallpaper",
                                 name: "Wallpapers",
                                 path: `${Directories.pictures}/Wallpapers`
@@ -349,6 +354,54 @@ MouseArea {
                             bottomMargin: 8
                         }
                         spacing: 6
+                        Toolbar { // Colors and artist of the highlighted wallpaper
+                            id: artInfo
+                            property var file: null
+                            readonly property var credit: file ? ArtLibrary.creditFor(file) : null
+                            readonly property string creditUrl: credit?.source || credit?.post || ""
+                            visible: palettePreview.visible || credit !== null
+
+                            PalettePreview {
+                                id: palettePreview
+                                Layout.leftMargin: 8
+                                Layout.rightMargin: artInfo.credit ? 0 : 8
+                                imagePath: artInfo.file ?? ""
+                            }
+                            IconAndTextButton {
+                                visible: artInfo.credit !== null
+                                iconName: "brush"
+                                label: artInfo.credit?.artist || Translation.tr("Source")
+                                onClicked: {
+                                    Qt.openUrlExternally(artInfo.creditUrl);
+                                    GlobalStates.wallpaperSelectorOpen = false;
+                                }
+                                StyledToolTip {
+                                    text: artInfo.creditUrl
+                                }
+                            }
+
+                            function refresh() {
+                                const path = grid.model.get(grid.currentIndex, "filePath");
+                                artInfo.file = path && !grid.model.get(grid.currentIndex, "fileIsDir") ? path : null;
+                            }
+                            Component.onCompleted: artInfo.refresh()
+
+                            Connections {
+                                target: grid
+                                function onCurrentIndexChanged() {
+                                    Qt.callLater(artInfo.refresh);
+                                }
+                                function onCountChanged() {
+                                    Qt.callLater(artInfo.refresh);
+                                }
+                            }
+                            Connections {
+                                target: Wallpapers.folderModel
+                                function onStatusChanged() {
+                                    Qt.callLater(artInfo.refresh);
+                                }
+                            }
+                        }
                         Toolbar {
 
                             IconToolbarButton {
@@ -432,6 +485,31 @@ MouseArea {
         function onWallpaperSelectorOpenChanged() {
             if (GlobalStates.wallpaperSelectorOpen && monitorIsFocused) {
                 filterField.forceActiveFocus();
+            }
+        }
+    }
+
+    component IconAndTextButton: ToolbarButton {
+        id: textButton
+        property string iconName
+        property string label
+        implicitWidth: textButtonRow.implicitWidth + 20
+        contentItem: Row {
+            id: textButtonRow
+            anchors.centerIn: parent
+            spacing: 6
+            MaterialSymbol {
+                anchors.verticalCenter: parent.verticalCenter
+                iconSize: 20
+                text: textButton.iconName
+                color: Appearance.colors.colOnSurfaceVariant
+            }
+            StyledText {
+                anchors.verticalCenter: parent.verticalCenter
+                width: Math.min(implicitWidth, 160)
+                elide: Text.ElideRight
+                text: textButton.label
+                color: Appearance.colors.colOnSurfaceVariant
             }
         }
     }

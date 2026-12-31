@@ -1,0 +1,16 @@
+# Artwork credits
+
+The wallpapers in `dots/Pictures/ii-hina/` belong to their artists. Artist names come from the Danbooru and Wallhaven pages linked below. Files with `_upscayl` in the name are upscaled copies of the same image.
+
+If you made one of these and want it removed or credited differently, please open an issue.
+
+| File | Artist | Source | Found on |
+|---|---|---|---|
+| `0650c3af31ce6c928d1f80310d98b60f` | mishima nina | [Source](https://x.com/m_nina_illust/status/2137300991888204219) | [Post](https://danbooru.donmai.us/posts/12872253) |
+| `22e7085ce18fd1d5c42a87a835162bdf` | Not listed | [Source](https://mltd.matsurihi.me/cards/3530) | [Post](https://danbooru.donmai.us/posts/12872834) |
+| `2bb2a893957012cb9df7d7e06789306b` | kungonmoy969 | [Source](https://x.com/Kungonmoy969/status/1520051336800501761) | [Post](https://danbooru.donmai.us/posts/12857344) |
+| `be6fa534d3de5513c7a345f3126e51aa` | eraiviolett | [Source](https://x.com/EraiViolett/status/1536323960576610304) | [Post](https://danbooru.donmai.us/posts/12857369) |
+| `c19ef0da89e913c102a4aea899ecc9ec` | hasune | [Source](https://x.com/madostaff/status/1857378011353665922) | [Post](https://danbooru.donmai.us/posts/12856083) |
+| `wallhaven-6dry3q` | Not listed | [Source](https://www.pixiv.net/en/artworks/121829774) | [Post](https://wallhaven.cc/w/6dry3q) |
+| `wallhaven-eod5ow` | Not listed | [Source](https://wallhaven.cc/w/eod5ow) | [Post](https://wallhaven.cc/w/eod5ow) |
+| `wallhaven-yq3qjx` | wboss | [Source](https://www.pixiv.net/en/users/23291755) | [Post](https://wallhaven.cc/w/yq3qjx) |

@@ -18,11 +18,12 @@ Item {
     id: danbooruRoot
     property real padding: 4
 
-    readonly property var responses: Booru.responses
+    readonly property var responses: danbooruRoot.showFavorites ? ArtLibrary.favoritePages(["Danbooru"]) : Booru.responses
     readonly property bool apiMode: ApiKeys.hasCommand(extraInput.text)
     property string apiPreviousText: ""
     property string previewDownloadPath: Directories.booruPreviews
-    property string downloadPath: Directories.booruDownloads
+    property bool showFavorites: false
+    property bool showHiddenTags: false
 
     function commitExtraTags() {
         if (ApiKeys.hasCommand(extraInput.text)) {
@@ -86,6 +87,9 @@ Item {
         target: Booru
         function onExtraTagsChanged() {
             danbooruRoot.syncExtraInput();
+        }
+        function onRequestGenerationChanged() { // A new search was started
+            danbooruRoot.showFavorites = false;
         }
     }
 
@@ -175,6 +179,20 @@ Item {
                     }
                 }
 
+                SidebarIconButton {
+                    iconName: "bookmark_add"
+                    tooltip: Translation.tr("Save this search")
+                    enabled: Booru.extraTags.length > 0
+                    onClicked: ArtLibrary.saveSearch(Booru.providerName, Booru.searchName(), Booru.searchState())
+                }
+
+                SidebarIconButton {
+                    iconName: "visibility_off"
+                    tooltip: Translation.tr("Hidden tags")
+                    toggled: danbooruRoot.showHiddenTags
+                    onClicked: danbooruRoot.showHiddenTags = !danbooruRoot.showHiddenTags
+                }
+
                 RippleButton {
                     id: refreshButton
                     implicitWidth: 30
@@ -222,6 +240,21 @@ Item {
                     text: Translation.tr("Show all ratings (g, s, q, e)")
                 }
             }
+            ToggleChip {
+                label: Translation.tr("Favorites")
+                active: danbooruRoot.showFavorites
+                onClicked: danbooruRoot.showFavorites = !danbooruRoot.showFavorites
+            }
+        }
+
+        SavedSearches {
+            Layout.fillWidth: true
+            service: Booru
+        }
+
+        HiddenTagsPanel {
+            Layout.fillWidth: true
+            visible: danbooruRoot.showHiddenTags
         }
 
         Rectangle { // Extra Danbooru tags input
@@ -492,7 +525,7 @@ Item {
                     required property var modelData
                     responseData: modelData
                     previewDownloadPath: danbooruRoot.previewDownloadPath
-                    downloadPath: danbooruRoot.downloadPath
+                    providerName: danbooruRoot.showFavorites ? Translation.tr("Favorites") : Booru.providerName
                     onNextPageRequested: (page) => Booru.makeRequest(page)
                 }
             }
@@ -500,10 +533,10 @@ Item {
             PagePlaceholder {
                 id: placeholderItem
                 z: 2
-                shown: Booru.responses.length === 0 && Booru.runningRequests === 0
-                icon: "bookmark_heart"
-                title: Translation.tr("Danbooru")
-                description: Booru.effectiveQueryString.length > 0 ? Booru.effectiveQueryString : Translation.tr("Search Danbooru tags or type /api to connect")
+                shown: danbooruRoot.responses.length === 0 && (danbooruRoot.showFavorites || Booru.runningRequests === 0)
+                icon: danbooruRoot.showFavorites ? "favorite" : "bookmark_heart"
+                title: danbooruRoot.showFavorites ? Translation.tr("No favorites yet") : Translation.tr("Danbooru")
+                description: danbooruRoot.showFavorites ? Translation.tr("Use the heart on an image to keep it here") : Booru.effectiveQueryString.length > 0 ? Booru.effectiveQueryString : Translation.tr("Search Danbooru tags or type /api to connect")
                 shape: MaterialShape.Shape.Bun
             }
 
@@ -520,7 +553,7 @@ Item {
                     bottom: parent.bottom
                     bottomMargin: 20
                 }
-                loading: Booru.runningRequests > 0
+                loading: Booru.runningRequests > 0 && !danbooruRoot.showFavorites
                 visible: loading
             }
         }

@@ -12,9 +12,11 @@ import Qt5Compat.GraphicalEffects
 Rectangle {
     id: root
     property var responseData
+    readonly property var allImages: root.responseData.images ?? []
+    readonly property var images: ArtLibrary.visibleImages(root.allImages)
+    readonly property int hiddenCount: root.allImages.length - root.images.length
 
     property string previewDownloadPath
-    property string downloadPath
     property string providerName: Booru.providerName
     property string postActionLabel: Translation.tr("Open Danbooru post")
     property string downloadUserAgent: Booru.userAgent
@@ -81,6 +83,12 @@ Rectangle {
                 }
             }
             Item { Layout.fillWidth: true }
+            StyledText {
+                visible: root.hiddenCount > 0
+                font.pixelSize: Appearance.font.pixelSize.smaller
+                color: Appearance.colors.colSubtext
+                text: Translation.tr("%1 hidden").arg(root.hiddenCount)
+            }
             Item { // Page number
                 visible: root.responseData.page > 0
                 implicitWidth: Math.max(pageNumber.implicitWidth + 10 * 2, 30)
@@ -119,7 +127,7 @@ Rectangle {
                     // Greedily add images to a row as long as rowHeight >= rowTooShortThreshold
                     let i = 0;
                     let rows = [];
-                    const responseList = root.responseData.images ?? [];
+                    const responseList = root.images;
                     const minRowHeight = rowTooShortThreshold;
                     const availableImageWidth = Math.max(availableWidth - root.imageSpacing - (responsePadding * 2), 80);
 
@@ -185,7 +193,6 @@ Rectangle {
                         imageRadius: imageRow.modelData.images.length == 1 ? 50 : Appearance.rounding.normal
                         manualDownload: true
                         previewDownloadPath: root.previewDownloadPath
-                        downloadPath: root.downloadPath
                         postActionLabel: root.postActionLabel
                         downloadUserAgent: root.downloadUserAgent
                         preferPreviewForDisplay: root.preferPreviewForDisplay

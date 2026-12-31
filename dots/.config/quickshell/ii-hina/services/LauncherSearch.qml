@@ -63,6 +63,12 @@ Singleton {
 
     property var searchActions: [
         {
+            action: "nextwallpaper",
+            execute: () => {
+                WallpaperRotation.next();
+            }
+        },
+        {
             action: "superpaste",
             execute: args => {
                 if (!/^(\d+)/.test(args.trim())) {
