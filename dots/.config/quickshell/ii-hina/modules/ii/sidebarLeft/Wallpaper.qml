@@ -209,7 +209,7 @@ Item {
                             : Translation.tr("Search Wallhaven wallpapers…")
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.font.pixelSize.smaller
-                        color: Appearance.colors.colOnLayer2Disabled
+                        color: Appearance.colors.colSubtext
                     }
 
                     StyledTextInput {
@@ -555,7 +555,7 @@ Item {
                                     visible: resolutionInput.text.length === 0
                                     text: Translation.tr("WxH, e.g. 1920x1080")
                                     font.pixelSize: Appearance.font.pixelSize.smallest
-                                    color: Appearance.colors.colOnLayer2Disabled
+                                    color: Appearance.colors.colSubtext
                                 }
 
                                 StyledTextInput {

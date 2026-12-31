@@ -29,8 +29,24 @@ Toolbar {
             {"icon": "activity_zone", "name": Translation.tr("Rect")},
             {"icon": "gesture", "name": Translation.tr("Circle")}
         ]
-        currentIndex: root.selectionMode === RegionSelection.SelectionMode.RectCorners ? 0 : 1
+        // Synced by hand: binding currentIndex while also writing selectionMode is a loop,
+        // and the bar resets its index while its tabs are being created
+        property bool ready: false
+        function syncFromMode() {
+            tabBar.setCurrentIndex(root.selectionMode === RegionSelection.SelectionMode.Circle ? 1 : 0);
+        }
+        Component.onCompleted: {
+            syncFromMode();
+            ready = true;
+        }
+        Connections {
+            target: root
+            function onSelectionModeChanged() {
+                if (tabBar.ready) tabBar.syncFromMode();
+            }
+        }
         onCurrentIndexChanged: {
+            if (!ready) return;
             root.selectionMode = currentIndex === 0 ? RegionSelection.SelectionMode.RectCorners : RegionSelection.SelectionMode.Circle;
         }
     }

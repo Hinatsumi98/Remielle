@@ -30,6 +30,12 @@ Item {
         implicitHeight: quoteRow.implicitHeight + 4 * 2
         radius: Appearance.rounding.small
         color: Appearance.colors.colSecondaryContainer
+        border.width: 1
+        border.color: Appearance.glass.border
+
+        GlassSheen {
+            radius: parent.radius
+        }
 
         Row {
             id: quoteRow

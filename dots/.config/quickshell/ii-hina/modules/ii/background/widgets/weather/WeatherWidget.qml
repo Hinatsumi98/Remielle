@@ -33,7 +33,7 @@ AbstractBackgroundWidget {
                 weight: Font.Medium
             }
             color: Appearance.colors.colPrimary
-            text: Weather.data?.temp.substring(0,Weather.data?.temp.length - 1) ?? "--°"
+            text: Weather.data.temp.replace(/[CF]$/, "")
             anchors {
                 right: parent.right
                 top: parent.top

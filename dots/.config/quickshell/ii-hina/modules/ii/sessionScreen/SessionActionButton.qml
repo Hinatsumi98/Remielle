@@ -32,6 +32,10 @@ RippleButton {
         border.width: 1
         border.color: (button.focus || button.hovered) ? Appearance.colors.colPrimary : ColorUtils.applyAlpha(Appearance.colors.colPrimary, 0.28)
 
+        GlassSheen {
+            radius: parent.radius
+        }
+
         Behavior on radius {
             animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
         }

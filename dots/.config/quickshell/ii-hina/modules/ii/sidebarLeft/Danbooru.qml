@@ -256,7 +256,7 @@ Item {
                         text: Translation.tr("Add tags or /api …")
                         elide: Text.ElideRight
                         font.pixelSize: Appearance.font.pixelSize.smaller
-                        color: Appearance.colors.colOnLayer2Disabled
+                        color: Appearance.colors.colSubtext
                     }
 
                     StyledTextInput {

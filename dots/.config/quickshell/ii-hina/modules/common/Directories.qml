@@ -30,7 +30,6 @@ Singleton {
     property string tempImages: "/tmp/quickshell/media/images"
 
 
-    property string latexOutput: FileUtils.trimFileProtocol(`${Directories.cache}/media/latex`)
     // Optional isolation override for testing a staged shell without touching the live config.
     readonly property string shellConfigOverride: Quickshell.env("QS_SHELL_CONFIG_DIR") ?? ""
     property string shellConfig: shellConfigOverride.length > 0
@@ -57,7 +56,6 @@ Singleton {
         Quickshell.execDetached(["mkdir", "-p", `${favicons}`])
         Quickshell.execDetached(["bash", "-c", `rm -rf '${coverArt}'; mkdir -p '${coverArt}'`])
         Quickshell.execDetached(["bash", "-c", `rm -rf '${booruPreviews}'; mkdir -p '${booruPreviews}'`])
-        Quickshell.execDetached(["bash", "-c", `rm -rf '${latexOutput}'; mkdir -p '${latexOutput}'`])
         Quickshell.execDetached(["bash", "-c", `rm -rf '${cliphistDecode}'; mkdir -p '${cliphistDecode}'`])
         Quickshell.execDetached(["mkdir", "-p", `${userActions}`])
         Quickshell.execDetached(["rm", "-rf", `${tempImages}`])

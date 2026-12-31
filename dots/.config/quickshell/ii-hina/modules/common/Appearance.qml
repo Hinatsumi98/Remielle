@@ -156,6 +156,8 @@ Singleton {
         property color controlActive: ColorUtils.applyAlpha(ColorUtils.mix(ColorUtils.mix(tintRaised, m3colors.m3onSurface, 0.74), m3colors.m3primary, 0.93), Math.min(1, root.glassBaseOpacity + 0.06))
         property color input: ColorUtils.applyAlpha(ColorUtils.mix(tintLow, m3colors.m3background, 0.75), Math.max(0.46, root.glassBaseOpacity - 0.10))
         property color toolbar: ColorUtils.applyAlpha(ColorUtils.mix(tintRaised, m3colors.m3primary, 0.94), Math.min(1, root.glassBaseOpacity + 0.02))
+        // Tinted glass for selected and accented surfaces
+        property real accentOpacity: Math.min(1, root.glassBaseOpacity + 0.24)
         property color tooltip: ColorUtils.applyAlpha(m3colors.m3surfaceContainerHighest, 0.92)
         property color scrim: ColorUtils.applyAlpha(m3colors.m3scrim, 0.48)
         property color border: ColorUtils.applyAlpha(ColorUtils.mix(m3colors.m3outlineVariant, m3colors.m3onSurface, 0.35), 0.38)
@@ -234,7 +236,7 @@ Singleton {
         property color colOnPrimary: m3colors.m3onPrimary
         property color colPrimaryHover: ColorUtils.mix(colors.colPrimary, colLayer1Hover, 0.87)
         property color colPrimaryActive: ColorUtils.mix(colors.colPrimary, colLayer1Active, 0.7)
-        property color colPrimaryContainer: m3colors.m3primaryContainer
+        property color colPrimaryContainer: ColorUtils.applyAlpha(m3colors.m3primaryContainer, root.glass.accentOpacity)
         property color colPrimaryContainerHover: ColorUtils.mix(colors.colPrimaryContainer, colors.colOnPrimaryContainer, 0.9)
         property color colPrimaryContainerActive: ColorUtils.mix(colors.colPrimaryContainer, colors.colOnPrimaryContainer, 0.8)
         property color colOnPrimaryContainer: m3colors.m3onPrimaryContainer
@@ -243,17 +245,17 @@ Singleton {
         property color colSecondaryHover: ColorUtils.mix(m3colors.m3secondary, colLayer1Hover, 0.85)
         property color colSecondaryActive: ColorUtils.mix(m3colors.m3secondary, colLayer1Active, 0.4)
         property color colOnSecondary: m3colors.m3onSecondary
-        property color colSecondaryContainer: m3colors.m3secondaryContainer
-        property color colSecondaryContainerHover: ColorUtils.mix(m3colors.m3secondaryContainer, m3colors.m3onSecondaryContainer, 0.90)
-        property color colSecondaryContainerActive: ColorUtils.mix(m3colors.m3secondaryContainer, m3colors.m3onSecondaryContainer, 0.54)
+        property color colSecondaryContainer: ColorUtils.applyAlpha(m3colors.m3secondaryContainer, root.glass.accentOpacity)
+        property color colSecondaryContainerHover: ColorUtils.mix(colSecondaryContainer, m3colors.m3onSecondaryContainer, 0.90)
+        property color colSecondaryContainerActive: ColorUtils.mix(colSecondaryContainer, m3colors.m3onSecondaryContainer, 0.54)
         property color colOnSecondaryContainer: m3colors.m3onSecondaryContainer
         // Tertiary
         property color colTertiary: m3colors.m3tertiary
         property color colTertiaryHover: ColorUtils.mix(m3colors.m3tertiary, colLayer1Hover, 0.85)
         property color colTertiaryActive: ColorUtils.mix(m3colors.m3tertiary, colLayer1Active, 0.4)
-        property color colTertiaryContainer: m3colors.m3tertiaryContainer
-        property color colTertiaryContainerHover: ColorUtils.mix(m3colors.m3tertiaryContainer, m3colors.m3onTertiaryContainer, 0.90)
-        property color colTertiaryContainerActive: ColorUtils.mix(m3colors.m3tertiaryContainer, colLayer1Active, 0.54)
+        property color colTertiaryContainer: ColorUtils.applyAlpha(m3colors.m3tertiaryContainer, root.glass.accentOpacity)
+        property color colTertiaryContainerHover: ColorUtils.mix(colTertiaryContainer, m3colors.m3onTertiaryContainer, 0.90)
+        property color colTertiaryContainerActive: ColorUtils.mix(colTertiaryContainer, colLayer1Active, 0.54)
         property color colOnTertiary: m3colors.m3onTertiary
         property color colOnTertiaryContainer: m3colors.m3onTertiaryContainer
         // Surface
@@ -262,8 +264,8 @@ Singleton {
         property color colSurfaceContainer: root.glass.control
         property color colSurfaceContainerHigh: root.glass.panelStrong
         property color colSurfaceContainerHighest: ColorUtils.applyAlpha(m3colors.m3surfaceContainerHighest, Math.min(1, root.glassBaseOpacity + 0.06))
-        property color colSurfaceContainerHighestHover: ColorUtils.mix(m3colors.m3surfaceContainerHighest, m3colors.m3onSurface, 0.90)
-        property color colSurfaceContainerHighestActive: ColorUtils.mix(m3colors.m3surfaceContainerHighest, m3colors.m3onSurface, 0.80)
+        property color colSurfaceContainerHighestHover: ColorUtils.applyAlpha(ColorUtils.mix(m3colors.m3surfaceContainerHighest, m3colors.m3onSurface, 0.90), Math.min(1, root.glassBaseOpacity + 0.10))
+        property color colSurfaceContainerHighestActive: ColorUtils.applyAlpha(ColorUtils.mix(m3colors.m3surfaceContainerHighest, m3colors.m3onSurface, 0.80), Math.min(1, root.glassBaseOpacity + 0.14))
         property color colOnSurface: m3colors.m3onSurface
         property color colOnSurfaceVariant: m3colors.m3onSurfaceVariant
         // Misc

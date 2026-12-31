@@ -253,7 +253,7 @@ Scope {
                     sourceComponent: DescriptionLabel {
                         text: Translation.tr("There might be a download in progress. Check your Downloads folder.")
                         textColor: Appearance.m3colors.m3onErrorContainer
-                        color: Appearance.m3colors.m3errorContainer
+                        color: ColorUtils.applyAlpha(Appearance.m3colors.m3errorContainer, Appearance.glass.accentOpacity)
                     }
                 }
 
@@ -264,7 +264,7 @@ Scope {
                     sourceComponent: DescriptionLabel {
                         text: Translation.tr("Your package manager is running")
                         textColor: Appearance.m3colors.m3onErrorContainer
-                        color: Appearance.m3colors.m3errorContainer
+                        color: ColorUtils.applyAlpha(Appearance.m3colors.m3errorContainer, Appearance.glass.accentOpacity)
                     }
                 }
             }
@@ -278,6 +278,8 @@ Scope {
         color: Appearance.colors.colTooltip
         clip: true
         radius: Appearance.rounding.normal
+        border.width: 1
+        border.color: Appearance.glass.border
         implicitHeight: descriptionLabelText.implicitHeight + 10 * 2
         implicitWidth: descriptionLabelText.implicitWidth + 15 * 2
 

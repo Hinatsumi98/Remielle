@@ -41,8 +41,8 @@ Singleton {
         precip: 0,
         visib: 0,
         press: 0,
-        temp: 0,
-        tempFeelsLike: 0,
+        temp: "--°",
+        tempFeelsLike: "--°",
         lastRefresh: 0,
     })
 
