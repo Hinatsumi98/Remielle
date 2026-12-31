@@ -367,10 +367,27 @@ MouseArea {
                                 Layout.rightMargin: artInfo.credit ? 0 : 8
                                 imagePath: artInfo.file ?? ""
                             }
-                            IconAndTextButton {
+                            ToolbarButton {
                                 visible: artInfo.credit !== null
-                                iconName: "brush"
-                                label: artInfo.credit?.artist || Translation.tr("Source")
+                                implicitWidth: artistRow.implicitWidth + 20
+                                contentItem: Row {
+                                    id: artistRow
+                                    anchors.centerIn: parent
+                                    spacing: 6
+                                    MaterialSymbol {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        iconSize: 20
+                                        text: "brush"
+                                        color: Appearance.colors.colOnSurfaceVariant
+                                    }
+                                    StyledText {
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: Math.min(implicitWidth, 160)
+                                        elide: Text.ElideRight
+                                        text: artInfo.credit?.artist || Translation.tr("Source")
+                                        color: Appearance.colors.colOnSurfaceVariant
+                                    }
+                                }
                                 onClicked: {
                                     Qt.openUrlExternally(artInfo.creditUrl);
                                     GlobalStates.wallpaperSelectorOpen = false;
@@ -485,31 +502,6 @@ MouseArea {
         function onWallpaperSelectorOpenChanged() {
             if (GlobalStates.wallpaperSelectorOpen && monitorIsFocused) {
                 filterField.forceActiveFocus();
-            }
-        }
-    }
-
-    component IconAndTextButton: ToolbarButton {
-        id: textButton
-        property string iconName
-        property string label
-        implicitWidth: textButtonRow.implicitWidth + 20
-        contentItem: Row {
-            id: textButtonRow
-            anchors.centerIn: parent
-            spacing: 6
-            MaterialSymbol {
-                anchors.verticalCenter: parent.verticalCenter
-                iconSize: 20
-                text: textButton.iconName
-                color: Appearance.colors.colOnSurfaceVariant
-            }
-            StyledText {
-                anchors.verticalCenter: parent.verticalCenter
-                width: Math.min(implicitWidth, 160)
-                elide: Text.ElideRight
-                text: textButton.label
-                color: Appearance.colors.colOnSurfaceVariant
             }
         }
     }
