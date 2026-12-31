@@ -7,7 +7,6 @@ QuickToggleModel {
     id: root
 
     name: Translation.tr("Updates")
-    available: Updates.available
     toggled: Updates.installing || Updates.count > 0
     icon: (Updates.checking || Updates.installing) ? "sync" : (Updates.count > 0 ? "system_update" : "update")
     statusText: {
@@ -23,8 +22,8 @@ QuickToggleModel {
     }
 
     mainAction: () => {
-        Updates.checkAndUpdate(true);
+        Updates.checkAndUpdate();
     }
 
-    tooltipText: Updates.message !== "" ? Updates.message : Translation.tr("Check package repositories for updates and install them")
+    tooltipText: Updates.message !== "" ? Updates.message : Translation.tr("Check the ii-hina repo for updates and install them")
 }

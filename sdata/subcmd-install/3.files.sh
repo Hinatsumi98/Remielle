@@ -362,6 +362,12 @@ fi
 #####################################################################################
 
 v gen_firstrun
+# Lets the Updates tile find this clone
+save_repo_path(){
+  x mkdir -p "$HOME/.local/state/ii-hina"
+  printf '%s\n' "${REPO_ROOT}" > "$HOME/.local/state/ii-hina/repo-path"
+}
+v save_repo_path
 v dedup_and_sort_listfile "${INSTALLED_LISTFILE}" "${INSTALLED_LISTFILE}"
 
 # Prevent hyprland from not fully loaded
