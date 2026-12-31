@@ -255,6 +255,10 @@ install_ii_hina_extras() {
   if [ -d "dots/.config/spicetify/Themes/ii-hina" ]; then
     install_dir "dots/.config/spicetify/Themes/ii-hina" "${XDG_CONFIG_HOME}/spicetify/Themes/ii-hina"
   fi
+  # Bundled wallpapers. Never overwrites images the user already has.
+  if [ -d "dots/Pictures/ii-hina" ]; then
+    v rsync_dir__ignore_existing "dots/Pictures/ii-hina" "$HOME/Pictures/ii-hina"
+  fi
   # Seed the Skwd-wall wallpaper directory with the bundled default wallpaper.
   if [ -f "dots/.config/quickshell/ii-hina/assets/images/default_wallpaper.png" ]; then
     if [ ! -f "$HOME/Pictures/ii-hina/default_wallpaper.png" ]; then
