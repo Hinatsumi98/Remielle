@@ -68,6 +68,8 @@ deploy() {
         fi
 
         if [[ ! -e "$dest" ]]; then
+            # Wallpapers are optional, see choose_wallpapers in the installer
+            [[ "$path" == dots/Pictures/* && "$(cat "$STATE_DIR/wallpapers" 2>/dev/null)" == skip ]] && continue
             # Files that were removed or never installed stay that way
             if [[ "$status" == A ]]; then put "$src" "$dest" || failed=1; fi
             continue

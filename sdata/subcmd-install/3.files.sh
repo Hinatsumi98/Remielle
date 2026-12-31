@@ -47,6 +47,30 @@ function auto_backup_configs(){
     printf "${STY_BLUE}Backup into \"${BACKUP_DIR}\" finished.${STY_RST}\n"
   fi
 }
+# Sets INSTALL_WALLPAPERS to true or false, and remembers it for reinstalls and the Updates tile
+function choose_wallpapers(){
+  local state_file="$HOME/.local/state/ii-hina/wallpapers"
+  local default=include other=skip
+  if [[ "$(cat "$state_file" 2>/dev/null)" == skip ]]; then default=skip; other=include; fi
+  local choice="$default"
+  local -A label=(
+    [include]="Include wallpapers ($(du -sh dots/Pictures/ii-hina | cut -f1))"
+    [skip]="Don't include wallpapers"
+  )
+  if [[ "${INSTALL_WALLPAPERS}" == true ]]; then
+    choice=include
+  elif [[ "${INSTALL_WALLPAPERS}" == false ]]; then
+    choice=skip
+  elif [[ "$ask" != false ]] && tui_can_use; then
+    choice=$(tui_menu "Bundled wallpapers" \
+      "Copy the bundled wallpapers to ~/Pictures/ii-hina? Existing files are kept." 12 78 2 \
+      "$default" "${label[$default]}" "$other" "${label[$other]}") || choice=skip
+  fi
+  if [[ "$choice" == include ]]; then INSTALL_WALLPAPERS=true; else INSTALL_WALLPAPERS=false; fi
+  echo -e "${STY_BLUE}[$0]: ${label[$choice]}${STY_RST}"
+  x mkdir -p "$(dirname "$state_file")"
+  printf '%s\n' "$choice" > "$state_file"
+}
 function gen_firstrun(){
   x mkdir -p "$(dirname "${FIRSTRUN_FILE}")"
   x touch "${FIRSTRUN_FILE}"
@@ -202,6 +226,8 @@ function install_google_sans_flex(){
 }
 
 #####################################################################################
+choose_wallpapers
+
 # In case some dirs does not exists
 for i in "$XDG_BIN_HOME" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"; do
   if ! test -e "$i"; then
@@ -256,7 +282,7 @@ install_ii_hina_extras() {
     install_dir "dots/.config/spicetify/Themes/ii-hina" "${XDG_CONFIG_HOME}/spicetify/Themes/ii-hina"
   fi
   # Bundled wallpapers. Never overwrites images the user already has.
-  if [ -d "dots/Pictures/ii-hina" ]; then
+  if [[ "${INSTALL_WALLPAPERS}" == true ]]; then
     v rsync_dir__ignore_existing "dots/Pictures/ii-hina" "$HOME/Pictures/ii-hina"
   fi
   # Seed the Skwd-wall wallpaper directory with the bundled default wallpaper.
