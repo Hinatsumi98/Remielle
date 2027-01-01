@@ -37,6 +37,7 @@ hl.bind("ALT + SHIFT + Tab", hl.dsp.global("quickshell:windowSwitcherPrevious"),
 hl.bind("ALT_L", hl.dsp.global("quickshell:windowSwitcherCommit"),
     { ignore_mods = true, transparent = true, non_consuming = true, release = true })
 hl.bind("SUPER + SHIFT + D", hl.dsp.global("quickshell:drawToggle"), { description = "Shell: Draw on the screen" })
+hl.bind("SUPER + SHIFT + W", hl.dsp.global("quickshell:desktopEditToggle"), { description = "Shell: Arrange the desktop widgets" })
 hl.bind("SUPER + SHIFT + Z", hl.dsp.global("quickshell:reopenClosedWindow"), { description = "Window: Reopen the last closed one" })
 hl.bind("SUPER + SHIFT + F", hl.dsp.global("quickshell:shelfToggle"), { description = "Shell: Toggle file shelf" })
 hl.bind("CTRL + ALT + Delete", hl.dsp.global("quickshell:sessionToggle"), { description = "Shell: Toggle session menu" })

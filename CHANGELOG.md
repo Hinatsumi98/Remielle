@@ -2,6 +2,17 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.6.0
+
+Mostly from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx), credited in CREDITS.md.
+
+- **Arrange the desktop:** right-click the desktop, press `Super + Shift + W`, or use Settings → Widgets. Drag widgets to move them, drag the corner to resize, and add, copy, line up or remove them right on the screen. They stick to each other and the screen edges, and every change can be undone.
+- **159 more desktop widgets,** for 178 in total: clocks, weather and forecasts, calendars, music players, photos, batteries, PC usage, notes and to-do, water, screen time, countdowns and your phone. All are off until you add them, each has its own options, and you can have more than one of the same.
+- All of them can share one color style and background strength, and each can also show on the lock screen.
+- The clock, weather, lyrics, countdowns, record player and companion can be resized now too.
+- Forecast widgets ask Open-Meteo for the weather in your city, only while one is on.
+- **Documentation:** the README is shorter. Features, installing and keybinds each have their own page, and [KEYBINDS.md](KEYBINDS.md) lists every shortcut, including the ones inside panels.
+
 ## 1.5.2
 
 - **Installer:** installs `grim` and `libnotify`, which drawings, screenshots and notifications need, on Arch, Fedora, Gentoo and Nix. If you update instead of reinstalling, `./setup doctor` tells you if anything is missing.

@@ -22,6 +22,8 @@ import qs.modules.ii.background.widgets.countdown
 import qs.modules.ii.background.widgets.companion
 import qs.modules.ii.background.widgets.record
 import qs.modules.ii.background.widgets.desktop
+import qs.modules.ii.background.widgets.pack
+import qs.modules.ii.background.widgets.pack.lib
 
 Variants {
     id: root
@@ -237,8 +239,15 @@ Variants {
                 readonly property real wallpaperTotalOffsetX: wallpaper.x - baseWallpaperOffsetX
                 readonly property real wallpaperTotalOffsetY: wallpaper.y - baseWallpaperOffsetY
                 readonly property bool locked: GlobalStates.screenLocked
-                x: wallpaperTotalOffsetX * parallaxFactor * !locked
-                y: wallpaperTotalOffsetY * parallaxFactor * !locked
+                readonly property real still: locked || DesktopEdit.active ? 0 : 1
+                // Nobody sees them under windows, so what moves in them can rest
+                readonly property bool covered: !locked && !DesktopEdit.active && bgRoot.relevantWindows.some(win => win.workspace.id === bgRoot.monitor?.activeWorkspace?.id && !win.floating)
+                acceptedButtons: Config.options.background.editOnRightClick ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
+                onClicked: mouse => {
+                    if (mouse.button === Qt.RightButton && !locked) DesktopEdit.start(bgRoot.screen.name);
+                }
+                x: wallpaperTotalOffsetX * parallaxFactor * still
+                y: wallpaperTotalOffsetY * parallaxFactor * still
 
                 transitions: Transition {
                     PropertyAnimation {
@@ -277,6 +286,17 @@ Variants {
                         required property var modelData
                         shown: Config.options.background.widgets[modelData.id].enable
                         source: `widgets/desktop/${modelData.file}.qml`
+                    }
+                }
+
+                Repeater {
+                    model: ScriptModel { // So that turning one on doesn't make the others again
+                        values: PackConfig.enabled
+                    }
+                    delegate: PackDelegate {
+                        required property string modelData
+                        widgetId: modelData
+                        paused: widgetCanvas.covered
                     }
                 }
 

@@ -15,6 +15,8 @@ import qs.services
 import qs.modules.common
 import qs.modules.common.widgets
 import qs.modules.common.functions as CF
+import qs.modules.ii.background.widgets.pack
+import qs.modules.ii.background.widgets.pack.lib
 
 ApplicationWindow {
     id: root

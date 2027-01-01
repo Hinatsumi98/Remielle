@@ -43,6 +43,21 @@ These came from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx) by P3DROV
 | Reopening closed windows | Adapted code |
 | Window switcher, drawing on the screen, timer, network speed, reminders and public holidays | The ideas, with new code |
 | Ring clock and clock in words | Adapted code |
-| Record player and most other desktop widgets | The ideas, with new code |
+| Record player, and the widgets in `background/widgets/desktop` | The ideas, with new code |
+| The 159 widgets in `background/widgets/pack`, with their shaders, drawings of earbuds and option names | Their code, connected to ii-hina's own services |
+| Arranging the desktop (Edit Mode) | The idea, with new code |
 
 The depth effect downloads models only when asked: [IS-Net anime](https://github.com/SkyTNT/anime-segmentation) (Apache-2.0) and a general model, both from [rembg](https://github.com/danielgatis/rembg)'s releases, and [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT). Public holidays come from [Nager.Date](https://date.nager.at).
+
+## Icons, fonts and forecasts in the desktop widgets
+
+ii-p3drovfx uses some fonts and pictures that can't be shared freely, so ii-hina has others in their place.
+
+| What | Made by | License |
+|---|---|---|
+| Weather icons in `assets/icons/weather` | [Meteocons](https://github.com/basmilius/meteocons) by Bas Milius | [MIT](dots/.config/quickshell/ii-hina/assets/icons/weather/LICENSE) |
+| Dotted font `Doto.ttf` | [The Doto Project Authors](https://github.com/oliverlalan/Doto) | [OFL-1.1](dots/.config/quickshell/ii-hina/assets/fonts/Doto-OFL.txt) |
+| Digits `RocknRollOne-digits.ttf`, cut from RocknRoll One | [The RocknRoll Project Authors](https://github.com/fontworks-fonts/RocknRoll) | [OFL-1.1](dots/.config/quickshell/ii-hina/assets/fonts/RocknRollOne-OFL.txt) |
+| Headphones, earbud and phone pictures | Drawn for ii-hina | GPL-3.0 |
+
+Forecasts come from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), only while a forecast widget is on.

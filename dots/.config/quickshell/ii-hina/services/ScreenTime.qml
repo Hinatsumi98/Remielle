@@ -19,6 +19,8 @@ Singleton {
     property bool running: false // Only in the main shell
     property bool ready: false
     property var days: ({}) // "yyyy-MM-dd" -> { window class: seconds }
+    property var hours: ({}) // "yyyy-MM-dd" -> seconds for each hour
+    property var warned: ({}) // App -> the day its limit was said
     readonly property bool counting: root.running && root.ready && Config.ready && Config.options.screenTime.enable
     readonly property var today: {
         DateTime.clock.date.getDate();
@@ -33,7 +35,9 @@ Singleton {
 
     function clear() {
         root.days = {};
+        root.hours = {};
         file.setText("{}");
+        hoursFile.setText("{}");
     }
 
     function add(id, seconds) {
@@ -43,6 +47,22 @@ Singleton {
         next[key][id] = (next[key][id] ?? 0) + seconds;
         for (const old of Object.keys(next).sort().slice(0, -30)) delete next[old];
         root.days = next;
+        const hours = Object.assign({}, root.hours);
+        hours[key] = Array.from(hours[key] ?? Array(24).fill(0));
+        hours[key][new Date().getHours()] += seconds;
+        for (const old of Object.keys(hours).sort().slice(0, -30)) delete hours[old];
+        root.hours = hours;
+        root.checkLimit(id, next[key][id], key);
+    }
+
+    // Says it once a day when an app has used up its time
+    function checkLimit(id, seconds, day) {
+        const limit = Config.options.screenTime.limits.find(limit => limit.app === id);
+        if (!limit || seconds < limit.minutes * 60 || root.warned[id] === day) return;
+        root.warned[id] = day;
+        const name = DesktopEntries.heuristicLookup(id)?.name || id;
+        Quickshell.execDetached(["notify-send", "-a", "Shell", "-i", "appointment-soon", "--",
+            Translation.tr("%1: %2 used today").arg(name).arg(FocusStats.duration(Math.round(seconds / 60))), Translation.tr("That's the limit you set.")]);
     }
 
     Timer {
@@ -54,7 +74,10 @@ Singleton {
             const app = ToplevelManager.activeToplevel;
             if (!app?.activated || !app.appId || GlobalStates.screenLocked || idle.isIdle) return;
             root.add(app.appId, 15);
-            if (++ticks % 4 === 0) file.setText(JSON.stringify(root.days)); // Once a minute
+            if (++ticks % 4 === 0) { // Once a minute
+                file.setText(JSON.stringify(root.days));
+                hoursFile.setText(JSON.stringify(root.hours));
+            }
         }
     }
 
@@ -79,6 +102,18 @@ Singleton {
         }
         onLoadFailed: error => {
             if (error === FileViewError.FileNotFound) root.ready = true;
+        }
+    }
+
+    FileView {
+        id: hoursFile
+        path: root.running ? FileUtils.trimFileProtocol(`${Directories.home}/.local/state/ii-hina/screen-time-hours.json`) : ""
+        onLoaded: {
+            try {
+                root.hours = JSON.parse(hoursFile.text());
+            } catch (error) {
+                console.log("[ScreenTime] Could not read screen-time-hours.json: " + error);
+            }
         }
     }
 }

@@ -50,6 +50,8 @@ warn qalc libqalculate Calculator in the launcher
 info songrec songrec Identify Music
 info upscayl upscayl-bin Upscale and set as background
 info kdeconnect-cli kdeconnect Phone panel
+info scrcpy scrcpy Phone screen from the phone widgets
+info adb android-tools Phone screen from the phone widgets
 info mpvpaper mpvpaper Video wallpapers
 info ffmpeg ffmpeg Video wallpaper thumbnails
 info brightnessctl brightnessctl Laptop screen brightness

@@ -22,6 +22,7 @@ import qs.modules.ii.shelf
 import qs.modules.ii.screenTranslator
 import qs.modules.ii.sessionScreen
 import qs.modules.ii.sidebarLeft
+import qs.modules.ii.editMode
 import qs.modules.ii.sidebarRight
 import qs.modules.ii.overlay
 import qs.modules.ii.verticalBar
@@ -49,6 +50,7 @@ Scope {
     PanelLoader { component: SessionScreen {} }
     PanelLoader { component: Shelf {} }
     PanelLoader { component: ScreenDraw {} }
+    PanelLoader { component: EditMode {} }
     PanelLoader { component: SidebarLeft {} }
     PanelLoader { component: SidebarRight {} }
     PanelLoader { extraCondition: Config.options.bar.vertical; component: VerticalBar {} }

@@ -5,6 +5,7 @@ import qs
 import qs.modules.common
 import qs.modules.common.functions
 import qs.modules.common.widgets.widgetCanvas
+import qs.modules.ii.background.widgets.pack.lib
 
 AbstractWidget {
     id: root
@@ -18,11 +19,35 @@ AbstractWidget {
     property bool visibleWhenLocked: false
     property var configEntry: Config.options.background.widgets[configEntryName]
     property string placementStrategy: configEntry.placementStrategy
-    readonly property real zoom: (configEntry.zoom ?? 100) / 100
-    property real targetX: Math.max(0, Math.min(configEntry.x, scaledScreenWidth - width * zoom))
-    property real targetY : Math.max(0, Math.min(configEntry.y, scaledScreenHeight - height * zoom))
-    x: targetX
-    y: targetY
+    readonly property real zoom: root.liveZoom || (configEntry.zoom ?? 100) / 100
+    property real targetX: placeX(configEntry.x)
+    property real targetY: placeY(configEntry.y)
+    property real placedX: targetX
+    property real placedY: targetY
+    x: placedX
+    y: placedY
+
+    // What arranging the desktop needs, see pack/lib/DesktopEdit.qml
+    readonly property string editKey: `own:${root.configEntryName}`
+    readonly property string editName: DesktopEdit.own.find(widget => widget.id === root.configEntryName)?.name ?? ""
+    readonly property string editScreen: root.QsWindow.window?.screen?.name ?? ""
+    property real liveZoom: 0
+    Component.onCompleted: DesktopEdit.register(root)
+    Component.onDestruction: DesktopEdit.unregister(root)
+    function followConfig() {
+        root.liveZoom = 0;
+        if (root.placementStrategy !== "free") return root.refreshPlacementIfNeeded();
+        root.targetX = Qt.binding(() => root.placeX(root.configEntry.x));
+        root.targetY = Qt.binding(() => root.placeY(root.configEntry.y));
+        root.x = Qt.binding(() => root.placedX);
+        root.y = Qt.binding(() => root.placedY);
+    }
+    function placeX(x) {
+        return Math.max(0, Math.min(x, root.scaledScreenWidth - root.width * root.zoom));
+    }
+    function placeY(y) {
+        return Math.max(0, Math.min(y, root.scaledScreenHeight - root.height * root.zoom));
+    }
     visible: opacity > 0
     opacity: (GlobalStates.screenLocked && !visibleWhenLocked) ? 0 : 1
     Behavior on opacity {
@@ -38,12 +63,9 @@ AbstractWidget {
     onReleased: {
         if (!root.draggable) return;
         const step = Config.options.background.widgetsSnap ? 20 : 1;
-        root.targetX = Math.round(root.x / step) * step;
-        root.targetY = Math.round(root.y / step) * step;
-        root.x = root.targetX;
-        root.y = root.targetY;
-        configEntry.x = root.targetX;
-        configEntry.y = root.targetY;
+        configEntry.x = Math.round(root.x / step) * step;
+        configEntry.y = Math.round(root.y / step) * step;
+        root.followConfig();
     }
 
     property bool needsColText: false

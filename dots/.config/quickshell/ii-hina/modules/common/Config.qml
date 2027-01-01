@@ -152,6 +152,7 @@ Singleton {
             }
 
             property JsonObject screenTime: JsonObject {
+                property list<var> limits: [] // { app: window class, minutes }
                 property bool enable: false // Counts time per app, only on this computer
             }
 
@@ -170,6 +171,15 @@ Singleton {
             property JsonObject background: JsonObject {
                 property bool widgetsLocked: false // Can't be dragged
                 property bool widgetsSnap: false // Line up on a grid
+                property bool editOnRightClick: true // Right-clicking the desktop starts arranging its widgets
+                property JsonObject pack: JsonObject { // The widget pack, see widgets/pack/lib/PackConfig.qml
+                    property list<string> enabled: []
+                    property var places: ({}) // Widget -> { x, y, scale, lock }
+                    property var options: ({}) // Widget -> only what was changed
+                    property string colors: "default"
+                    property int opacity: 100
+                    property bool shadows: true
+                }
                 property JsonObject widgets: JsonObject {
                     property JsonObject clock: JsonObject {
                         property bool enable: true
@@ -177,6 +187,7 @@ Singleton {
                         property string placementStrategy: "leastBusy" // "free", "leastBusy", "mostBusy"
                         property real x: 100
                         property real y: 100
+                        property int zoom: 100 // Percent
                         property string style: "cookie"        // Options: "cookie", "digital"
                         property string styleLocked: "cookie"  // Options: "cookie", "digital"
                         property JsonObject cookie: JsonObject {
@@ -215,18 +226,21 @@ Singleton {
                         property string placementStrategy: "free" // "free", "leastBusy", "mostBusy"
                         property real x: 400
                         property real y: 100
+                        property int zoom: 100 // Percent
                     }
                     property JsonObject lyrics: JsonObject {
                         property bool enable: false
                         property string placementStrategy: "free"
                         property real x: 400
                         property real y: 320
+                        property int zoom: 100 // Percent
                     }
                     property JsonObject countdown: JsonObject {
                         property bool enable: false
                         property string placementStrategy: "free"
                         property real x: 400
                         property real y: 440
+                        property int zoom: 100 // Percent
                     }
                     property JsonObject note: JsonObject {
                         property bool enable: false
@@ -332,12 +346,14 @@ Singleton {
                         property string placementStrategy: "free"
                         property real x: 60
                         property real y: 60
+                        property int zoom: 100 // Percent
                     }
                     property JsonObject companion: JsonObject {
                         property bool enable: false
                         property string placementStrategy: "free"
                         property real x: 60
                         property real y: 100000
+                        property int zoom: 100 // Percent
                         property int size: 220
                         property string image: "" // Empty = the bundled picture
                         property string imageHappy: "" // Empty = same as image

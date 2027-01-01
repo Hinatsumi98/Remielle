@@ -4,10 +4,33 @@ import qs.services
 import qs.modules.common
 import qs.modules.common.functions
 import qs.modules.common.widgets
+import qs.modules.ii.background.widgets.pack
+import qs.modules.ii.background.widgets.pack.lib
+import Quickshell
 
 ContentPage {
     forceWidth: true
     baseWidth: 700
+
+    ContentSection {
+        icon: "dashboard_customize"
+        title: Translation.tr("Arrange the desktop")
+
+        StyledText {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            color: Appearance.colors.colSubtext
+            text: Translation.tr("Add, move, resize and change %1 widgets right on the screen. You can also right-click the desktop or press Super + Shift + W.").arg(PackCatalog.all.length + DesktopEdit.own.length)
+        }
+        RippleButtonWithIcon {
+            materialIcon: "edit"
+            mainText: Translation.tr("Start arranging")
+            onClicked: Quickshell.execDetached(["qs", "-p", Quickshell.shellPath(""), "ipc", "call", "desktopEdit", "open"])
+        }
+        PackLook {
+            Layout.fillWidth: true
+        }
+    }
 
     ContentSection {
         icon: "widgets"
@@ -38,22 +61,28 @@ ContentPage {
             color: Appearance.colors.colSubtext
             text: Translation.tr("Drag them where you want them. Options for the ones you turn on are below, and so are the clock and weather.")
         }
-        ConfigRow {
-            uniform: true
-            ConfigSwitch {
-                buttonIcon: "lock"
-                text: Translation.tr("Keep them in place")
-                checked: Config.options.background.widgetsLocked
-                onCheckedChanged: {
-                    Config.options.background.widgetsLocked = checked;
+    }
+
+    ContentSection {
+        visible: PackConfig.enabled.length > 0
+        icon: "tune"
+        title: Translation.tr("Added from the list")
+
+        Repeater {
+            model: PackConfig.kinds.filter((kind, i, kinds) => kinds.indexOf(kind) === i && PackCatalog.byId[kind])
+            delegate: ContentSubsection {
+                id: added
+                required property string modelData
+                Layout.fillWidth: true
+                title: PackCatalog.byId[added.modelData].name
+                PackOptions {
+                    Layout.fillWidth: true
+                    widgetId: added.modelData
                 }
-            }
-            ConfigSwitch {
-                buttonIcon: "grid_on"
-                text: Translation.tr("Line them up on a grid")
-                checked: Config.options.background.widgetsSnap
-                onCheckedChanged: {
-                    Config.options.background.widgetsSnap = checked;
+                RippleButtonWithIcon {
+                    materialIcon: "delete"
+                    mainText: Translation.tr("Remove")
+                    onClicked: PackConfig.enabled.filter(id => PackConfig.kind(id) === added.modelData).forEach(id => PackConfig.turn(id, false))
                 }
             }
         }
@@ -66,7 +95,7 @@ ContentPage {
 
         Repeater {
             id: sizeList
-            model: DesktopWidgetCatalog.placed.filter(widget => Config.options.background.widgets[widget.id].enable)
+            model: DesktopWidgetCatalog.all.filter(widget => Config.options.background.widgets[widget.id].enable)
             delegate: ConfigSpinBox {
                 required property var modelData
                 icon: modelData.icon

@@ -21,8 +21,8 @@ AbstractBackgroundWidget {
     readonly property bool shouldShow: (!Config.options.background.widgets.clock.showOnlyWhenLocked || GlobalStates.screenLocked)
     property bool wallpaperSafetyTriggered: false
     needsColText: clockStyle === "digital"
-    x: forceCenter ? ((root.screenWidth - root.width) / 2) : targetX
-    y: forceCenter ? ((root.screenHeight - root.height) / 2) : targetY
+    placedX: forceCenter ? (root.screenWidth - root.width * root.zoom) / 2 : targetX
+    placedY: forceCenter ? (root.screenHeight - root.height * root.zoom) / 2 : targetY
     visibleWhenLocked: true
 
     property var textHorizontalAlignment: {
