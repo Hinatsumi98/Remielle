@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.services
 import qs.modules.common
+import qs.modules.common.functions
 import qs.modules.common.widgets
 
 ContentPage {
@@ -602,6 +603,106 @@ ContentPage {
                         value: "mostBusy"
                     },
                 ]
+            }
+        }
+    }
+
+    ContentSection {
+        icon: "lyrics"
+        title: Translation.tr("Widget: Lyrics")
+
+        ConfigSwitch {
+            buttonIcon: "check"
+            text: Translation.tr("Show the line being sung")
+            checked: Config.options.background.widgets.lyrics.enable
+            onCheckedChanged: {
+                Config.options.background.widgets.lyrics.enable = checked;
+            }
+        }
+        StyledText {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            color: Appearance.colors.colSubtext
+            text: Config.options.media.lyrics.enable
+                ? Translation.tr("Shows up while music with synced lyrics plays. Drag it where you want it.")
+                : Translation.tr("Lyrics are turned off. Turn them on in Services first.")
+        }
+    }
+
+    ContentSection {
+        icon: "event_upcoming"
+        title: Translation.tr("Countdowns")
+
+        ConfigRow {
+            uniform: true
+            ConfigSwitch {
+                buttonIcon: "wallpaper"
+                text: Translation.tr("On the desktop")
+                checked: Config.options.background.widgets.countdown.enable
+                onCheckedChanged: {
+                    Config.options.background.widgets.countdown.enable = checked;
+                }
+            }
+            ConfigSwitch {
+                buttonIcon: "toast"
+                text: Translation.tr("Next one in the bar")
+                checked: Config.options.countdowns.showInBar
+                onCheckedChanged: {
+                    Config.options.countdowns.showInBar = checked;
+                }
+            }
+        }
+        CountdownEditor {
+            Layout.fillWidth: true
+        }
+    }
+
+    ContentSection {
+        icon: "cruelty_free"
+        title: Translation.tr("Companion")
+
+        ConfigSwitch {
+            buttonIcon: "check"
+            text: Translation.tr("Show a companion on the desktop")
+            checked: Config.options.background.widgets.companion.enable
+            onCheckedChanged: {
+                Config.options.background.widgets.companion.enable = checked;
+            }
+        }
+        StyledText {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            color: Appearance.colors.colSubtext
+            text: Translation.tr("Sways to music and speaks up when the battery is low or a timer ends. Click to say hi, drag to move.")
+        }
+        ConfigSpinBox {
+            visible: Config.options.background.widgets.companion.enable
+            icon: "aspect_ratio"
+            text: Translation.tr("Size")
+            value: Config.options.background.widgets.companion.size
+            from: 80
+            to: 600
+            stepSize: 20
+            onValueChanged: {
+                Config.options.background.widgets.companion.size = value;
+            }
+        }
+        RowLayout {
+            visible: Config.options.background.widgets.companion.enable
+            Layout.fillWidth: true
+            StyledText {
+                Layout.fillWidth: true
+                elide: Text.ElideMiddle
+                color: Appearance.colors.colSubtext
+                text: Config.options.background.widgets.companion.image.length > 0
+                    ? FileUtils.fileNameForPath(Config.options.background.widgets.companion.image) : Translation.tr("ii-hina icon")
+            }
+            FilePickButton {
+                mainText: Translation.tr("Choose image")
+                filter: "*.png *.webp *.jpg *.jpeg"
+                onPicked: path => {
+                    Config.options.background.widgets.companion.image = path;
+                }
             }
         }
     }

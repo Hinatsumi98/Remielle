@@ -13,6 +13,7 @@ import QtQuick.Layouts
 Item {
     id: root
     required property var player
+    property bool interactive: true
     readonly property string title: root.player?.trackTitle ?? ""
     readonly property string artist: root.player?.trackArtist ?? ""
     readonly property real length: root.player?.length ?? 0
@@ -116,7 +117,7 @@ Item {
     MouseArea {
         id: mouse
         anchors.fill: parent
-        visible: root.lines.length > 0
+        visible: root.interactive && root.lines.length > 0
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         onClicked: Lyrics.nextSource(root.key)

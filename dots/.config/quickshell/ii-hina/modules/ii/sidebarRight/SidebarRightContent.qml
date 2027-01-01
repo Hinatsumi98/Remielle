@@ -104,6 +104,13 @@ Item {
                 }
             }
 
+            Loader {
+                Layout.fillWidth: true
+                visible: active
+                active: Config.options.scenes.showInSidebar
+                sourceComponent: SceneRow {}
+            }
+
             CenterWidgetGroup {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.fillHeight: true

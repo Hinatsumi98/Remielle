@@ -334,6 +334,15 @@ Item { // Bar content region
                 Layout.fillHeight: true
             }
 
+            Loader {
+                Layout.leftMargin: 4
+                active: Config.options.countdowns.showInBar && Countdowns.upcoming.length > 0 && root.useShortenedForm === 0
+                visible: active
+                sourceComponent: BarGroup {
+                    CountdownBar {}
+                }
+            }
+
             // Weather
             Loader {
                 Layout.leftMargin: 4

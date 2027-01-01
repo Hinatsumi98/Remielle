@@ -129,6 +129,21 @@ Singleton {
                 property string volumeMixer: `~/.config/hypr/hyprland/scripts/launch_first_available.sh "pavucontrol-qt" "pavucontrol"`
             }
 
+            property JsonObject countdowns: JsonObject {
+                property bool showInBar: false
+                property list<var> items: [] // { name, date: "yyyy-mm-dd", yearly }
+            }
+
+            property JsonObject scenes: JsonObject {
+                property bool showInSidebar: true
+                // "keep", "" and 0 leave a setting alone
+                property list<var> items: [
+                    { "id": "gaming", "notifications": "silent", "nightLight": "off", "power": "performance", "glass": 0, "wallpaper": "", "scheduled": false, "from": "20:00", "to": "22:00" },
+                    { "id": "study", "notifications": "silent", "nightLight": "keep", "power": "balanced", "glass": 0, "wallpaper": "", "scheduled": false, "from": "16:00", "to": "18:00" },
+                    { "id": "night", "notifications": "silent", "nightLight": "on", "power": "power-saver", "glass": 0, "wallpaper": "", "scheduled": false, "from": "22:00", "to": "07:00" }
+                ]
+            }
+
             property JsonObject background: JsonObject {
                 property JsonObject widgets: JsonObject {
                     property JsonObject clock: JsonObject {
@@ -175,6 +190,26 @@ Singleton {
                         property string placementStrategy: "free" // "free", "leastBusy", "mostBusy"
                         property real x: 400
                         property real y: 100
+                    }
+                    property JsonObject lyrics: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 400
+                        property real y: 320
+                    }
+                    property JsonObject countdown: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 400
+                        property real y: 440
+                    }
+                    property JsonObject companion: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 60
+                        property real y: 100000
+                        property int size: 220
+                        property string image: "" // Empty = the ii-hina icon
                     }
                 }
                 property string wallpaperPath: ""

@@ -55,6 +55,11 @@ ApplicationWindow {
             component: "modules/settings/TogglesConfig.qml"
         },
         {
+            name: Translation.tr("Scenes"),
+            icon: "theater_comedy",
+            component: "modules/settings/ScenesConfig.qml"
+        },
+        {
             name: Translation.tr("Services"),
             icon: "settings",
             component: "modules/settings/ServicesConfig.qml"

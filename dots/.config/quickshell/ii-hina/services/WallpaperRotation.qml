@@ -21,7 +21,7 @@ Singleton {
     readonly property string folder: root.options.folder.length > 0
         ? FileUtils.trimFileProtocol(root.options.folder).replace(/^~(?=\/|$)/, FileUtils.trimFileProtocol(Directories.home))
         : Directories.booruDownloads
-    readonly property bool paused: GlobalStates.screenLocked || (root.options.pauseWhenFullscreen
+    readonly property bool paused: GlobalStates.screenLocked || Scenes.holdsWallpaper || (root.options.pauseWhenFullscreen
         && Hyprland.workspaces.values.some(ws => ws.active && ws.toplevels.values.some(window => window.wayland?.fullscreen)))
 
     function load() {}

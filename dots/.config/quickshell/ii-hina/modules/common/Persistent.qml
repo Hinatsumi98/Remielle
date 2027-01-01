@@ -147,6 +147,12 @@ Singleton {
                 property real lastRotation: 0 // ms since epoch
             }
 
+            property JsonObject scenes: JsonObject {
+                property string active: ""
+                property string before: "" // JSON of what the active scene changed
+                property string scheduled: ""
+            }
+
             property JsonObject timer: JsonObject {
                 property JsonObject pomodoro: JsonObject {
                     property bool running: false

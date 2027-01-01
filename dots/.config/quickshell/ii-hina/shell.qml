@@ -30,6 +30,7 @@ ShellRoot {
         Wallpapers.load()
         Updates.load()
         WallpaperRotation.load()
+        Scenes.load()
     }
 
 
