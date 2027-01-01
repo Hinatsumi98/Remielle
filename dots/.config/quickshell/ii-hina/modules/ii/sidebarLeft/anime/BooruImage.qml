@@ -10,7 +10,6 @@ import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Quickshell
 import Quickshell.Io
-import Quickshell.Hyprland
 
 Button {
     id: root
@@ -54,20 +53,21 @@ Button {
         }
     }
 
+    // Without moving the mouse to the browser's window, which gets the focus a moment later
+    function openInBrowser(url) {
+        Quickshell.execDetached(["bash", "-c", `hyprctl eval 'hl.config({cursor = {no_warps = true}})'; xdg-open "$1"; sleep 1; hyprctl eval 'hl.config({cursor = {no_warps = false}})'`, "bash", String(url)]);
+    }
+
     function openPost() {
         if (!root.postUrl || root.postUrl.length === 0) return;
         root.showActions = false;
-        Hyprland.dispatch("hl.config({cursor = {no_warps = true}})");
-        Qt.openUrlExternally(root.postUrl);
-        Hyprland.dispatch("hl.config({cursor = {no_warps = false}})");
+        root.openInBrowser(root.postUrl);
     }
 
     function openOriginal() {
         if (!root.fullUrl || root.fullUrl.length === 0) return;
         root.showActions = false;
-        Hyprland.dispatch("hl.config({cursor = {no_warps = true}})");
-        Qt.openUrlExternally(root.fullUrl);
-        Hyprland.dispatch("hl.config({cursor = {no_warps = false}})");
+        root.openInBrowser(root.fullUrl);
     }
 
     function save(options) {

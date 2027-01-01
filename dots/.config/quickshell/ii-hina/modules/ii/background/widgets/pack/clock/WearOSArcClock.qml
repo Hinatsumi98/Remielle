@@ -358,7 +358,7 @@ Item {
                     let val = root.getDateOffset(i);
                     let isCenter = (i === 0);
 
-                    ctx.font = "bold " + Math.round(width * (isCenter ? 0.056 : 0.046)) + "px " + dialFamily;
+                    ctx.font = "bold " + Math.round(width * (isCenter ? 0.056 : 0.046)) + "px '" + dialFamily + "'";
                     ctx.fillStyle = isCenter ? root.textColor : PackColorUtils.applyAlpha(root.textColor, 0.50);
 
                     ctx.save();
@@ -384,7 +384,7 @@ Item {
                     let isCenter = (i === 0);
                     let isAdj = (i === -1 || i === 1);
 
-                    ctx.font = "bold " + Math.round(width * (isCenter ? 0.088 : (isAdj ? 0.062 : 0.048))) + "px " + dialFamily;
+                    ctx.font = "bold " + Math.round(width * (isCenter ? 0.088 : (isAdj ? 0.062 : 0.048))) + "px '" + dialFamily + "'";
                     ctx.fillStyle = isCenter ? root.textColor : PackColorUtils.applyAlpha(root.textColor, isAdj ? 0.60 : 0.30);
 
                     ctx.save();
@@ -426,7 +426,7 @@ Item {
 
             function drawCurvedText(ctx, cx, cy, radius, centerAngle, text, fontPx, fillCol) {
                 ctx.save();
-                ctx.font = "bold " + fontPx + "px " + dialFamily;
+                ctx.font = "bold " + fontPx + "px '" + dialFamily + "'";
                 ctx.fillStyle = fillCol;
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";

@@ -273,6 +273,8 @@ FocusScope {
             bottom: parent.bottom
             right: parent.right
             margins: 20
+            bottomMargin: 20 + (Config.options.bar.bottom && !Config.options.bar.vertical ? Appearance.sizes.barHeight : 0)
+            topMargin: 20 + (!Config.options.bar.bottom && !Config.options.bar.vertical ? Appearance.sizes.barHeight : 0)
             rightMargin: root.drawer ? 20 : -panel.width - 20
         }
         Behavior on anchors.rightMargin {

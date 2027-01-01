@@ -201,7 +201,12 @@ MouseArea {
                             {
                                 icon: "favorite",
                                 name: "ii-hina",
-                                path: Directories.booruDownloads
+                                path: Directories.wallpaperDownloads
+                            },
+                            {
+                                icon: "bookmark_heart",
+                                name: "Danbooru",
+                                path: Directories.danbooruDownloads
                             },
                             {
                                 icon: "wallpaper",

@@ -2,6 +2,19 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.6.1
+
+A check of everything, on a real desktop.
+
+- **Left sidebar:** the first time it was opened after starting, everything froze for about three seconds and it didn't show up. It opens right away now.
+- **Downloads:** pictures from Danbooru are saved in `~/Pictures/Danbooru`. Wallhaven and Konachan still save in `~/Pictures/ii-hina`. Pictures you already have stay where they are.
+- **Wallpaper selector:** it showed the home folder when there was no `~/Pictures/Wallpapers`. It opens `~/Pictures/ii-hina` then, and has a shortcut to the Danbooru folder.
+- **Cheatsheet:** the last columns aren't cut off anymore.
+- **Music:** the wavy progress bar and the large music widget use far less of the processor.
+- **Widgets:** two clocks were in the list twice. If you used the old ones, they're moved to the new ones in the same place. About 60 options that did nothing are gone, and the temperature no longer shows two degree signs.
+- Opening a picture's page no longer moves the mouse to the browser.
+- The widget list no longer covers the bar while arranging the desktop.
+
 ## 1.6.0
 
 Mostly from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx), credited in CREDITS.md.

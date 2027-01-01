@@ -11,7 +11,8 @@ import Quickshell
 Item {
     id: root
     property real padding: 4
-    implicitWidth: QsWindow?.window?.screen.width * 0.7 ?? 0
+    readonly property real screenWidth: QsWindow?.window?.screen?.width ?? 0
+    implicitWidth: Math.max(root.screenWidth * 0.7, Math.min(root.screenWidth * 0.94, flow.implicitWidth + Appearance.rounding.small * 2))
     implicitHeight: QsWindow?.window?.screen.height * 0.7 ?? 0
 
     StyledFlickable {

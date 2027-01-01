@@ -134,7 +134,7 @@ Canvas {
         // ── 2. OUTER RING: HUG-WIDTH CONTINUOUS STREAM OF MONTH NAMES ─────────
         if (showMonthRing) {
             var mFontPx = Math.round(W * 0.040);
-            ctx.font = fontStyle + mFontPx + "px " + labelFamily;
+            ctx.font = fontStyle + mFontPx + "px '" + labelFamily + "'";
 
             var spaceWidth = W * 0.022;
 
@@ -182,7 +182,7 @@ Canvas {
                 var mCol = isCurM ? colPillText : ac(colText, 0.96);
 
                 var charArc = currentAngle;
-                ctx.font = fontStyle + mFontPx + "px " + labelFamily;
+                ctx.font = fontStyle + mFontPx + "px '" + labelFamily + "'";
                 ctx.fillStyle = mCol;
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
@@ -240,7 +240,7 @@ Canvas {
                 ctx.save();
                 ctx.translate(tx_d, ty_d);
                 ctx.rotate(dRot);
-                ctx.font = fontStyle + Math.round(W * 0.036) + "px " + dialFamily;
+                ctx.font = fontStyle + Math.round(W * 0.036) + "px '" + dialFamily + "'";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
                 ctx.fillStyle = dCol;
@@ -277,7 +277,7 @@ Canvas {
                 ctx.save();
                 ctx.translate(tx_w, ty_w);
                 ctx.rotate(wRot);
-                ctx.font = fontStyle + Math.round(W * 0.036) + "px " + dialFamily;
+                ctx.font = fontStyle + Math.round(W * 0.036) + "px '" + dialFamily + "'";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
                 ctx.fillStyle = wCol;

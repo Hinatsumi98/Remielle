@@ -139,7 +139,7 @@ AbstractBackgroundWidget {
             // Bottom Estimated Time Text
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: root.hoursRemaining > 0 ? ("~ " + root.hoursRemaining + " " + Translation.tr("hours")) : Translation.tr("Calculating...")
+                text: !Battery.available ? Translation.tr("No battery") : root.hoursRemaining > 0 ? ("~ " + root.hoursRemaining + " " + Translation.tr("hours")) : Translation.tr("Calculating...")
                 color: PackColorUtils.applyAlpha(root.activeAccentColor, 0.70)
                 font {
                     pixelSize: 17

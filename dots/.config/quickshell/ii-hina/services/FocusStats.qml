@@ -54,6 +54,7 @@ Singleton {
     FileView {
         id: file
         path: FileUtils.trimFileProtocol(`${Directories.home}/.local/state/ii-hina/focus.json`)
+        printErrors: false // It isn't there until something is saved
         onLoaded: {
             if (root.ready) return;
             try {

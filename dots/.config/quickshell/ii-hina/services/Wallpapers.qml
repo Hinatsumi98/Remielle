@@ -19,7 +19,7 @@ Singleton {
     property string generateThumbnailsMagickScriptPath: `${FileUtils.trimFileProtocol(Directories.scriptPath)}/thumbnails/generate-thumbnails-magick.sh`
     property alias directory: folderModel.folder
     readonly property string effectiveDirectory: FileUtils.trimFileProtocol(folderModel.folder.toString())
-    property url defaultFolder: Qt.resolvedUrl(`${Directories.pictures}/Wallpapers`)
+    property url defaultFolder: Qt.resolvedUrl(Directories.wallpaperDownloads) // ~/Pictures/Wallpapers instead when it exists, see below
     property alias folderModel: folderModel // Expose for direct binding when needed
     property string searchQuery: ""
     readonly property list<string> extensions: [ // TODO: add videos
@@ -34,6 +34,14 @@ Singleton {
     signal thumbnailGeneratedFile(filePath: string)
 
     function load () {} // For forcing initialization
+
+    Process {
+        running: true
+        command: ["test", "-d", `${FileUtils.trimFileProtocol(Directories.pictures)}/Wallpapers`]
+        onExited: exitCode => {
+            if (exitCode === 0) root.defaultFolder = Qt.resolvedUrl(`${Directories.pictures}/Wallpapers`);
+        }
+    }
 
     // Bundled wallpapers can change format in an update, so follow the one in use
     Process {
@@ -96,9 +104,9 @@ Singleton {
         }
         stdout: StdioCollector {
             onStreamFinished: {
-                    root.directory = Qt.resolvedUrl(validateDirProc.nicePath)
                 const result = text.trim()
                 if (result === "dir") {
+                    root.directory = Qt.resolvedUrl(validateDirProc.nicePath)
                 } else if (result === "file") {
                     root.directory = Qt.resolvedUrl(FileUtils.parentDirectory(validateDirProc.nicePath))
                 } else {

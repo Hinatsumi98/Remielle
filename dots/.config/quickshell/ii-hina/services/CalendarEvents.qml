@@ -136,6 +136,7 @@ Singleton {
     FileView {
         id: ownFile
         path: root.ownPath + ".json"
+        printErrors: false // It isn't there until something is saved
         onLoaded: {
             if (root.ownReady) return;
             try {

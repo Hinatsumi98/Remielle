@@ -56,7 +56,7 @@ Item {
             }
             StyledText {
                 visible: root.type === "weather_temp"
-                text: (PackBridge.weather.temp || "--") + "°"
+                text: (PackBridge.weather?.temp || "--°").replace("°C", "°").replace("°F", "°")
                 color: WidgetColorScheme.textColorOnPillTrack
                 font.pixelSize: parent.parent.height * 0.50
                 font.weight: Font.Bold

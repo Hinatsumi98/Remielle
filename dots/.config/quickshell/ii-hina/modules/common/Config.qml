@@ -272,6 +272,7 @@ Singleton {
                         property int zoom: 100 // Percent
                         property string mode: "pomodoro" // "pomodoro" or "countdown"
                     }
+                    // These two are in the widget pack now; kept so that Background.qml can move them there
                     property JsonObject wordclock: JsonObject {
                         property bool enable: false
                         property string placementStrategy: "free"

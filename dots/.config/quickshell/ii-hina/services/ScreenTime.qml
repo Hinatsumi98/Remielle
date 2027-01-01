@@ -91,6 +91,7 @@ Singleton {
     FileView {
         id: file
         path: root.running ? FileUtils.trimFileProtocol(`${Directories.home}/.local/state/ii-hina/screen-time.json`) : ""
+        printErrors: false // It isn't there until something is saved
         onLoaded: {
             if (root.ready) return;
             try {
@@ -108,6 +109,7 @@ Singleton {
     FileView {
         id: hoursFile
         path: root.running ? FileUtils.trimFileProtocol(`${Directories.home}/.local/state/ii-hina/screen-time-hours.json`) : ""
+        printErrors: false // It isn't there until something is saved
         onLoaded: {
             try {
                 root.hours = JSON.parse(hoursFile.text());

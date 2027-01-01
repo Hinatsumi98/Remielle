@@ -18,6 +18,7 @@ ColumnLayout {
     readonly property var names: {
         const all = PackConfig.defaults(root.name), names = [];
         for (const key in all) {
+            if (root.info?.unused?.includes(key)) continue;
             const value = all[key];
             if (value !== null && typeof value === "object" && !Array.isArray(value)) names.push(...Object.keys(value).map(inner => `${key}.${inner}`));
             else names.push(key);
@@ -140,6 +141,15 @@ ColumnLayout {
         Layout.leftMargin: 12
         wrapMode: Text.WordWrap
         text: Translation.tr("While this is on, the forecast for your city comes from Open-Meteo.")
+        font.pixelSize: Appearance.font.pixelSize.smaller
+        color: Appearance.colors.colSubtext
+    }
+    StyledText {
+        visible: ["wellbeing_screen_ring", "wellbeing_limits", "wellbeing_day"].includes(root.info?.id ?? "") && !Config.options.screenTime.enable
+        Layout.fillWidth: true
+        Layout.leftMargin: 12
+        wrapMode: Text.WordWrap
+        text: Translation.tr("Turn on \"Count time per app\" in Settings → Interface to see your screen time here.")
         font.pixelSize: Appearance.font.pixelSize.smaller
         color: Appearance.colors.colSubtext
     }

@@ -235,6 +235,10 @@ Singleton {
         return name.replace(/[\/\0]/g, "_").replace(/^\.+/, "") || "image";
     }
 
+    function folder(image) {
+        return image?.provider === Booru.providerName ? Directories.danbooruDownloads : Directories.wallpaperDownloads;
+    }
+
     // options: apply (set as wallpaper), upscale, quiet (no notifications)
     function save(image, options = {}) {
         const url = root.imageUrl(image);
@@ -245,7 +249,7 @@ Singleton {
         if (options.quiet) flags.push("--quiet");
         const proc = saveComponent.createObject(root, {
             image: image,
-            command: ["bash", root.saveScriptPath, ...flags, "--", url, `${Directories.booruDownloads}/${root.fileName(url)}`, Booru.userAgent],
+            command: ["bash", root.saveScriptPath, ...flags, "--", url, `${root.folder(image)}/${root.fileName(url)}`, Booru.userAgent],
         });
         root.savesRunning++;
         proc.running = true;

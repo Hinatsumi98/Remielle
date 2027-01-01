@@ -20,6 +20,7 @@ case "${1:-}" in
             entry thumbnails "Thumbnails" "$cache/thumbnails" true
             entry backups "Files replaced by updates" "$state/update-backups" true
             entry wallpapers "ii-hina wallpapers" "$pictures/ii-hina" false
+            entry danbooru "Danbooru downloads" "$pictures/Danbooru" false
             entry screenshots "Screenshots" "$pictures/Screenshots" false
             entry trash "Trash" "${XDG_DATA_HOME:-$HOME/.local/share}/Trash" false
             # The biggest caches of other apps, only to look at

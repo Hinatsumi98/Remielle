@@ -26,7 +26,8 @@ Singleton {
     property string favicons: FileUtils.trimFileProtocol(`${Directories.cache}/media/favicons`)
     property string coverArt: FileUtils.trimFileProtocol(`${Directories.cache}/media/coverart`)
     property string booruPreviews: FileUtils.trimFileProtocol(`${Directories.cache}/media/boorus`)
-    property string booruDownloads: FileUtils.trimFileProtocol(Directories.pictures + "/ii-hina")
+    property string wallpaperDownloads: FileUtils.trimFileProtocol(Directories.pictures + "/ii-hina")
+    property string danbooruDownloads: FileUtils.trimFileProtocol(Directories.pictures + "/Danbooru")
     property string tempImages: "/tmp/quickshell/media/images"
 
 

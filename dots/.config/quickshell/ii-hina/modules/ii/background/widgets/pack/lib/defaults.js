@@ -1,29 +1,17 @@
 .pragma library
 // What each widget starts with
 const values = {
-    "bluetooth_battery": {
-        "expressiveColors": false
-    },
-    "bluetooth_earbuds_stem": {
-        "expressiveColors": false
-    },
-    "bluetooth_fill_cards": {
-        "expressiveColors": false
-    },
+    "bluetooth_battery": {},
+    "bluetooth_earbuds_stem": {},
+    "bluetooth_fill_cards": {},
     "bluetooth_headphone": {
-        "halfSize": true,
-        "expressiveColors": false
+        "halfSize": true
     },
     "bluetooth_headphone_cookie": {
-        "materialShape": "Cookie12Sided",
-        "expressiveColors": false
+        "materialShape": "Cookie12Sided"
     },
-    "bluetooth_pill": {
-        "expressiveColors": false
-    },
-    "calendar_agenda": {
-        "expressiveColors": false
-    },
+    "bluetooth_pill": {},
+    "calendar_agenda": {},
     "calendar_date_banner": {
         "widgetSize": 100,
         "italicHeadline": true,
@@ -44,12 +32,8 @@ const values = {
         "heavyFirst": true,
         "accentWord": false
     },
-    "calendar_grid": {
-        "expressiveColors": false
-    },
-    "calendar_minimal": {
-        "expressiveColors": false
-    },
+    "calendar_grid": {},
+    "calendar_minimal": {},
     "calendar_month_tall": {
         "widgetSize": 100,
         "showEventDots": true,
@@ -65,15 +49,9 @@ const values = {
         "useSchemeBackground": false,
         "showEvents": true
     },
-    "calendar_next_event": {
-        "expressiveColors": false
-    },
-    "calendar_pill": {
-        "expressiveColors": false
-    },
-    "calendar_upcoming_3days": {
-        "expressiveColors": false
-    },
+    "calendar_next_event": {},
+    "calendar_pill": {},
+    "calendar_upcoming_3days": {},
     "calendar_week_agenda": {
         "widgetSize": 100,
         "maxEventsPerDay": 2,
@@ -95,10 +73,6 @@ const values = {
         "useAlbumColors": true,
         "enableGlassReflection": true,
         "enableShadows": false,
-        "showPrevButton": true,
-        "showNextButton": true,
-        "showDevicePill": true,
-        "progressShape": "Cookie9Sided",
         "widgetSize": 100
     },
     "clock_bloom": {
@@ -142,8 +116,7 @@ const values = {
         "minuteHandStyle": "medium",
         "showSecondHand": false,
         "secondHandStyle": "dot",
-        "showNumberRing": false,
-        "expressiveColors": false
+        "showNumberRing": false
     },
     "clock_dome": {
         "widgetSize": 100,
@@ -247,9 +220,7 @@ const values = {
     "colorScheme": "default",
     "compact_media": {
         "dynamicAlbumColors": false,
-        "backgroundShape": "Rectangle",
         "enableShadows": false,
-        "enableInnerShadow": false,
         "widgetSize": 100
     },
     "concentric_clock": {
@@ -289,34 +260,18 @@ const values = {
         "to": "in",
         "value": 1
     },
-    "dark_mode_pill": {
-        "expressiveColors": false
-    },
-    "date": {
-        "expressiveColors": false
-    },
+    "dark_mode_pill": {},
+    "date": {},
     "date_default": {},
-    "devices_battery_list": {
-        "expressiveColors": false
-    },
-    "devices_battery_list_1x1": {
-        "expressiveColors": false
-    },
-    "easy_effects_pill": {
-        "expressiveColors": false
-    },
-    "enableGrid": false,
+    "devices_battery_list": {},
+    "devices_battery_list_1x1": {},
+    "easy_effects_pill": {},
     "enableInnerShadow": false,
     "enableShadows": false,
-    "enableSnap": true,
-    "gridStep": 10,
     "grid_card_clock": {
         "widgetSize": 100
     },
-    "lightweightPreviews": true,
-    "lockWidgetPositions": false,
     "media": {
-        "style": "circular",
         "useAlbumColors": true,
         "hideAllButtons": false,
         "showPreviousToggle": true,
@@ -395,12 +350,8 @@ const values = {
         "accentTitle": true,
         "showPlayLabel": true
     },
-    "mic_pill": {
-        "expressiveColors": false
-    },
-    "mobile_battery": {
-        "expressiveColors": false
-    },
+    "mic_pill": {},
+    "mobile_battery": {},
     "month_clock": {
         "widgetSize": 100,
         "showMonthRing": true,
@@ -470,11 +421,6 @@ const values = {
         "widgetSize": 100,
         "showBackground": true
     },
-    "neural_dashboard_sports": {
-        "layout": "1x1",
-        "widgetSize": 100,
-        "showBackground": true
-    },
     "neural_dashboard_timer": {
         "layout": "1x1",
         "widgetSize": 100,
@@ -505,21 +451,11 @@ const values = {
         "showBackground": true,
         "useSchemeBackground": false
     },
-    "nothing_ring_media": {
-        "expressiveColors": false
-    },
-    "nothing_weather_circle": {
-        "expressiveColors": false
-    },
-    "nothing_wheel_clock": {
-        "expressiveColors": false
-    },
-    "pc_battery_bars": {
-        "expressiveColors": false
-    },
-    "pc_battery_cable": {
-        "expressiveColors": false
-    },
+    "nothing_ring_media": {},
+    "nothing_weather_circle": {},
+    "nothing_wheel_clock": {},
+    "pc_battery_bars": {},
+    "pc_battery_cable": {},
     "people_birthday": {
         "widgetSize": 100
     },
@@ -540,8 +476,7 @@ const values = {
         "widgetSize": 100
     },
     "photo": {
-        "imagePath": "",
-        "expressiveColors": false
+        "imagePath": ""
     },
     "photo_1x1": {
         "widgetSize": 100,
@@ -550,13 +485,10 @@ const values = {
     },
     "photo_minimal_temp_2x1": {
         "imagePath": "",
-        "showOverlay": true,
-        "expressiveColors": false
+        "showOverlay": true
     },
     "photo_pill_2x1": {
-        "imagePath": "",
-        "showOverlay": true,
-        "expressiveColors": false
+        "imagePath": ""
     },
     "photo_plain_1x1": {
         "widgetSize": 100,
@@ -572,11 +504,9 @@ const values = {
     },
     "photo_weather_2x1": {
         "imagePath": "",
-        "showOverlay": true,
-        "expressiveColors": false
+        "showOverlay": true
     },
     "quote": {
-        "expressiveColors": false,
         "quoteText": "",
         "fontSize": 16
     },
@@ -644,9 +574,7 @@ const values = {
         "showMinuteBubble": true,
         "showDots": true
     },
-    "screen_record_pill": {
-        "expressiveColors": false
-    },
+    "screen_record_pill": {},
     "session_grid": {
         "widgetSize": 100
     },
@@ -691,17 +619,12 @@ const values = {
         "useBlackBg": false,
         "enableGlassReflection": false
     },
-    "volume_mute_pill": {
-        "expressiveColors": false
-    },
+    "volume_mute_pill": {},
     "water_glass": {
         "widgetSize": 100
     },
     "water_reminder": {
-        "expressiveColors": false,
-        "dailyGoal": 8,
-        "intervalHours": 2,
-        "reminderText": "Time to hydrate! \ud83d\udca7"
+        "dailyGoal": 8
     },
     "wearos_arc_clock": {
         "widgetSize": 100,
@@ -714,7 +637,6 @@ const values = {
         "enableShadows": false
     },
     "wearos_clock": {
-        "useAlbumColors": true,
         "enableGlassReflection": true,
         "showDistroLogo": true,
         "showSunsetComplication": true,
@@ -732,16 +654,10 @@ const values = {
         "widgetSize": 100
     },
     "weather": {
-        "style": "default",
-        "backgroundShape": "Cookie9Sided",
-        "expressiveColors": false
+        "backgroundShape": "Cookie9Sided"
     },
-    "weather_card": {
-        "expressiveColors": true
-    },
-    "weather_circle": {
-        "expressiveColors": true
-    },
+    "weather_card": {},
+    "weather_circle": {},
     "weather_collage": {
         "widgetSize": 100
     },
@@ -752,15 +668,10 @@ const values = {
         "widgetSize": 100
     },
     "weather_expressive": {},
-    "weather_forecast": {
-        "expressiveColors": true
-    },
-    "weather_hourly": {
-        "expressiveColors": true
-    },
+    "weather_forecast": {},
+    "weather_hourly": {},
     "weather_icon": {
-        "backgroundShape": "Cookie9Sided",
-        "expressiveColors": true
+        "backgroundShape": "Cookie9Sided"
     },
     "weather_monolith": {
         "widgetSize": 100
@@ -778,9 +689,7 @@ const values = {
     "weather_pattern": {
         "widgetSize": 100
     },
-    "weather_pill": {
-        "expressiveColors": true
-    },
+    "weather_pill": {},
     "weather_ranges": {
         "widgetSize": 100
     },
@@ -793,9 +702,7 @@ const values = {
     "weather_strip": {
         "widgetSize": 100
     },
-    "weather_typography": {
-        "expressiveColors": true
-    },
+    "weather_typography": {},
     "wellbeing_bedtime": {
         "widgetSize": 100
     },
@@ -813,7 +720,5 @@ const values = {
         "widgetSize": 100
     },
     "widgetsScale": 1.0,
-    "wifi_pill": {
-        "expressiveColors": false
-    }
+    "wifi_pill": {}
 };

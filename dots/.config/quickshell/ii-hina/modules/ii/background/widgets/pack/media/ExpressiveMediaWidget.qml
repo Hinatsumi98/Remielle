@@ -226,9 +226,9 @@ AbstractBackgroundWidget {
                         Timer {
                             id: rotationTimer
                             running: (root.player?.isPlaying ?? false) && root.rotateAlbumArt && root.live
-                            interval: 16  // ~60fps
+                            interval: 33 // 30 times a second
                             repeat: true
-                            onTriggered: albumArtItem._rotationAngle = (albumArtItem._rotationAngle + 0.6) % 360  // 360° in 10s
+                            onTriggered: albumArtItem._rotationAngle = (albumArtItem._rotationAngle + 1.2) % 360  // 360° in 10s
                         }
 
                         Image {
@@ -353,7 +353,7 @@ AbstractBackgroundWidget {
                                 active: root.player?.canSeek ?? false
                                 sourceComponent: StyledSlider {
                                     configuration: StyledSlider.Configuration.Wavy
-                                    animateWave: (root.player?.isPlaying ?? false) && root.visible && (!root.hasActiveWindows || GlobalStates.mediaControlsOpen)
+                                    animateWave: (root.player?.isPlaying ?? false) && root.live
                                     highlightColor: root.colProgressHighlight
                                     trackColor: root.colProgressTrack
                                     handleColor: root.colProgressHighlight
@@ -379,7 +379,7 @@ AbstractBackgroundWidget {
                                 active: !!root.player && !sliderLoader.active
                                 sourceComponent: StyledProgressBar {
                                     wavy: root.player?.isPlaying
-                                    animateWave: (root.player?.isPlaying ?? false) && root.visible && (!root.hasActiveWindows || GlobalStates.mediaControlsOpen)
+                                    animateWave: (root.player?.isPlaying ?? false) && root.live
                                     highlightColor: root.colProgressHighlight
                                     trackColor: root.colProgressTrack
                                     value: PackBridge.trackProgressOf(root.player)

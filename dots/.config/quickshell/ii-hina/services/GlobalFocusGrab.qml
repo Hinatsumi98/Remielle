@@ -52,12 +52,10 @@ Singleton {
         }
     }
 
+    // Asks the window instead of looking through everything in it: the left sidebar has thousands of
+    // items, and the wait made Hyprland close it before it was drawn
     function hasActive(element) {
-        return element?.activeFocus || Array.from(
-            element?.children
-        ).some(
-            (child) => hasActive(child)
-        );
+        return element?.Window?.activeFocusItem?.activeFocus ?? false;
     }
 
     HyprlandFocusGrab {

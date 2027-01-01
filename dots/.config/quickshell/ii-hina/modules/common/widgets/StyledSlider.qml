@@ -156,7 +156,9 @@ Slider {
                         function onValueChanged() { wavyFill.requestPaint(); }
                         function onHighlightColorChanged() { wavyFill.requestPaint(); }
                     }
-                    FrameAnimation {
+                    Timer { // 30 times a second looks the same as 165, and doesn't redraw everything around it that often
+                        interval: 33
+                        repeat: true
                         running: root.animateWave && Appearance.motion > 0
                         onTriggered: {
                             wavyFill.requestPaint()

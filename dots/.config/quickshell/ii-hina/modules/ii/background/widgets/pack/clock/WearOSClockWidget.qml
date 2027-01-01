@@ -131,7 +131,7 @@ AbstractBackgroundWidget {
                     // Draw outer ticks & numbers (00 to 58)
                     if (root.cfgShowOuterNums) {
                         ctx.save();
-                        ctx.font = "bold " + Math.round(width * 0.034) + "px " + dialFamily;
+                        ctx.font = "bold " + Math.round(width * 0.034) + "px '" + dialFamily + "'";
                         ctx.fillStyle = root.activeSubtextColor;
                         ctx.textAlign = "center";
                         ctx.textBaseline = "middle";
@@ -162,7 +162,7 @@ AbstractBackgroundWidget {
                     // Draw inner numbers (05, 10, 20... 55)
                     if (root.cfgShowInnerNums) {
                         ctx.save();
-                        ctx.font = "bold " + Math.round(width * 0.052) + "px " + dialFamily;
+                        ctx.font = "bold " + Math.round(width * 0.052) + "px '" + dialFamily + "'";
                         ctx.fillStyle = root.activeTextColor;
                         ctx.textAlign = "center";
                         ctx.textBaseline = "middle";

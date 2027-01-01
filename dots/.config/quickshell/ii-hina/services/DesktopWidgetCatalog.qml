@@ -15,8 +15,6 @@ Singleton {
         { id: "calendar", icon: "calendar_month", name: Translation.tr("Calendar"), file: "CalendarWidget" },
         { id: "timer", icon: "timer", name: Translation.tr("Timer"), file: "TimerWidget" },
         { id: "countdown", icon: "event_upcoming", name: Translation.tr("Countdowns") },
-        { id: "wordclock", icon: "match_case", name: Translation.tr("Clock in words"), file: "WordClockWidget" },
-        { id: "ringclock", icon: "adjust", name: Translation.tr("Ring clock"), file: "RingClockWidget" },
         { id: "worldclock", icon: "public", name: Translation.tr("World clock"), file: "WorldClockWidget" },
         { id: "photo", icon: "image", name: Translation.tr("Picture"), file: "PhotoWidget" },
         { id: "text", icon: "title", name: Translation.tr("Your own text"), file: "TextWidget" },

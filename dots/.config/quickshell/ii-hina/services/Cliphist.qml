@@ -121,6 +121,7 @@ Singleton {
     FileView {
         id: pinsView
         path: `${root.pinDir}/pins.json`
+        printErrors: false // It isn't there until something is saved
         onLoaded: {
             if (root.pinsReady) return;
             try {

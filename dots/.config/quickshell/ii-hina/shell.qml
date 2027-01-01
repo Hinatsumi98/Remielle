@@ -6,6 +6,7 @@
 // Remove two slashes below and adjust the value to change the UI scale
 ////@ pragma Env QT_SCALE_FACTOR=1
 
+import qs.modules.ii.background.widgets.pack.lib
 import "modules/common"
 import "services"
 import "panelFamilies"
@@ -38,6 +39,7 @@ ShellRoot {
         ClosedWindows.load()
         DepthEffect.load()
         CalendarEvents.load()
+        PackConfig.load()
     }
 
 

@@ -100,6 +100,25 @@ Singleton {
         return root.place(id).lock;
     }
 
+    // ii-hina 1.5 had two of these clocks as its own widgets
+    property bool loaded: false // Only in the main shell
+    readonly property bool canAdopt: root.loaded && Config.ready
+    onCanAdoptChanged: if (root.canAdopt) root.adopt()
+    function load() {
+        root.loaded = true;
+    }
+    function adopt() {
+        for (const [old, id] of [["wordclock", "clock_word"], ["ringclock", "triple_ring_clock"]]) {
+            const entry = Config.options.background.widgets[old];
+            if (!entry.enable) continue;
+            if (!root.isOn(id)) {
+                root.turn(id, true);
+                root.save(id, { x: entry.x, y: entry.y, scale: entry.zoom / 100 });
+            }
+            entry.enable = false;
+        }
+    }
+
     // Used by the picture widgets when a picture is dropped on them
     function updateWidgetImagePath(id, path) {
         root.save(id, { image: String(path) });
