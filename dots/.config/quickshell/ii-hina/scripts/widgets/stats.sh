@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 # Prints "disk <total> <used>", "temperature <°C>" and "gpu <%> <°C>" for what's asked
+# The faster version from scripts/rust, if it's built and knows this graphics card
+tools="${XDG_DATA_HOME:-$HOME/.local/share}/ii-hina/bin/ii-hina-tools"
+[[ -x "$tools" ]] && "$tools" stats "$@" 2>/dev/null && exit
+
 for metric in "$@"; do
     case "$metric" in
     disk) echo "disk $(df -B1 --output=size,used "$HOME" | tail -1 | tr -s ' ' | sed 's/^ //')" ;;

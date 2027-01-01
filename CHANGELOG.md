@@ -2,6 +2,13 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.7.0
+
+- **Faster helper:** some scripts have a second version in Rust that gives the same results. Finding areas for a screenshot, finding a calm spot for a widget, reading text colors for the screen translator, saving Hyprland settings, the PC usage numbers and wallpaper thumbnails use it.
+- It's optional and built on your PC: the installer and the Updates tile do it when Rust is installed, which takes a minute or two and downloads a few libraries from crates.io. Without it, the scripts work as before.
+- This update can't build it by itself, because the old updater runs it. Do it once with `bash ~/.config/quickshell/ii-hina/scripts/rust/build.sh`. The health check tells you if it's missing.
+- **Thumbnails:** folders with spaces in their name work in the wallpaper selector, and the progress bar moves with the faster helper.
+
 ## 1.6.1
 
 A check of everything, on a real desktop.

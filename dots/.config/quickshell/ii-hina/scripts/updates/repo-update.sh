@@ -122,6 +122,14 @@ deploy() {
     return $failed
 }
 
+# The faster helper in scripts/rust, only when its source changed
+build_tools() {
+    local script
+    script="$(destination dots/.config/quickshell/ii-hina/scripts/rust/build.sh)"
+    [[ -f "$script" ]] && { echo; bash "$script"; }
+    return 0
+}
+
 version_at() { g show "$1:CHANGELOG.md" 2>/dev/null | sed -n 's/^## //p' | head -1; }
 
 # Changelog sections that $1 doesn't have yet, or the commit titles if nobody wrote any
@@ -161,6 +169,7 @@ undo() {
         return 1
     fi
     deploy "$after" || { printf '\nSome files could not be copied. Undo again to retry.\n'; return 1; }
+    build_tools
     rm -f "$UNDO_FILE" "$PENDING_FILE"
     printf '\nDone. The Updates tile will offer the newer version again.\n'
 }
@@ -197,6 +206,7 @@ update() {
     deploy "$old" || { printf '\nSome files could not be copied. Run the update again to retry.\n'; return 1; }
     rm -f "$PENDING_FILE"
     echo "$old $(g rev-parse HEAD)" > "$UNDO_FILE"
+    build_tools
 
     if ! g diff --quiet "$old" HEAD -- sdata; then
         printf '\nInstaller or dependency files changed. If something is missing, run:\n  cd %q && ./setup install-deps\n' "$REPO"

@@ -104,6 +104,10 @@ if command -v jq >/dev/null && [[ "$(jq -r '.background.depth.enable // false' "
     else add warn "The depth effect is on, but its download is missing" "" "Download it again in Settings > Background"; fi
 fi
 
+if bash "$shell_dir/scripts/rust/build.sh" --check 2>/dev/null; then add ok "Faster helper" "" ""
+elif command -v cargo >/dev/null; then add info "The faster helper isn't built" "Slower scripts do its work" "bash $shell_dir/scripts/rust/build.sh"
+else add info "The faster helper isn't built" "Slower scripts do its work. It needs Rust" "$(install_hint rust), then bash $shell_dir/scripts/rust/build.sh"; fi
+
 service() { # level, scope, unit, purpose
     systemctl "$2" cat "$3" >/dev/null 2>&1 || return
     if systemctl "$2" is-active --quiet "$3"; then add ok "$3" "" ""

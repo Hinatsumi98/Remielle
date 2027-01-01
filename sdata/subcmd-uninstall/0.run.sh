@@ -149,6 +149,7 @@ MENU_IDS=(
   "legacy_theme"
   "skwd_wall"
   "depth_effect"
+  "rust_tools"
   "user_data"
 )
 
@@ -166,6 +167,7 @@ MENU_LABELS=(
   "Legacy theme-switcher & KDE Material You leftovers"
   "Skwd-wall config, cache, state & user service"
   "Depth effect downloads (~/.local/state/ii-hina/depth)"
+  "Faster helper built with Rust (~/.local/share/ii-hina/bin)"
   "YOUR DATA: favorites, events, focus and screen time, pinned clips, API keys"
 )
 
@@ -186,7 +188,7 @@ if tui_can_use; then
     checklist_items+=("${MENU_IDS[$i]}" "${MENU_LABELS[$i]}" "$state")
   done
   if ! choices=$(tui_checklist "ii-hina Uninstaller" \
-    "Toggle components to remove, then confirm:" 24 92 14 \
+    "Toggle components to remove, then confirm:" 25 92 15 \
     "${checklist_items[@]}"); then
     printf "Cancelled. Nothing was removed.\n"
     exit 0
@@ -382,8 +384,14 @@ if [[ "${DO_REMOVE[depth_effect]:-0}" -eq 1 ]]; then
   remove_path "$HOME/.local/state/ii-hina/depth"
 fi
 
+if [[ "${DO_REMOVE[rust_tools]:-0}" -eq 1 ]]; then
+  printf "${STY_CYAN}[14] Faster helper...${STY_RST}\n"
+  remove_path "${XDG_DATA_HOME:-$HOME/.local/share}/ii-hina/bin"
+  remove_path "${XDG_CACHE_HOME:-$HOME/.cache}/ii-hina/rust"
+fi
+
 if [[ "${DO_REMOVE[user_data]:-0}" -eq 1 ]]; then
-  printf "${STY_CYAN}[14] Your ii-hina data...${STY_RST}\n"
+  printf "${STY_CYAN}[15] Your ii-hina data...${STY_RST}\n"
   remove_path "$HOME/.local/state/ii-hina"
 fi
 

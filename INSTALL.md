@@ -45,6 +45,14 @@ If something looks wrong, run the health check. It only reads, and tells you wha
 ./setup doctor
 ```
 
+## Optional: the faster helper
+
+Some scripts have a faster version written in Rust. If `cargo` is installed (`sudo pacman -S rust` on Arch), the installer and the Updates tile build it for you and put it in `~/.local/share/ii-hina/bin`. Without it, the normal scripts do the same work. To build it yourself:
+
+```bash
+bash ~/.config/quickshell/ii-hina/scripts/rust/build.sh
+```
+
 ## Updating
 
 Click the **Updates** tile in the right sidebar. It shows what's new before it installs anything, keeps the files you changed, and **Settings → Maintenance** can undo the last update.

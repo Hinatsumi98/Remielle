@@ -202,6 +202,11 @@ Tips:
   - Note that `qalc` is the needed executable. In Arch Linux [libqalculate](https://archlinux.org/packages/extra/x86_64/libqalculate) provides it, but in Fedora [qalculate](https://packages.fedoraproject.org/pkgs/libqalculate/qalculate/fedora-43.html#files) does and [libqalculate](https://packages.fedoraproject.org/pkgs/libqalculate/libqalculate/fedora-43.html#files) does not.
 
 
+## Optional, not installed
+- `rust`
+  - Builds the faster helper in `scripts/rust` during `./setup install-files` and updates. Without it, Python and shell scripts do the same work.
+
+
 # Actual packages
 ## illogical-impulse-quickshell-git
 - Pinned commit.

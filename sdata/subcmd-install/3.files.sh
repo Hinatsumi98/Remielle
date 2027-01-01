@@ -384,6 +384,15 @@ apply_ii_hina_matugen() {
 showfun apply_ii_hina_matugen
 v apply_ii_hina_matugen
 
+# Optional: faster versions of some scripts, built here when Rust is installed
+build_ii_hina_tools() {
+  local script="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/ii-hina/scripts/rust/build.sh"
+  [[ -f "$script" ]] || return 0
+  bash "$script"
+}
+showfun build_ii_hina_tools
+v build_ii_hina_tools
+
 if [[ ! "$OS_GROUP_ID" == "fedora" ]]; then
   showfun install_google_sans_flex
   v install_google_sans_flex

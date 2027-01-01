@@ -61,3 +61,7 @@ ii-p3drovfx uses some fonts and pictures that can't be shared freely, so ii-hina
 | Headphones, earbud and phone pictures | Drawn for ii-hina | GPL-3.0 |
 
 Forecasts come from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), only while a forecast widget is on.
+
+## Faster helper
+
+`scripts/rust/src/regions.rs` follows the selective search and graph segmentation code of [OpenCV](https://github.com/opencv/opencv_contrib)'s ximgproc module, by Maximilien Cuony (LTS2, EPFL), under the [3-clause BSD license](dots/.config/quickshell/ii-hina/scripts/rust/LICENSE-opencv). The libraries it's built with are listed in `scripts/rust/Cargo.toml` and come from [crates.io](https://crates.io).
