@@ -2,6 +2,10 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.5.1
+
+- New features now show up right after an update. If something from 1.4 or 1.5 is missing after this one, press `Ctrl + Super + R` once to restart the shell.
+
 ## 1.5.0
 
 More from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx) and [qscrow](https://github.com/ImmortalCrow/qscrow), credited in CREDITS.md.

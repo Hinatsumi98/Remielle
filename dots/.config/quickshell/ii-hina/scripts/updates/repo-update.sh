@@ -97,9 +97,18 @@ deploy() {
     done < <(g diff --name-status --no-renames -z "$old" HEAD -- dots)
 
     # The shell reloads on the first changed file, which fails if the rest isn't there yet. Reload it once more.
+    # It only does that when a file's content changes, so add an empty line and take it away again.
     if ! g diff --quiet "$old" HEAD -- dots/.config/quickshell; then
-        sleep 3
-        touch -c "$(destination dots/.config/quickshell/ii-hina/shell.qml)"
+        local shell copy
+        shell="$(destination dots/.config/quickshell/ii-hina/shell.qml)"
+        copy="$(mktemp)"
+        if [[ -f "$shell" ]] && cp -p "$shell" "$copy"; then
+            sleep 3
+            echo >> "$shell"
+            sleep 3
+            put "$copy" "$shell" || failed=1
+        fi
+        rm -f "$copy"
     fi
 
     if (( ${#kept[@]} )); then
