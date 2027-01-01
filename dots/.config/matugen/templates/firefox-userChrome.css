@@ -189,7 +189,7 @@ menu[_moz-menuactive="true"],
 toolbarbutton.subviewbutton:hover,
 .subviewbutton[selected="true"] {
   background-color: {{ colors.primary_container.default.hex }} !important;
-  color: var(--ii-hina-moonlight) !important;
+  color: {{ colors.on_primary_container.default.hex }} !important;
 }
 
 menuitem[disabled="true"],

@@ -89,9 +89,9 @@ inactive.highlight.color={{ colors.surface_tint.default.hex }}
 text.color={{ colors.on_background.default.hex }}
 window.text.color={{ colors.on_background.default.hex }}
 button.text.color={{ colors.on_background.default.hex }}
-disabled.text.color={{ colors.on_background.default.hex }}
+disabled.text.color={{ colors.outline.default.hex }}
 tooltip.text.color={{ colors.on_background.default.hex }}
-highlight.text.color={{ colors.on_background.default.hex }}
+highlight.text.color={{ colors.on_primary.default.hex }}
 link.color={{ colors.surface_tint.default.hex }}
 link.visited.color={{ colors.tertiary.default.hex }}
 progress.indicator.text.color={{ colors.on_background.default.hex }}
@@ -568,4 +568,4 @@ frame.element=window
 frame.bottom=10
 frame.top=10
 
-text.disabled.color={{ colors.background.default.hex }}
+text.disabled.color={{ colors.outline.default.hex }}

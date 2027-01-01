@@ -2,6 +2,8 @@
 # Updates ii-hina from its git repository. Never touches system packages.
 #   repo-update.sh check    Print how many commits the local clone is behind
 #   repo-update.sh update   Pull, then copy only the changed dotfiles into place
+#   repo-update.sh undo     Go back to the version before the last update
+#   repo-update.sh status   Print the version, and the one undo goes back to, as JSON
 # Exit codes: 3 = clone not found, anything else non-zero = failed
 set -uo pipefail
 
@@ -9,6 +11,7 @@ CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 STATE_DIR="$HOME/.local/state/ii-hina"
 PENDING_FILE="$STATE_DIR/update-pending" # Commit to deploy from if an update was interrupted
+UNDO_FILE="$STATE_DIR/update-undo" # "<commit before> <commit after>" of the last update
 export GIT_TERMINAL_PROMPT=0
 
 find_repo() {
@@ -104,6 +107,57 @@ deploy() {
     return $failed
 }
 
+version_at() { g show "$1:CHANGELOG.md" 2>/dev/null | sed -n 's/^## //p' | head -1; }
+
+# Changelog sections that $1 doesn't have yet, or the commit titles if nobody wrote any
+whats_new() {
+    local notes
+    notes="$(awk 'NR == FNR { if (/^## /) known[$0] = 1; next } /^## / { show = !($0 in known) } show' \
+        <(g show "$1:CHANGELOG.md" 2>/dev/null; echo) <(g show "$2:CHANGELOG.md" 2>/dev/null))"
+    if [[ -n "$notes" ]]; then
+        sed -e 's/^## /Version /' -e 's/^- /  • /' -e 's/\*\*//g' <<<"$notes"
+    else
+        g --no-pager log --no-decorate --format='  • %s' "$1..$2"
+    fi
+}
+
+undo() {
+    local before after head
+    read -r before after 2>/dev/null < <(cat "$UNDO_FILE" 2>/dev/null)
+    if [[ -z "${after:-}" ]] || ! g cat-file -e "$before^{commit}" 2>/dev/null || ! g cat-file -e "$after^{commit}" 2>/dev/null; then
+        echo "There's no update to undo."
+        return 1
+    fi
+    head="$(g rev-parse HEAD)"
+    if [[ "$head" != "$after" && "$head" != "$before" ]]; then
+        echo "The clone in $REPO has changed since the update, so it can't be undone here."
+        return 1
+    fi
+    printf 'This goes back to the version from %s:\n  %s\n\nYour settings stay. These changes are removed until you update again:\n\n' \
+        "$(g log -1 --format=%cd --date=format:'%d %b %Y' "$before")" "$(g log -1 --format=%s "$before")"
+    whats_new "$before" "$after"
+    if [[ -t 0 ]]; then
+        read -rp $'\nGo back? [y/N] '
+        [[ "$REPLY" =~ ^[Yy] ]] || { echo "Nothing was changed."; return 0; }
+    fi
+    # --keep refuses to touch files with uncommitted changes
+    if [[ "$head" == "$after" ]] && ! g reset --quiet --keep "$before"; then
+        printf '\nYour clone has its own changes, so nothing was undone.\n'
+        return 1
+    fi
+    deploy "$after" || { printf '\nSome files could not be copied. Undo again to retry.\n'; return 1; }
+    rm -f "$UNDO_FILE" "$PENDING_FILE"
+    printf '\nDone. The Updates tile will offer the newer version again.\n'
+}
+
+status() {
+    local before after
+    read -r before after 2>/dev/null < <(cat "$UNDO_FILE" 2>/dev/null)
+    jq -cn --arg version "$(version_at HEAD)" --arg commit "$(g rev-parse --short HEAD)" \
+        --arg undo "$([[ -n "${after:-}" ]] && g log -1 --format='%cd, %s' --date=format:'%d %b %Y' "$before" 2>/dev/null)" \
+        '{version: $version, commit: $commit, undo: $undo}'
+}
+
 update() {
     local old
     echo "Checking $REPO for updates..."
@@ -113,8 +167,8 @@ update() {
         echo "Already up to date."
         return 0
     fi
-    printf '\nNew changes:\n'
-    g --no-pager log --no-decorate --format='  %h %s' "$old..$UPSTREAM"
+    printf '\nWhat'"'"'s new:\n\n'
+    whats_new "$old" "$UPSTREAM"
     echo
 
     mkdir -p "$STATE_DIR" && echo "$old" > "$PENDING_FILE" || return 1
@@ -127,6 +181,7 @@ update() {
     g submodule update --init --recursive --quiet || return 1
     deploy "$old" || { printf '\nSome files could not be copied. Run the update again to retry.\n'; return 1; }
     rm -f "$PENDING_FILE"
+    echo "$old $(g rev-parse HEAD)" > "$UNDO_FILE"
 
     if ! g diff --quiet "$old" HEAD -- sdata; then
         printf '\nInstaller or dependency files changed. If something is missing, run:\n  cd %q && ./setup install-deps\n' "$REPO"
@@ -139,14 +194,15 @@ case "${1:-}" in
         fetch || exit 1
         g rev-list --count "$(base_commit)..$UPSTREAM"
         ;;
-    update)
-        update
+    status) status ;;
+    update|undo)
+        "$1"
         result=$?
         if [[ -t 0 ]]; then read -rp $'\nPress Enter to close. '; fi
         exit $result
         ;;
     *)
-        echo "Usage: $0 check|update" >&2
+        echo "Usage: $0 check|update|undo|status" >&2
         exit 2
         ;;
 esac

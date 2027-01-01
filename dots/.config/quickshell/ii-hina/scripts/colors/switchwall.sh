@@ -113,6 +113,12 @@ set_wallpaper_path() {
     fi
 }
 
+set_mode() {
+    if [ -f "$SHELL_CONFIG_FILE" ]; then
+        jq --arg mode "$1" '.appearance.palette.mode = $mode' "$SHELL_CONFIG_FILE" > "$SHELL_CONFIG_FILE.tmp" && mv "$SHELL_CONFIG_FILE.tmp" "$SHELL_CONFIG_FILE"
+    fi
+}
+
 set_thumbnail_path() {
     local path="$1"
     if [ -f "$SHELL_CONFIG_FILE" ]; then
@@ -129,6 +135,7 @@ switch() {
     fi
 
     pre_process
+    [[ -z "$mode_flag" ]] || set_mode "$mode_flag"
 
     [[ -n "$no_upscale_prompt" ]] || check_and_prompt_upscale "$imgpath" &
     kill_existing_mpvpaper
@@ -199,7 +206,7 @@ switch() {
     fi
     local matugen_apply="$XDG_CONFIG_HOME/matugen/apply-matugen.sh"
     if [[ -x "$matugen_apply" ]] && command -v matugen >/dev/null 2>&1; then
-        "$matugen_apply" "$palette_image" || \
+        "$matugen_apply" "$palette_image" ${mode_flag:+--mode "$mode_flag"} || \
             notify-send -a "Wallpaper switcher" "Matugen palette update failed" "Wallpaper changed; the last generated theme colors remain active." >/dev/null 2>&1 || true
     fi
 }
@@ -216,7 +223,7 @@ main() {
     while [[ $# -gt 0 ]]; do
         case "$1" in
             --mode)
-                mode_flag="$2"
+                [[ "$2" == dark || "$2" == light ]] && mode_flag="$2"
                 shift 2
                 ;;
             --type)

@@ -34,6 +34,16 @@ Singleton {
     signal thumbnailGeneratedFile(filePath: string)
 
     function load () {} // For forcing initialization
+
+    // Bundled wallpapers can change format in an update, so follow the one in use
+    Process {
+        running: Config.ready && Config.options.background.wallpaperPath !== ""
+        command: ["bash", "-c", '[ -e "$1" ] && exit; for file in "${1%.*}".{webp,png,jpg,avif}; do [ -e "$file" ] && printf %s "$file" && exit; done',
+            "bash", FileUtils.trimFileProtocol(Config.options.background.wallpaperPath)]
+        stdout: StdioCollector {
+            onStreamFinished: if (text.length > 0) Config.options.background.wallpaperPath = text
+        }
+    }
     
     function openFallbackPicker() {
         Quickshell.execDetached([Directories.wallpaperSwitchScriptPath]);

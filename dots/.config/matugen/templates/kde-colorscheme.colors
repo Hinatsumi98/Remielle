@@ -77,12 +77,12 @@ DecorationFocus={{ colors.primary.default.red }},{{ colors.primary.default.green
 DecorationHover={{ colors.tertiary.default.red }},{{ colors.tertiary.default.green }},{{ colors.tertiary.default.blue }}
 ForegroundActive={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
 ForegroundInactive={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
-ForegroundLink={{ colors.on_primary_fixed.default.red }},{{ colors.on_primary_fixed.default.green }},{{ colors.on_primary_fixed.default.blue }}
-ForegroundNegative={{ colors.on_error.default.red }},{{ colors.on_error.default.green }},{{ colors.on_error.default.blue }}
-ForegroundNeutral={{ colors.on_tertiary_fixed_variant.default.red }},{{ colors.on_tertiary_fixed_variant.default.green }},{{ colors.on_tertiary_fixed_variant.default.blue }}
+ForegroundLink={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
+ForegroundNegative={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
+ForegroundNeutral={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
 ForegroundNormal={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
-ForegroundPositive={{ colors.on_secondary.default.red }},{{ colors.on_secondary.default.green }},{{ colors.on_secondary.default.blue }}
-ForegroundVisited={{ colors.on_tertiary.default.red }},{{ colors.on_tertiary.default.green }},{{ colors.on_tertiary.default.blue }}
+ForegroundPositive={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
+ForegroundVisited={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
 [Colors:Tooltip]
 BackgroundAlternate={{ colors.surface_container_high.default.red }},{{ colors.surface_container_high.default.green }},{{ colors.surface_container_high.default.blue }}
 BackgroundNormal={{ colors.surface_container_low.default.red }},{{ colors.surface_container_low.default.green }},{{ colors.surface_container_low.default.blue }}

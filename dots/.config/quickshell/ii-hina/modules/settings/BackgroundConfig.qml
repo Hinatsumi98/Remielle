@@ -716,6 +716,36 @@ ContentPage {
     }
 
     ContentSection {
+        icon: "routine"
+        title: Translation.tr("Day and night")
+
+        ConfigSwitch {
+            buttonIcon: "check"
+            text: Translation.tr("Change wallpaper and colors by time of day")
+            checked: Config.options.background.dayNight.enable
+            onCheckedChanged: {
+                Config.options.background.dayNight.enable = checked;
+            }
+        }
+        ContentSubsection {
+            visible: Config.options.background.dayNight.enable
+            title: Translation.tr("Day")
+            DayNightHalf {
+                Layout.fillWidth: true
+                period: "day"
+            }
+        }
+        ContentSubsection {
+            visible: Config.options.background.dayNight.enable
+            title: Translation.tr("Night")
+            DayNightHalf {
+                Layout.fillWidth: true
+                period: "night"
+            }
+        }
+    }
+
+    ContentSection {
         icon: "slideshow"
         title: Translation.tr("Wallpaper rotation")
 

@@ -15,6 +15,7 @@ ContentPage {
     readonly property string scripts: FileUtils.trimFileProtocol(`${Directories.scriptPath}/maintenance`)
     property var checks: []
     property var storage: null
+    property var version: null
     property string backupMessage: ""
     property bool backupFailed: false
     property string confirmClear: ""
@@ -43,6 +44,21 @@ ContentPage {
     Component.onCompleted: {
         doctorProc.running = true;
         storageProc.running = true;
+        versionProc.running = true;
+    }
+
+    Process {
+        id: versionProc
+        command: ["bash", Updates.scriptPath, "status"]
+        stdout: StdioCollector {
+            onStreamFinished: root.version = text ? root.parse(text, null) : null
+        }
+    }
+
+    Process {
+        id: undoProc
+        command: ["kitty", "--title", "ii-hina update", "bash", Updates.scriptPath, "undo"]
+        onExited: versionProc.running = true
     }
 
     Process {
@@ -129,6 +145,38 @@ ContentPage {
             visible: root.backupMessage.length > 0
             materialIcon: root.backupFailed ? "error" : "check_circle"
             text: root.backupMessage
+        }
+    }
+
+    ContentSection {
+        icon: "history"
+        title: Translation.tr("Version")
+
+        StyledText {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            color: Appearance.colors.colOnLayer1
+            text: {
+                if (!root.version) return Translation.tr("The ii-hina folder wasn't found");
+                const current = Translation.tr("ii-hina %1 (%2)").arg(root.version.version || "?").arg(root.version.commit);
+                return root.version.undo ? `${current}\n${Translation.tr("Before the last update: %1").arg(root.version.undo)}` : current;
+            }
+        }
+        ConfigRow {
+            uniform: true
+            RippleButtonWithIcon {
+                Layout.fillWidth: true
+                materialIcon: "undo"
+                mainText: Translation.tr("Undo the last update")
+                enabled: (root.version?.undo ?? "") !== "" && !undoProc.running
+                onClicked: undoProc.running = true
+            }
+            RippleButtonWithIcon {
+                Layout.fillWidth: true
+                materialIcon: "new_releases"
+                mainText: Translation.tr("What's new")
+                onClicked: Qt.openUrlExternally("https://github.com/Hinatsumi98/ii-hina/blob/main/CHANGELOG.md")
+            }
         }
     }
 

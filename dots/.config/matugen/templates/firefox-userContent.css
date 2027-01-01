@@ -64,7 +64,7 @@
   button.primary,
   [is="moz-button"][variant="primary"] {
     background-color: {{ colors.primary_container.default.hex }} !important;
-    color: {{ colors.surface_tint.default.hex }} !important;
+    color: {{ colors.on_primary_container.default.hex }} !important;
     border-color: rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.38) !important;
   }
 }

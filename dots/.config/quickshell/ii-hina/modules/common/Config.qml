@@ -136,11 +136,13 @@ Singleton {
 
             property JsonObject scenes: JsonObject {
                 property bool showInSidebar: true
+                property bool autoGaming: false
+                property list<string> games: [] // Extra window classes that count as games
                 // "keep", "" and 0 leave a setting alone
                 property list<var> items: [
-                    { "id": "gaming", "notifications": "silent", "nightLight": "off", "power": "performance", "glass": 0, "wallpaper": "", "scheduled": false, "from": "20:00", "to": "22:00" },
-                    { "id": "study", "notifications": "silent", "nightLight": "keep", "power": "balanced", "glass": 0, "wallpaper": "", "scheduled": false, "from": "16:00", "to": "18:00" },
-                    { "id": "night", "notifications": "silent", "nightLight": "on", "power": "power-saver", "glass": 0, "wallpaper": "", "scheduled": false, "from": "22:00", "to": "07:00" }
+                    { "id": "gaming", "notifications": "silent", "nightLight": "off", "power": "performance", "glass": 0, "wallpaper": "", "mode": "keep", "scheduled": false, "from": "20:00", "to": "22:00" },
+                    { "id": "study", "notifications": "silent", "nightLight": "keep", "power": "balanced", "glass": 0, "wallpaper": "", "mode": "keep", "scheduled": false, "from": "16:00", "to": "18:00" },
+                    { "id": "night", "notifications": "silent", "nightLight": "on", "power": "power-saver", "glass": 0, "wallpaper": "", "mode": "keep", "scheduled": false, "from": "22:00", "to": "07:00" }
                 ]
             }
 
@@ -215,6 +217,15 @@ Singleton {
                 property string wallpaperPath: ""
                 property string thumbnailPath: ""
                 property bool hideWhenFullscreen: true
+                property JsonObject dayNight: JsonObject {
+                    property bool enable: false
+                    property string dayFrom: "07:00"
+                    property string nightFrom: "19:00"
+                    property string dayWallpaper: "" // Empty = don't change
+                    property string nightWallpaper: ""
+                    property string dayMode: "light" // "keep", "light" or "dark"
+                    property string nightMode: "dark"
+                }
                 property JsonObject rotation: JsonObject {
                     property bool enable: false
                     property string source: "folder" // "folder" or "favorites"

@@ -77,7 +77,7 @@
   "term5": "{{ colors.tertiary.default.hex }}",
   "term6": "{{ colors.secondary.default.hex }}",
   "term7": "{{ colors.on_background.default.hex }}",
-  "term8": "{{ colors.surface_variant.default.hex }}",
+  "term8": "{{ colors.outline.default.hex }}",
   "term9": "{{ colors.error.default.hex }}",
   "term10": "{{ colors.secondary.default.hex }}",
   "term11": "{{ colors.tertiary.default.hex }}",

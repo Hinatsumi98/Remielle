@@ -47,6 +47,7 @@ Singleton {
         if (key === "power") return ["power-saver", "balanced", "performance"].includes(scene.power) ? scene.power : undefined;
         if (key === "glass") return scene.glass > 0 ? scene.glass : undefined;
         if (key === "wallpaper") return scene.wallpaper ? scene.wallpaper : undefined;
+        if (key === "mode") return ["dark", "light"].includes(scene.mode) ? scene.mode : undefined;
     }
 
     function current(key) {
@@ -55,7 +56,8 @@ Singleton {
         if (key === "power") return PowerProfiles.profile === PowerProfile.PowerSaver ? "power-saver"
             : PowerProfiles.profile === PowerProfile.Performance ? "performance" : "balanced";
         if (key === "glass") return Config.options.appearance.transparency.glassOpacity;
-        if (key === "wallpaper") return FileUtils.trimFileProtocol(Config.options.background.wallpaperPath);
+        if (key === "wallpaper") return FileUtils.trimFileProtocol(lookTimer.wallpaper || Config.options.background.wallpaperPath);
+        if (key === "mode") return lookTimer.mode || Config.options.appearance.palette.mode;
     }
 
     function set(key, value) {
@@ -67,8 +69,44 @@ Singleton {
             PowerProfiles.profile = value === "power-saver" ? PowerProfile.PowerSaver
                 : value === "performance" ? PowerProfile.Performance : PowerProfile.Balanced;
         } else if (key === "glass") Config.options.appearance.transparency.glassOpacity = value;
-        else if (key === "wallpaper" && value !== "")
-            Quickshell.execDetached(["bash", Directories.wallpaperSwitchScriptPath, "--no-upscale-prompt", "--image", value]);
+        else if ((key === "wallpaper" || key === "mode") && value !== "") {
+            lookTimer[key] = value;
+            lookTimer.restart();
+        }
+    }
+
+    Timer { // Wallpaper and mode together, and after the shell has saved its own settings to the same file
+        id: lookTimer
+        property string wallpaper: ""
+        property string mode: ""
+        interval: 400
+        onTriggered: {
+            const image = lookTimer.wallpaper || FileUtils.trimFileProtocol(Config.options.background.wallpaperPath);
+            if (image) Quickshell.execDetached(["bash", Directories.wallpaperSwitchScriptPath, "--no-upscale-prompt",
+                ...(lookTimer.mode ? ["--mode", lookTimer.mode] : []), "--image", image]);
+            lookTimer.wallpaper = "";
+            lookTimer.mode = "";
+        }
+    }
+
+    function readBefore() {
+        try {
+            return JSON.parse(Persistent.states.scenes.before || "{}");
+        } catch (error) {
+            console.log("[Scenes] Could not read the earlier settings: " + error);
+            return {};
+        }
+    }
+
+    // Change settings now, or once the active scene no longer holds them
+    function setBase(values) {
+        const before = root.readBefore();
+        for (const key in values) {
+            if (values[key] === undefined) continue;
+            if (key in before) before[key] = values[key];
+            else root.set(key, values[key]);
+        }
+        Persistent.states.scenes.before = JSON.stringify(before);
     }
 
     // An empty id turns the active scene off
@@ -77,13 +115,8 @@ Singleton {
         const states = Persistent.states.scenes;
         const old = root.item(states.active);
         const scene = id === "" ? null : root.item(id);
-        let before = {};
-        try {
-            before = JSON.parse(states.before || "{}");
-        } catch (error) {
-            console.log("[Scenes] Could not read the earlier settings: " + error);
-        }
-        for (const key of ["silent", "nightLight", "power", "glass", "wallpaper"]) {
+        const before = root.readBefore();
+        for (const key of ["silent", "nightLight", "power", "glass", "wallpaper", "mode"]) {
             const value = root.wanted(scene, key);
             if (value !== undefined) {
                 if (!(key in before)) before[key] = root.current(key);
@@ -100,6 +133,36 @@ Singleton {
 
     function toggle(id) {
         root.activate(root.active === id ? "" : id);
+    }
+
+    // ---- Games ----
+
+    readonly property bool gameOpen: root.usable && Config.options.scenes.autoGaming && HyprlandData.windowList.some(window => root.isGame(window))
+
+    function isGame(window) {
+        const name = String(window.initialClass || window.class || "").toLowerCase();
+        if (!name) return false;
+        return /^(steam_app_|gamescope$|minecraft|.*\.exe$|osu!?$|hl2_linux|cs2$|dota2$|factorio|stardewvalley|terraria|org\.vinegarhq\.sober)/.test(name)
+            || Config.options.scenes.games.some(game => game.trim() !== "" && name === game.trim().toLowerCase());
+    }
+
+    onGameOpenChanged: gameTimer.restart()
+    Timer { // Games often close and reopen their window while starting
+        id: gameTimer
+        interval: 4000
+        onTriggered: {
+            if (!root.usable) return;
+            const states = Persistent.states.scenes;
+            if (root.gameOpen && !states.game) {
+                states.game = true;
+                states.beforeGame = root.active;
+                if (root.active !== "gaming") root.activate("gaming");
+            } else if (!root.gameOpen && states.game) {
+                states.game = false;
+                // Unless it was changed by hand while playing
+                if (root.active === "gaming" && states.beforeGame !== "gaming") root.activate(states.beforeGame);
+            }
+        }
     }
 
     // ---- Schedule ----
@@ -134,6 +197,7 @@ Singleton {
         if (!root.usable) return;
         if (root.wanted(root.item(root.active), "silent")) Notifications.silent = true; // Forgotten on restart
         root.checkSchedule();
+        gameTimer.restart(); // The game may have closed while the shell was off
     }
     onItemsChanged: Qt.callLater(root.checkSchedule)
     Connections {

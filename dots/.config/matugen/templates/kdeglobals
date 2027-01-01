@@ -84,11 +84,11 @@ DecorationHover={{ colors.secondary.default.red }},{{ colors.secondary.default.g
 ForegroundActive={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
 ForegroundInactive={{ colors.inverse_primary.default.red }},{{ colors.inverse_primary.default.green }},{{ colors.inverse_primary.default.blue }}
 ForegroundLink={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
-ForegroundNegative={{ colors.error_container.default.red }},{{ colors.error_container.default.green }},{{ colors.error_container.default.blue }}
-ForegroundNeutral={{ colors.on_tertiary_fixed_variant.default.red }},{{ colors.on_tertiary_fixed_variant.default.green }},{{ colors.on_tertiary_fixed_variant.default.blue }}
+ForegroundNegative={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
+ForegroundNeutral={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
 ForegroundNormal={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
-ForegroundPositive={{ colors.on_secondary.default.red }},{{ colors.on_secondary.default.green }},{{ colors.on_secondary.default.blue }}
-ForegroundVisited={{ colors.on_tertiary_fixed_variant.default.red }},{{ colors.on_tertiary_fixed_variant.default.green }},{{ colors.on_tertiary_fixed_variant.default.blue }}
+ForegroundPositive={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
+ForegroundVisited={{ colors.on_primary.default.red }},{{ colors.on_primary.default.green }},{{ colors.on_primary.default.blue }}
 
 [Colors:Tooltip]
 BackgroundAlternate={{ colors.surface_container_high.default.red }},{{ colors.surface_container_high.default.green }},{{ colors.surface_container_high.default.blue }}

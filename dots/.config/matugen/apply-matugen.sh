@@ -61,6 +61,7 @@ matugen image "$IMAGE" \
 
 if [[ "$MODE" == light ]]; then
     sed -i 's/^Theme=breeze-dark$/Theme=breeze/' "$GENERATED_DIR/kdeglobals"
+    sed -i 's/"style": *"dark"/"style":"light"/' "$GENERATED_DIR/nighttab.json"
 fi
 
 copy_generated() {

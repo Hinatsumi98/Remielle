@@ -7,7 +7,7 @@ Color={{ colors.surface_container.default.red }},{{ colors.surface_container.def
 [Color0]
 Color={{ colors.background.default.red }},{{ colors.background.default.green }},{{ colors.background.default.blue }}
 [Color0Intense]
-Color={{ colors.surface_variant.default.red }},{{ colors.surface_variant.default.green }},{{ colors.surface_variant.default.blue }}
+Color={{ colors.outline.default.red }},{{ colors.outline.default.green }},{{ colors.outline.default.blue }}
 [Color1]
 Color={{ colors.error.default.red }},{{ colors.error.default.green }},{{ colors.error.default.blue }}
 [Color1Intense]

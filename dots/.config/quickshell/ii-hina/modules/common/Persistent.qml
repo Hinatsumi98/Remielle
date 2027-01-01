@@ -145,12 +145,15 @@ Singleton {
 
             property JsonObject wallpaper: JsonObject {
                 property real lastRotation: 0 // ms since epoch
+                property string period: "" // "day" or "night", the last one DayNight applied
             }
 
             property JsonObject scenes: JsonObject {
                 property string active: ""
                 property string before: "" // JSON of what the active scene changed
                 property string scheduled: ""
+                property bool game: false // A game turned Gaming on
+                property string beforeGame: ""
             }
 
             property JsonObject timer: JsonObject {

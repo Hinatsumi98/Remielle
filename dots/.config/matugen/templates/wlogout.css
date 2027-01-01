@@ -23,7 +23,7 @@ button:focus,
 button:active,
 button:hover {
 	background-color: rgba({{ colors.primary_container.default.red }}, {{ colors.primary_container.default.green }}, {{ colors.primary_container.default.blue }}, 0.82);
-	color: {{ colors.surface_tint.default.hex }};
+	color: {{ colors.on_primary_container.default.hex }};
 	border: 1px solid rgba({{ colors.surface_tint.default.red }}, {{ colors.surface_tint.default.green }}, {{ colors.surface_tint.default.blue }}, 0.75);
 	border-radius: 3.5rem;
 }

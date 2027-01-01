@@ -28,6 +28,26 @@ ContentPage {
                 Config.options.scenes.showInSidebar = checked;
             }
         }
+        ConfigSwitch {
+            buttonIcon: "sports_esports"
+            text: Translation.tr("Turn on Gaming when a game starts")
+            checked: Config.options.scenes.autoGaming
+            onCheckedChanged: {
+                Config.options.scenes.autoGaming = checked;
+            }
+            StyledToolTip {
+                text: Translation.tr("Steam, Proton and Wine games are recognized, and turning it off again is automatic")
+            }
+        }
+        MaterialTextArea {
+            Layout.fillWidth: true
+            visible: Config.options.scenes.autoGaming
+            placeholderText: Translation.tr("Other games, by window class, separated by commas")
+            text: Config.options.scenes.games.join(", ")
+            onEditingFinished: {
+                Config.options.scenes.games = text.split(",").map(name => name.trim()).filter(Boolean);
+            }
+        }
     }
 
     Repeater {
@@ -93,30 +113,23 @@ ContentPage {
                 }
             }
             ContentSubsection {
+                title: Translation.tr("Colors")
+                ConfigSelectionArray {
+                    currentValue: section.scene.mode ?? "keep"
+                    onSelected: newValue => section.set({ mode: newValue })
+                    options: [
+                        { displayName: Translation.tr("Don't change"), icon: "remove", value: "keep" },
+                        { displayName: Translation.tr("Dark"), icon: "dark_mode", value: "dark" },
+                        { displayName: Translation.tr("Light"), icon: "light_mode", value: "light" }
+                    ]
+                }
+            }
+            ContentSubsection {
                 title: Translation.tr("Wallpaper")
-                RowLayout {
+                WallpaperField {
                     Layout.fillWidth: true
-                    StyledText {
-                        Layout.fillWidth: true
-                        elide: Text.ElideMiddle
-                        color: Appearance.colors.colSubtext
-                        text: section.scene.wallpaper ? FileUtils.fileNameForPath(section.scene.wallpaper) : Translation.tr("Don't change")
-                    }
-                    RippleButtonWithIcon {
-                        visible: (section.scene.wallpaper ?? "") !== ""
-                        materialIcon: "close"
-                        mainText: Translation.tr("Don't change")
-                        onClicked: section.set({ wallpaper: "" })
-                    }
-                    RippleButtonWithIcon {
-                        materialIcon: "wallpaper"
-                        mainText: Translation.tr("Use current")
-                        onClicked: section.set({ wallpaper: FileUtils.trimFileProtocol(Config.options.background.wallpaperPath) })
-                    }
-                    FilePickButton {
-                        filter: "*.png *.jpg *.jpeg *.webp *.avif *.bmp"
-                        onPicked: path => section.set({ wallpaper: path })
-                    }
+                    path: section.scene.wallpaper ?? ""
+                    onChosen: path => section.set({ wallpaper: path })
                 }
             }
             ContentSubsection {
