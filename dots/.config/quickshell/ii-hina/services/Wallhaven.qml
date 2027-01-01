@@ -20,7 +20,7 @@ Singleton {
 
     readonly property string providerName: "Wallhaven"
     readonly property string apiUrl: "https://wallhaven.cc/api/v1/search"
-    readonly property string userAgent: "ii-hina/1.0 (+https://github.com/Hinatsumi98/ii-hina)"
+    readonly property string userAgent: "desktop-shell/1.0"
     readonly property string failMessage: Translation.tr("Couldn't load Wallhaven.\n\nCheck your connection and try again.")
 
     readonly property var ratioOptions: [

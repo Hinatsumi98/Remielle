@@ -2,6 +2,10 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.7.2
+
+- **Privacy:** requests to Danbooru, Wallhaven, Konachan and the lyrics sites no longer include the name and address of this project. They use a general name instead, so those sites can't tell which desktop you use from it.
+
 ## 1.7.1
 
 - **Security:** a link, album art address or picture name with an apostrophe in it could run a command on your PC. It could come from a copied link shown in the clipboard search, from the music a website plays, or from a wallpaper's file name. They're no longer read as commands. Please update.

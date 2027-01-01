@@ -158,7 +158,7 @@ def parse_lyricsfile(text):
 
 def lrclib(track):
     title, artist, _ = track
-    found = request("https://lrclib.net/api/search", {"track_name": title, "artist_name": artist}, {"User-Agent": "ii-hina"})
+    found = request("https://lrclib.net/api/search", {"track_name": title, "artist_name": artist}, {"User-Agent": "desktop-shell/1.0"})
     for item in found:
         score = match_score(track, item.get("trackName") or "", item.get("artistName") or "", item.get("duration") or 0)
         if score <= 0 or not item.get("syncedLyrics"):

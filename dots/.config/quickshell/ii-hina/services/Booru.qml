@@ -52,7 +52,7 @@ Singleton {
     property int tagSuggestionSerial: 0
 
     // Browser-like User-Agents get challenged by Danbooru's Cloudflare; use a descriptive one.
-    readonly property string userAgent: "ii-hina/1.0 (+https://github.com/Hinatsumi98/ii-hina)"
+    readonly property string userAgent: "desktop-shell/1.0"
     readonly property string failMessage: Translation.tr("Couldn't load Danbooru.\n\nCheck your connection and try again.")
 
     property string booruExtraTagsPath: FileUtils.trimFileProtocol(`${Directories.home}/.local/state/ii-hina/booru-extra-tags`)

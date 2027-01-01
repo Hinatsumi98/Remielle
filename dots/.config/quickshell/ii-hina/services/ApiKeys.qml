@@ -18,7 +18,7 @@ import QtQuick
 Singleton {
     id: root
 
-    readonly property string userAgent: "ii-hina/1.0 (+https://github.com/Hinatsumi98/ii-hina)"
+    readonly property string userAgent: "desktop-shell/1.0"
     readonly property string danbooruApiUrl: "https://danbooru.donmai.us"
 
     property string danbooruLogin: ""
