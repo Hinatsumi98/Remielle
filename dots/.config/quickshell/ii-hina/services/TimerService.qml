@@ -32,6 +32,8 @@ Singleton {
     property var stopwatchLaps: Persistent.states.timer.stopwatch.laps
 
     // General
+    function load() {} // A running timer has to end even if nobody opens the sidebar
+
     Component.onCompleted: {
         if (!stopwatchRunning)
             stopwatchReset();
@@ -99,6 +101,63 @@ Singleton {
         Persistent.states.timer.pomodoro.start = getCurrentTimeInSeconds();
         Persistent.states.timer.pomodoro.cycle = 0;
         refreshPomodoro();
+    }
+
+    // Countdown
+    signal countdownFinished
+    readonly property var countdown: Persistent.states.timer.countdown
+    readonly property bool countdownRunning: root.countdown.running
+    readonly property int countdownLength: root.countdown.length
+    property int countdownLeft: root.countdown.running ? 1 : root.countdown.left // Seconds, 0 = not started
+
+    function refreshCountdown() {
+        root.countdownLeft = Math.max(0, Math.ceil((root.countdown.end - Date.now()) / 1000));
+        if (root.countdownLeft > 0) return;
+        root.countdown.running = false;
+        root.countdown.left = 0;
+        Quickshell.execDetached(["notify-send", "-a", "Shell", "-u", "critical", "-i", "alarm-symbolic", Translation.tr("Time's up!"),
+            Translation.tr("Your %1 timer is done").arg(FocusStats.duration(Math.round(root.countdown.length / 60)))]);
+        Audio.playSystemSound("alarm-clock-elapsed");
+        root.countdownFinished();
+    }
+
+    function addCountdown(seconds) {
+        if (root.countdownRunning) {
+            root.countdown.end += seconds * 1000;
+            root.refreshCountdown();
+        } else if (root.countdownLeft > 0) {
+            root.countdown.left += seconds;
+            root.countdownLeft = root.countdown.left;
+        }
+        root.countdown.length = Math.min(86400, root.countdown.length + seconds);
+    }
+
+    function toggleCountdown() {
+        if (root.countdownRunning) {
+            root.countdown.left = root.countdownLeft;
+            root.countdown.running = false;
+            return;
+        }
+        const left = root.countdownLeft || root.countdown.length;
+        if (left <= 0) return;
+        root.countdown.end = Date.now() + left * 1000;
+        root.countdown.running = true;
+        root.refreshCountdown();
+    }
+
+    // Once to stop it, again to empty it
+    function resetCountdown() {
+        if (root.countdownLeft === 0) root.countdown.length = 0;
+        root.countdown.running = false;
+        root.countdown.left = 0;
+        root.countdownLeft = 0;
+    }
+
+    Timer {
+        interval: 250
+        running: root.countdownRunning
+        repeat: true
+        onTriggered: root.refreshCountdown()
     }
 
     // Stopwatch

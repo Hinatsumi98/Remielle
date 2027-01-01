@@ -1,0 +1,51 @@
+{
+  "runtime": {
+    "package": "onnxruntime",
+    "approxBytes": 70000000
+  },
+  "models": [
+    {
+      "id": "anime",
+      "license": "Apache-2.0",
+      "kind": "salient",
+      "file": "isnet-anime.onnx",
+      "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-anime.onnx",
+      "bytes": 176069933,
+      "sha256": "f15622d853e8260172812b657053460e20806f04b9e05147d49af7bed31a6e99",
+      "input": 1024,
+      "mean": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "std": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "output": "raw",
+      "letterbox": true
+    },
+    {
+      "id": "general-light",
+      "license": "Apache-2.0",
+      "kind": "salient",
+      "file": "isnet-general-use.onnx",
+      "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx",
+      "bytes": 178648008,
+      "sha256": "60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a",
+      "input": 1024,
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "output": "minmax"
+    }
+  ]
+}

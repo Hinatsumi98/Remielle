@@ -630,6 +630,29 @@ ContentPage {
     }
 
     ContentSection {
+        icon: "album"
+        title: Translation.tr("Record player")
+
+        ConfigSwitch {
+            buttonIcon: "check"
+            text: Translation.tr("Show a spinning record while there's music")
+            checked: Config.options.background.widgets.record.enable
+            onCheckedChanged: {
+                Config.options.background.widgets.record.enable = checked;
+            }
+        }
+    }
+
+    ContentSection {
+        icon: "layers"
+        title: Translation.tr("Depth effect")
+
+        DepthSettings {
+            Layout.fillWidth: true
+        }
+    }
+
+    ContentSection {
         icon: "event_upcoming"
         title: Translation.tr("Countdowns")
 

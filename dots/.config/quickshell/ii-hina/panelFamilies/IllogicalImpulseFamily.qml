@@ -8,6 +8,7 @@ import qs.modules.ii.bar
 import qs.modules.ii.cheatsheet
 import qs.modules.ii.screenshots
 import qs.modules.ii.dock
+import qs.modules.ii.draw
 import qs.modules.ii.lock
 import qs.modules.ii.mediaControls
 import qs.modules.ii.notificationPopup
@@ -25,6 +26,7 @@ import qs.modules.ii.sidebarRight
 import qs.modules.ii.overlay
 import qs.modules.ii.verticalBar
 import qs.modules.ii.wallpaperSelector
+import qs.modules.ii.windowSwitcher
 
 Scope {
     PanelLoader { extraCondition: !Config.options.bar.vertical; component: Bar {} }
@@ -46,8 +48,10 @@ Scope {
     PanelLoader { component: ScreenTranslator {} }
     PanelLoader { component: SessionScreen {} }
     PanelLoader { component: Shelf {} }
+    PanelLoader { component: ScreenDraw {} }
     PanelLoader { component: SidebarLeft {} }
     PanelLoader { component: SidebarRight {} }
     PanelLoader { extraCondition: Config.options.bar.vertical; component: VerticalBar {} }
     PanelLoader { component: WallpaperSelector {} }
+    PanelLoader { component: WindowSwitcher {} }
 }

@@ -45,6 +45,12 @@ MouseArea {
             warningThreshold: Config.options.bar.resources.cpuWarningThreshold
         }
 
+        Loader {
+            Layout.leftMargin: active ? 4 : 0
+            active: Config.options.bar.resources.showNetwork
+            visible: active
+            sourceComponent: NetworkSpeedIndicator {}
+        }
     }
 
     ResourcesPopup {

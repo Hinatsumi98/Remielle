@@ -26,7 +26,7 @@ Singleton {
     readonly property string ownPath: FileUtils.trimFileProtocol(`${Directories.home}/.local/state/ii-hina/events`)
     property var ownEvents: [] // Added in the sidebar: { uid, title, start, allDay, repeat }
     property bool ownReady: false
-    readonly property var events: [].concat(...[...root.sources, root.ownCalendar].map(source => root.results[source]?.events ?? []))
+    readonly property var events: [].concat(...[...root.sources, root.ownCalendar].map(source => root.results[source]?.events ?? []), Holidays.events)
         .sort((a, b) => a.start - b.start)
     readonly property var byDay: {
         const days = {};
@@ -48,6 +48,7 @@ Singleton {
 
     function load() {
         root.reminders = true;
+        Holidays.active = true;
         root.active = true;
     }
 

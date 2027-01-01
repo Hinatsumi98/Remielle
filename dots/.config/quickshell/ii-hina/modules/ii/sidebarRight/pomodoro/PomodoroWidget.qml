@@ -8,9 +8,10 @@ import QtQuick.Layouts
 Item {
     id: root
     property var tabButtonList: [
-        {"name": Translation.tr("Pomodoro"), "icon": "search_activity"},
-        {"name": Translation.tr("Stopwatch"), "icon": "timer"},
-        {"name": Translation.tr("Stats"), "icon": "bar_chart"}
+        {"name": Translation.tr("Pomodoro")},
+        {"name": Translation.tr("Timer")},
+        {"name": Translation.tr("Stopwatch")},
+        {"name": Translation.tr("Stats")}
     ]
 
     // These are keybinds for stopwatch and pomodoro
@@ -26,6 +27,8 @@ Item {
             if (tabBar.currentIndex === 0) {
                 TimerService.togglePomodoro()
             } else if (tabBar.currentIndex === 1) {
+                TimerService.toggleCountdown()
+            } else if (tabBar.currentIndex === 2) {
                 TimerService.toggleStopwatch()
             }
             event.accepted = true
@@ -33,6 +36,8 @@ Item {
             if (tabBar.currentIndex === 0) {
                 TimerService.resetPomodoro()
             } else if (tabBar.currentIndex === 1) {
+                TimerService.resetCountdown()
+            } else if (tabBar.currentIndex === 2) {
                 TimerService.stopwatchReset()
             }
             event.accepted = true
@@ -54,7 +59,6 @@ Item {
                 model: root.tabButtonList
                 delegate: SecondaryTabButton {
                     buttonText: modelData.name
-                    buttonIcon: modelData.icon
                 }
             }
         }
@@ -70,6 +74,7 @@ Item {
 
             // Tabs
             PomodoroTimer {}
+            CountdownTimer {}
             Stopwatch {}
             FocusStatsView {}
         }

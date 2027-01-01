@@ -134,6 +134,15 @@ Singleton {
                 property list<var> items: [] // { name, date: "yyyy-mm-dd", yearly }
             }
 
+            property JsonObject wellbeing: JsonObject {
+                property bool breaks: false
+                property int breakEvery: 50 // Minutes
+                property bool water: false
+                property int waterEvery: 60
+                property bool bedtime: false
+                property string bedtimeAt: "23:30"
+            }
+
             property JsonObject screenFilter: JsonObject {
                 property string last: "reading"
             }
@@ -213,6 +222,12 @@ Singleton {
                         property real x: 400
                         property real y: 440
                     }
+                    property JsonObject record: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 60
+                        property real y: 60
+                    }
                     property JsonObject companion: JsonObject {
                         property bool enable: false
                         property string placementStrategy: "free"
@@ -232,6 +247,10 @@ Singleton {
                 property string wallpaperPath: ""
                 property string thumbnailPath: ""
                 property bool hideWhenFullscreen: true
+                property JsonObject depth: JsonObject {
+                    property bool enable: false
+                    property string model: "anime" // "anime" or "general-light"
+                }
                 property JsonObject ambience: JsonObject {
                     property bool enable: false
                     property string style: "sakura" // "sakura", "leaves", "snow", "bubbles", "fireflies"
@@ -285,6 +304,7 @@ Singleton {
                 property JsonObject resources: JsonObject {
                     property bool alwaysShowSwap: true
                     property bool alwaysShowCpu: true
+                    property bool showNetwork: false
                     property int memoryWarningThreshold: 95
                     property int swapWarningThreshold: 85
                     property int cpuWarningThreshold: 90
@@ -335,6 +355,7 @@ Singleton {
             property JsonObject calendar: JsonObject {
                 property list<string> sources: [] // .ics files or links
                 property int reminder: 10 // Minutes before an event, -1 for none
+                property string holidayCountry: "" // Two letters like "GB", empty for none
                 property string locale: "en-GB"
             }
 

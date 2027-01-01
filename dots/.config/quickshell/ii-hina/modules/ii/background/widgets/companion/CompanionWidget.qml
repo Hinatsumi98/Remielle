@@ -10,7 +10,7 @@ import qs.modules.ii.background.widgets
 
 /**
  * A small character that sways to music and says something when the battery
- * is low, a timer ends, or she's clicked.
+ * is low, a timer ends, or someone clicks.
  */
 AbstractBackgroundWidget {
     id: root
@@ -123,6 +123,15 @@ AbstractBackgroundWidget {
             if (TimerService.pomodoroRunning)
                 root.say(TimerService.pomodoroBreak ? Translation.tr("Time for a break!") : Translation.tr("Back to work!"), true);
         }
+        function onCountdownFinished() {
+            root.say(Translation.tr("Time's up!"), true);
+        }
+    }
+    Connections {
+        target: Wellbeing
+        function onNudge(text) {
+            root.say(text, true);
+        }
     }
 
     Image {
@@ -165,7 +174,7 @@ AbstractBackgroundWidget {
 
     Rectangle {
         id: bubble
-        // Above her, moved inwards or below at the edges of the screen
+        // Above the head, moved inwards or below at the edges of the screen
         x: Math.max(8 - root.x, Math.min((root.width - width) / 2, root.scaledScreenWidth - 8 - width - root.x))
         y: root.y > height + 60 ? -height - 6 : root.height + 6
         width: Math.min(260, bubbleText.implicitWidth + 28)

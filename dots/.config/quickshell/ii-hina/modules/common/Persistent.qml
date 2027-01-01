@@ -163,6 +163,12 @@ Singleton {
                     property bool isBreak: false
                     property int cycle: 0
                 }
+                property JsonObject countdown: JsonObject {
+                    property bool running: false
+                    property real end: 0 // ms since epoch
+                    property int length: 300 // Seconds
+                    property int left: 0 // While paused
+                }
                 property JsonObject stopwatch: JsonObject {
                     property bool running: false
                     property int start: 0

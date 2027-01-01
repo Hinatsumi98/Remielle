@@ -2,6 +2,19 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.4.0
+
+Ideas and code from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx), credited in CREDITS.md.
+
+- **Depth effect:** the character in your wallpaper stands in front of the clock. It needs a download of about 250 MB, which only starts when you ask for it (Settings → Background).
+- **Switch windows:** hold `Alt` and press `Tab` to pick a window by its preview.
+- **Reopen a closed window:** `Super + Shift + Z` brings back the last one, in the same place.
+- **Draw on the screen:** pen, highlighter, arrows and boxes over everything (`Super + Shift + D`).
+- **Timer:** a countdown next to Pomodoro and Stopwatch.
+- **Record player:** a spinning record on the desktop while music plays (Settings → Background).
+- **Reminders for you:** take a break, drink water and go to bed (Settings → Interface).
+- **Public holidays** in the calendar and **network speed** in the bar (Settings → Services).
+
 ## 1.3.2
 
 - Updates reload the shell once every file is in place, so new features show up without a restart.

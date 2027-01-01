@@ -34,6 +34,7 @@ Wallpaper by hasune. See [CREDITS.md](CREDITS.md).
 - **Typed events and focus stats** — Type "Dentist Friday 3pm" in the Events tab to add a local event with a reminder, and see your Pomodoro sessions for the last 7 days.
 - **Lock screen extras** — Lyrics, the companion and your next event can show while locked. All are off by default.
 - **Petals, screen filters and more** — Drifting petals or snow, color filters, timed silence, a Wi-Fi sharing code, a file shelf, pop-out windows and local screen time, built on ideas and code from [qscrow](https://github.com/ImmortalCrow/qscrow).
+- **Depth effect, window switcher and more** — The wallpaper's character in front of the clock, Alt+Tab with previews, reopening closed windows, drawing on the screen, a timer, a record player and gentle reminders, built on ideas and code from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx).
 - **Undo an update** — **Settings → Maintenance** can go back to the version before the last update. [CHANGELOG.md](CHANGELOG.md) lists what's new.
 - **Desktop widgets** — Optional lyrics, countdowns to birthdays or exams (also in the bar), and a small companion that sways to music and speaks up when the battery is low or a timer ends. Use your own picture in **Settings → Background**.
 - **Calendar events** — Add .ics files or private calendar links in **Settings → Services**. Days with events get a dot, an Events tab lists what's next, and reminders arrive before each event.
@@ -93,6 +94,9 @@ Installed extras include the `ii-hina` Quickshell config under `~/.config/quicks
 | `Super + Enter` | Terminal |
 | `Super + I` | Settings app |
 | `Super + Shift + F` | File shelf |
+| `Super + Shift + D` | Draw on the screen |
+| `Super + Shift + Z` | Reopen the last closed window |
+| `Alt + Tab` | Switch windows |
 | `Super + Shift + O` | Pop out a window, or put it back |
 
 ## Credits & License

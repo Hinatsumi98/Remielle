@@ -50,8 +50,15 @@ ContentPage {
         CalendarSourceEditor {
             Layout.fillWidth: true
         }
+        MaterialTextField {
+            Layout.fillWidth: true
+            placeholderText: Translation.tr("Public holidays: two-letter country code, like GB (empty for none)")
+            text: Config.options.calendar.holidayCountry
+            onEditingFinished: {
+                Config.options.calendar.holidayCountry = text.trim().toUpperCase();
+            }
+        }
         ConfigSpinBox {
-            visible: Config.options.calendar.sources.length > 0
             icon: "notifications"
             text: Translation.tr("Remind me this many minutes before (-1 for never)")
             value: Config.options.calendar.reminder
@@ -111,6 +118,14 @@ ContentPage {
         icon: "memory"
         title: Translation.tr("Resources")
 
+        ConfigSwitch {
+            buttonIcon: "swap_vert"
+            text: Translation.tr("Show network speed in the bar")
+            checked: Config.options.bar.resources.showNetwork
+            onCheckedChanged: {
+                Config.options.bar.resources.showNetwork = checked;
+            }
+        }
         ConfigSpinBox {
             icon: "av_timer"
             text: Translation.tr("Polling interval (ms)")

@@ -20,6 +20,7 @@ import qs.modules.ii.background.widgets.weather
 import qs.modules.ii.background.widgets.lyrics
 import qs.modules.ii.background.widgets.countdown
 import qs.modules.ii.background.widgets.companion
+import qs.modules.ii.background.widgets.record
 
 Variants {
     id: root
@@ -253,6 +254,34 @@ Variants {
                 }
 
                 FadeLoader {
+                    shown: Config.options.background.widgets.clock.enable
+                    sourceComponent: ClockWidget {
+                        screenWidth: bgRoot.screen.width
+                        screenHeight: bgRoot.screen.height
+                        scaledScreenWidth: bgRoot.screen.width
+                        scaledScreenHeight: bgRoot.screen.height
+                        wallpaperScale: 1
+                        wallpaperSafetyTriggered: bgRoot.wallpaperSafetyTriggered
+                    }
+                }
+
+                DepthCutout {
+                    wallpaper: wallpaper
+                    wallpaperPath: bgRoot.wallpaperSafetyTriggered ? "" : CF.FileUtils.trimFileProtocol(bgRoot.wallpaperPath)
+                }
+
+                FadeLoader {
+                    shown: Config.options.background.widgets.record.enable
+                    sourceComponent: RecordWidget {
+                        screenWidth: bgRoot.screen.width
+                        screenHeight: bgRoot.screen.height
+                        scaledScreenWidth: bgRoot.screen.width
+                        scaledScreenHeight: bgRoot.screen.height
+                        wallpaperScale: 1
+                    }
+                }
+
+                FadeLoader {
                     shown: Config.options.background.widgets.lyrics.enable
                     sourceComponent: LyricsWidget {
                         screenWidth: bgRoot.screen.width
@@ -293,18 +322,6 @@ Variants {
                         scaledScreenWidth: bgRoot.screen.width
                         scaledScreenHeight: bgRoot.screen.height
                         wallpaperScale: 1
-                    }
-                }
-
-                FadeLoader {
-                    shown: Config.options.background.widgets.clock.enable
-                    sourceComponent: ClockWidget {
-                        screenWidth: bgRoot.screen.width
-                        screenHeight: bgRoot.screen.height
-                        scaledScreenWidth: bgRoot.screen.width
-                        scaledScreenHeight: bgRoot.screen.height
-                        wallpaperScale: 1
-                        wallpaperSafetyTriggered: bgRoot.wallpaperSafetyTriggered
                     }
                 }
             }

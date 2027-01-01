@@ -145,6 +145,73 @@ ContentPage {
     }
 
     ContentSection {
+        icon: "self_improvement"
+        title: Translation.tr("Reminders for you")
+
+        ConfigSwitch {
+            buttonIcon: "airline_seat_recline_normal"
+            text: Translation.tr("Take a break")
+            checked: Config.options.wellbeing.breaks
+            onCheckedChanged: {
+                Config.options.wellbeing.breaks = checked;
+            }
+            StyledToolTip {
+                text: Translation.tr("Counts only while you use the PC, and starts over after 3 minutes away")
+            }
+        }
+        ConfigSpinBox {
+            visible: Config.options.wellbeing.breaks
+            icon: "timer"
+            text: Translation.tr("After this many minutes")
+            value: Config.options.wellbeing.breakEvery
+            from: 10
+            to: 240
+            stepSize: 5
+            onValueChanged: {
+                Config.options.wellbeing.breakEvery = value;
+            }
+        }
+        ConfigSwitch {
+            buttonIcon: "water_drop"
+            text: Translation.tr("Drink water")
+            checked: Config.options.wellbeing.water
+            onCheckedChanged: {
+                Config.options.wellbeing.water = checked;
+            }
+        }
+        ConfigSpinBox {
+            visible: Config.options.wellbeing.water
+            icon: "timer"
+            text: Translation.tr("Every this many minutes")
+            value: Config.options.wellbeing.waterEvery
+            from: 10
+            to: 240
+            stepSize: 5
+            onValueChanged: {
+                Config.options.wellbeing.waterEvery = value;
+            }
+        }
+        ConfigSwitch {
+            buttonIcon: "bedtime"
+            text: Translation.tr("Go to bed")
+            checked: Config.options.wellbeing.bedtime
+            onCheckedChanged: {
+                Config.options.wellbeing.bedtime = checked;
+            }
+        }
+        MaterialTextField {
+            Layout.fillWidth: true
+            visible: Config.options.wellbeing.bedtime
+            placeholderText: Translation.tr("Bedtime, like 23:30")
+            text: Config.options.wellbeing.bedtimeAt
+            color: Scenes.minutes(text) >= 0 ? Appearance.colors.colOnSurface : Appearance.m3colors.m3error
+            onEditingFinished: {
+                if (Scenes.minutes(text) >= 0) Config.options.wellbeing.bedtimeAt = text.trim();
+            }
+        }
+    }
+
+    ContentSection {
         icon: "eyeglasses"
         title: Translation.tr("Screen filter and screen time")
 

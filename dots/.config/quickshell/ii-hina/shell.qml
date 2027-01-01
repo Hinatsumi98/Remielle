@@ -33,6 +33,10 @@ ShellRoot {
         Scenes.load()
         DayNight.load()
         ScreenTime.load()
+        TimerService.load()
+        Wellbeing.load()
+        ClosedWindows.load()
+        DepthEffect.load()
         CalendarEvents.load()
     }
 
