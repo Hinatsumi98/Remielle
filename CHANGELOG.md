@@ -2,6 +2,10 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.3.2
+
+- Updates reload the shell once every file is in place, so new features show up without a restart.
+
 ## 1.3.1
 
 - Typing "Friday 3pm" on a Friday now means today if 3pm is still ahead, and "next Friday" means next week.

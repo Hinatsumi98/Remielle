@@ -96,6 +96,12 @@ deploy() {
         if [[ "$status" == D ]]; then rm -f "$dest" || failed=1; else put "$src" "$dest" || failed=1; fi
     done < <(g diff --name-status --no-renames -z "$old" HEAD -- dots)
 
+    # The shell reloads on the first changed file, which fails if the rest isn't there yet. Reload it once more.
+    if ! g diff --quiet "$old" HEAD -- dots/.config/quickshell; then
+        sleep 3
+        touch -c "$(destination dots/.config/quickshell/ii-hina/shell.qml)"
+    fi
+
     if (( ${#kept[@]} )); then
         printf '\nKept your edited files (new versions saved next to them as .new):\n'
         printf '  %s\n' "${kept[@]}"
