@@ -148,6 +148,8 @@ MENU_IDS=(
   "dependencies"
   "legacy_theme"
   "skwd_wall"
+  "depth_effect"
+  "user_data"
 )
 
 MENU_LABELS=(
@@ -163,6 +165,8 @@ MENU_LABELS=(
   "Installed distro packages/dependencies (uninstall-deps.sh)"
   "Legacy theme-switcher & KDE Material You leftovers"
   "Skwd-wall config, cache, state & user service"
+  "Depth effect downloads (~/.local/state/ii-hina/depth)"
+  "YOUR DATA: favorites, events, focus and screen time, pinned clips, API keys"
 )
 
 declare -a SELECTED
@@ -170,6 +174,8 @@ default_state=0
 [[ "${UNINSTALL_SELECT_ALL}" == true ]] && default_state=1
 for i in "${!MENU_IDS[@]}"; do
   SELECTED[$i]=$default_state
+  # --all is about what the installer put there, so your own data has to be picked by hand
+  [[ "${MENU_IDS[$i]}" == "user_data" ]] && SELECTED[$i]=0
 done
 
 if tui_can_use; then
@@ -180,7 +186,7 @@ if tui_can_use; then
     checklist_items+=("${MENU_IDS[$i]}" "${MENU_LABELS[$i]}" "$state")
   done
   if ! choices=$(tui_checklist "ii-hina Uninstaller" \
-    "Toggle components to remove, then confirm:" 22 88 12 \
+    "Toggle components to remove, then confirm:" 24 92 14 \
     "${checklist_items[@]}"); then
     printf "Cancelled. Nothing was removed.\n"
     exit 0
@@ -369,6 +375,16 @@ if [[ "${DO_REMOVE[skwd_wall]:-0}" -eq 1 ]]; then
     remove_path "${XDG_DATA_HOME:-$HOME/.local/share}/skwd-wall"
     remove_path "${XDG_DATA_HOME:-$HOME/.local/share}/applications/skwd-wall.desktop"
   fi
+fi
+
+if [[ "${DO_REMOVE[depth_effect]:-0}" -eq 1 ]]; then
+  printf "${STY_CYAN}[13] Depth effect downloads...${STY_RST}\n"
+  remove_path "$HOME/.local/state/ii-hina/depth"
+fi
+
+if [[ "${DO_REMOVE[user_data]:-0}" -eq 1 ]]; then
+  printf "${STY_CYAN}[14] Your ii-hina data...${STY_RST}\n"
+  remove_path "$HOME/.local/state/ii-hina"
 fi
 
 echo

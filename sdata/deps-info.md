@@ -50,6 +50,8 @@ Tips:
   - Widely used.
 - `xdg-user-dirs`
   - Used in Hyprland and Quickshell config.
+- `libnotify`
+  - Provides `notify-send`, used in Hyprland and Quickshell config.
 - `upscayl-bin`
   - AI image upscaler offered by the wallpaper switcher for low-resolution images.
 - `skwd-wall`, `skwd-daemon-bin`
@@ -150,6 +152,8 @@ Tips:
   - Not explicitly used.
 
 ## illogical-impulse-screencapture
+- `grim`
+  - Used in Hyprland and Quickshell config for screenshots and saving drawings.
 - `hyprshot`
   - Used in Hyprland `keybinds.conf` as fallback.
 - `slurp`

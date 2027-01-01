@@ -148,6 +148,7 @@ quickshell, home_attrs, ... }:
 
 
       ### illogical-impulse-screencapture
+      grim #grim
       hyprshot #hyprshot
       slurp #slurp
       swappy #swappy

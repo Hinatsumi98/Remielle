@@ -423,3 +423,19 @@ printf "\n"
 if [[ -z "${ILLOGICAL_IMPULSE_VIRTUAL_ENV}" ]]; then
   printf "\n${STY_RED}[$0]: \!! Important \!! : Please ensure environment variable ${STY_RST} \$ILLOGICAL_IMPULSE_VIRTUAL_ENV ${STY_RED} is set to proper value (by default \"~/.local/state/quickshell/.venv\"), or Quickshell config will not work. We have already provided this configuration in ~/.config/hypr/hyprland/env.lua, but you need to ensure it is included in ~/.config/hypr/hyprland.lua, and also a restart is needed for applying it.${STY_RST}\n"
 fi
+
+# A running shell reloads while files are still being copied, and that can fail halfway.
+# Reload it once more now. It ignores files whose content didn't change, so add an empty line and take it away again.
+reload_running_shell(){
+  local shell_file="${XDG_CONFIG_HOME}/quickshell/ii-hina/shell.qml"
+  pgrep -f '(qs|quickshell) -c ii-hina' >/dev/null 2>&1 || return 0
+  [[ -f "$shell_file" && -f dots/.config/quickshell/ii-hina/shell.qml ]] || return 0
+  echo >> "$shell_file"
+  sleep 3
+  cp -f dots/.config/quickshell/ii-hina/shell.qml "$shell_file"
+}
+case "${SKIP_QUICKSHELL}" in
+  true) true;;
+  *) showfun reload_running_shell
+     v reload_running_shell;;
+esac

@@ -246,8 +246,12 @@ update_hypr_config() {
     else
       local temp_custom="/tmp/hypr-custom-${timestamp}"
       [[ -d "${user_hypr}/custom" ]] && cp -r "${user_hypr}/custom" "${temp_custom}"
+      # What was picked in Settings > Windows
+      local overrides="hyprland/shellOverrides/main.lua" kept_overrides=""
+      [[ -f "${user_hypr}/${overrides}" ]] && kept_overrides="$(cat "${user_hypr}/${overrides}")"
       rm -rf "${user_hypr}"
       cp -r "${repo_hypr}" "${user_hypr}"
+      [[ -n "${kept_overrides}" ]] && printf '%s\n' "${kept_overrides}" > "${user_hypr}/${overrides}"
       if [[ -d "${temp_custom}" ]]; then
         rm -rf "${user_hypr}/custom"
         cp -r "${temp_custom}" "${user_hypr}/custom"
@@ -267,8 +271,12 @@ update_hypr_config() {
 
       local temp_custom="/tmp/hypr-custom-${timestamp}"
       [[ -d "${user_hypr}/custom" ]] && cp -r "${user_hypr}/custom" "${temp_custom}"
+      # What was picked in Settings > Windows
+      local overrides="hyprland/shellOverrides/main.lua" kept_overrides=""
+      [[ -f "${user_hypr}/${overrides}" ]] && kept_overrides="$(cat "${user_hypr}/${overrides}")"
       rm -rf "${user_hypr}"
       cp -r "${repo_hypr}" "${user_hypr}"
+      [[ -n "${kept_overrides}" ]] && printf '%s\n' "${kept_overrides}" > "${user_hypr}/${overrides}"
       if [[ -d "${temp_custom}" ]]; then
         rm -rf "${user_hypr}/custom"
         cp -r "${temp_custom}" "${user_hypr}/custom"

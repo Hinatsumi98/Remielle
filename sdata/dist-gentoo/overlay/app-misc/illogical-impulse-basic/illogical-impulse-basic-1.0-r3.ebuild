@@ -20,6 +20,7 @@ RDEPEND="
 	sys-apps/ripgrep
 	app-misc/jq
 	x11-misc/xdg-user-dirs
+	x11-libs/libnotify
 	net-misc/rsync
 	app-misc/yq-go
 "

@@ -65,7 +65,12 @@ esac
 case "${SKIP_HYPRLAND}" in
   true) true;;
   *)
-    install_dir__sync dots/.config/hypr/hyprland "$XDG_CONFIG_HOME"/hypr/hyprland
+    # shellOverrides/main.lua holds what was picked in Settings > Windows, so an existing one stays.
+    if [ -f "${XDG_CONFIG_HOME}/hypr/hyprland/shellOverrides/main.lua" ]; then
+      install_dir__sync_exclude dots/.config/hypr/hyprland "$XDG_CONFIG_HOME"/hypr/hyprland "/shellOverrides/main.lua"
+    else
+      install_dir__sync dots/.config/hypr/hyprland "$XDG_CONFIG_HOME"/hypr/hyprland
+    fi
     install_dir__sync dots/.config/hypr/hyprlock "$XDG_CONFIG_HOME"/hypr/hyprlock
     if [ -f "${XDG_CONFIG_HOME}/hypr/hyprland.conf" ]; then
       mv "${XDG_CONFIG_HOME}/hypr/hyprland.conf" "${XDG_CONFIG_HOME}/hypr/hyprland.conf.old" # disable old config

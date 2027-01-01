@@ -35,6 +35,8 @@ warn cliphist cliphist Clipboard history
 warn kitty kitty The updater and terminal actions
 warn kdialog kdialog File pickers
 warn slurp slurp Choosing a screen area
+warn grim grim Screenshots and saving drawings
+warn xdg-user-dir xdg-user-dirs Finding your Pictures folder
 warn hyprpicker hyprpicker Color picker
 warn nmcli networkmanager Wi-Fi panel
 warn playerctl playerctl Media keys
@@ -86,6 +88,19 @@ if command -v jq >/dev/null; then
 fi
 [[ -x "$config/matugen/apply-matugen.sh" && -d "$config/matugen/templates" ]] && add ok "Color templates" "" "" \
     || add fail "Color templates are missing" "$config/matugen" "Run ./setup install-files in your ii-hina folder"
+
+# A wrong option in one Hyprland file can stop the files after it from loading
+if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] && hypr_errors="$(timeout 5 hyprctl configerrors 2>/dev/null)"; then
+    hypr_errors="$(grep -v '^[[:space:]]*$' <<<"$hypr_errors" | grep -vi '^no errors' | head -1 | cut -c 1-200)"
+    if [[ -z "$hypr_errors" ]]; then add ok "Hyprland settings" "" ""
+    else add fail "Hyprland's settings have a mistake" "$hypr_errors" "If it names shellOverrides, use Settings > Windows > Use the defaults. Otherwise fix the file it names"; fi
+fi
+if command -v jq >/dev/null && [[ "$(jq -r '.background.depth.enable // false' "$config/illogical-impulse/config.json" 2>/dev/null)" == true ]]; then
+    model="$(jq -r '.background.depth.model // "anime"' "$config/illogical-impulse/config.json")"
+    file="$(jq -r --arg id "$model" '.models[] | select(.id == $id) | .file' "$shell_dir/scripts/depth/models.json" 2>/dev/null)"
+    if [[ -n "$file" && -f "$state/depth/models/$file" && -d "$state/depth/runtime/onnxruntime" ]]; then add ok "Depth effect" "" ""
+    else add warn "The depth effect is on, but its download is missing" "" "Download it again in Settings > Background"; fi
+fi
 
 service() { # level, scope, unit, purpose
     systemctl "$2" cat "$3" >/dev/null 2>&1 || return

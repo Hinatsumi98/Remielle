@@ -2,6 +2,13 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.5.2
+
+- **Installer:** installs `grim` and `libnotify`, which drawings, screenshots and notifications need, on Arch, Fedora, Gentoo and Nix. If you update instead of reinstalling, `./setup doctor` tells you if anything is missing.
+- Reinstalling keeps what you picked in Settings → Windows, and reloads a running shell once everything is copied.
+- The uninstaller can remove the depth effect's download and, only if you pick it yourself, your own ii-hina data.
+- The health check also finds mistakes in Hyprland's settings and a missing depth effect download.
+
 ## 1.5.1
 
 - New features now show up right after an update. If something from 1.4 or 1.5 is missing after this one, press `Ctrl + Super + R` once to restart the shell.

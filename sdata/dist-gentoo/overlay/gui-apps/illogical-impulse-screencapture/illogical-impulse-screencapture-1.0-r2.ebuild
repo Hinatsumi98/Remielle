@@ -11,6 +11,7 @@ SLOT="0"
 KEYWORDS="~amd64"
 
 RDEPEND="
+	gui-apps/grim
 	gui-apps/hyprshot
 	gui-apps/slurp
 	gui-apps/swappy

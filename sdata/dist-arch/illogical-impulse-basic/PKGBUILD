@@ -1,7 +1,7 @@
 groups=(illogical-impulse)
 pkgname=illogical-impulse-basic
 pkgver=1.0
-pkgrel=6
+pkgrel=7
 pkgdesc='Illogical Impulse Basic Dependencies'
 arch=(any)
 license=(None)
@@ -15,6 +15,7 @@ depends=(
   ripgrep
   jq
   xdg-user-dirs
+  libnotify # notify-send
   # Wallpaper upscaling helper
   upscayl-bin
   # Skwd wallpaper selector and daemon
