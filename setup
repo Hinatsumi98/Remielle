@@ -29,6 +29,7 @@ Subcommands:
   install-deps   Run the install step \"1. Install dependencies\"
   install-setups Run the install step \"2. Setup for permissions/services etc\"
   install-files  Run the install step \"3. Copying config files\"
+  doctor         Look for missing programs, broken files and stopped services.
   resetfirstrun  Reset firstrun state.
   uninstall      Interactive pick-and-choose uninstaller for ii-hina.
 
@@ -108,6 +109,7 @@ if [[ -z "$input" ]] || [[ "$input" == "all" ]]; then
 case $1 in
   # Global help
   ""|help|--help|-h)showhelp_global;exit;;
+  doctor)exec bash ./dots/.config/quickshell/ii-hina/scripts/maintenance/doctor.sh;;
   # Correct subcommand
   install|uninstall|exp-update|exp-merge|resetfirstrun|checkdeps|virtmon)
     SUBCMD_NAME=$1

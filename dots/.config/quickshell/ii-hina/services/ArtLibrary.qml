@@ -39,6 +39,16 @@ Singleton {
         }, null, 2));
     }
 
+    IpcHandler {
+        target: "library"
+        // After a backup was restored
+        function reload(): void {
+            root.ready = false;
+            libraryView.reload();
+            Todo.refresh();
+        }
+    }
+
     FileView {
         id: libraryView
         path: root.libraryPath
