@@ -224,6 +224,7 @@ def expand(text):
                     "start": int(when.timestamp() * 1000),
                     "end": int((when + length).timestamp() * 1000),
                     "allDay": whole_day,
+                    "uid": uid,
                 })
         except (ValueError, KeyError, IndexError, OverflowError):
             continue  # One broken event shouldn't hide the rest

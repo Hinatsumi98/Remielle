@@ -96,6 +96,17 @@ MouseArea {
     //     }
     // }
 
+    Loader {
+        anchors {
+            horizontalCenter: parent.horizontalCenter
+            bottom: mainIsland.top
+            bottomMargin: 16
+        }
+        active: Config.options.lock.extras.nextEvent
+        opacity: root.toolbarOpacity
+        sourceComponent: NextEventPill {}
+    }
+
     // Main toolbar: password box
     Toolbar {
         id: mainIsland

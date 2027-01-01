@@ -46,6 +46,8 @@ Singleton {
             root.ready = false;
             libraryView.reload();
             Todo.refresh();
+            FocusStats.reload();
+            CalendarEvents.reloadOwn();
         }
     }
 

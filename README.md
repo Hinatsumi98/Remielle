@@ -19,6 +19,8 @@
 - **Maintenance** — **Settings → Maintenance** saves your settings, favorites and to-do list to one file and restores them, checks for missing programs or stopped services, and shows what takes up space. `./setup doctor` runs the same check in a terminal.
 - **Scenes** — Gaming, Study and Night buttons in the right sidebar set notifications, night light, power mode, glass and wallpaper together, and put everything back when turned off. Each can have a schedule in **Settings → Scenes**.
 - **Automatic Gaming and day/night** — The Gaming scene can turn on by itself when a game starts, and wallpaper and light/dark colors can follow the time of day.
+- **Typed events and focus stats** — Type "Dentist Friday 3pm" in the Events tab to add a local event with a reminder, and see your Pomodoro sessions for the last 7 days.
+- **Lock screen extras** — Lyrics, the companion and your next event can show while locked. All are off by default.
 - **Undo an update** — **Settings → Maintenance** can go back to the version before the last update. [CHANGELOG.md](CHANGELOG.md) lists what's new.
 - **Desktop widgets** — Optional lyrics, countdowns to birthdays or exams (also in the bar), and a small companion that sways to music and speaks up when the battery is low or a timer ends. Use your own picture for her in **Settings → Background**.
 - **Calendar events** — Add .ics files or private calendar links in **Settings → Services**. Days with events get a dot, an Events tab lists what's next, and reminders arrive before each event.

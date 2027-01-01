@@ -55,13 +55,14 @@ Singleton {
     // transparency settings while keeping panels translucent enough for blur.
     property bool moreReadable: Config?.options.appearance.transparency.moreReadable ?? false
     // Least opacity of any glass surface, only used by the "more readable" mode
-    property real glassFloor: root.moreReadable ? 0.8 : 0
+    // Dark text on light glass needs more behind it
+    property real glassFloor: root.moreReadable ? 0.8 : m3colors.darkmode ? 0 : 0.6
     property real glassBaseOpacity: {
         const transparency = Config?.options.appearance.transparency
         const opacity = !transparency?.enable ? 0.72
             : transparency.automatic ? 0.50
             : Math.max(0.4, Math.min(0.95, transparency.glassOpacity)) // Hyprland doesn't blur surfaces below 0.35
-        return Math.max(opacity, root.moreReadable ? 0.88 : 0)
+        return Math.max(opacity, root.moreReadable ? 0.88 : m3colors.darkmode ? 0 : 0.72)
     }
 
     readonly property real textScale: Math.max(0.9, Math.min(1.25, Config?.options.appearance.textScale ?? 1))
@@ -205,7 +206,7 @@ Singleton {
     }
 
     colors: QtObject {
-        property color colSubtext: root.moreReadable ? m3colors.m3onSurfaceVariant : m3colors.m3outline
+        property color colSubtext: root.moreReadable || !m3colors.darkmode ? m3colors.m3onSurfaceVariant : m3colors.m3outline
         // Layer 0
         property color colLayer0Base: ColorUtils.mix(m3colors.m3background, m3colors.m3primary, Config.options.appearance.extraBackgroundTint ? 0.99 : 1)
         property color colLayer0: root.glass.panel

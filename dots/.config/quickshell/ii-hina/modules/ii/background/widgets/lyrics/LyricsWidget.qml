@@ -11,6 +11,7 @@ import qs.modules.ii.mediaControls
 AbstractBackgroundWidget {
     id: root
     configEntryName: "lyrics"
+    visibleWhenLocked: Config.options.lock.extras.lyrics
     readonly property var player: MprisController.activePlayer
     readonly property bool shown: (root.player?.isPlaying ?? false) && view.lines.length > 0
 

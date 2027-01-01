@@ -25,6 +25,8 @@ FILES = {
     "settings": (CONFIG / "illogical-impulse/config.json", dict),
     "library": (OWN_STATE / "library.json", dict),
     "todo": (STATE / "quickshell/user/todo.json", list),
+    "focus": (OWN_STATE / "focus.json", dict),
+    "events": (OWN_STATE / "events.json", list),
     "search-tags": (OWN_STATE / "booru-extra-tags", str),
 }
 

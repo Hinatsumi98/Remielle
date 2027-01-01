@@ -212,6 +212,13 @@ Singleton {
                         property real y: 100000
                         property int size: 220
                         property string image: "" // Empty = the bundled picture
+                        property string imageHappy: "" // Empty = same as image
+                        property string imageSleepy: ""
+                        property string imageWorried: ""
+                        property bool greet: true
+                        property bool events: true
+                        property bool downloads: false
+                        property list<string> lines: []
                     }
                 }
                 property string wallpaperPath: ""
@@ -403,6 +410,11 @@ Singleton {
                 }
                 property bool centerClock: true
                 property bool showLockedText: true
+                property JsonObject extras: JsonObject {
+                    property bool lyrics: false
+                    property bool nextEvent: false // Shows the title to anyone who sees the screen
+                    property bool companion: false
+                }
                 property JsonObject security: JsonObject {
                     property bool unlockKeyring: true
                     property bool requirePasswordToPower: false

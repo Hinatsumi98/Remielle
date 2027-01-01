@@ -170,6 +170,35 @@ ContentPage {
         }
 
         ContentSubsection {
+            title: Translation.tr("Show while locked")
+            tooltip: Translation.tr("Lyrics and the companion also have to be turned on in Background")
+            ConfigSwitch {
+                buttonIcon: "lyrics"
+                text: Translation.tr("Lyrics")
+                checked: Config.options.lock.extras.lyrics
+                onCheckedChanged: {
+                    Config.options.lock.extras.lyrics = checked;
+                }
+            }
+            ConfigSwitch {
+                buttonIcon: "cruelty_free"
+                text: Translation.tr("Companion")
+                checked: Config.options.lock.extras.companion
+                onCheckedChanged: {
+                    Config.options.lock.extras.companion = checked;
+                }
+            }
+            ConfigSwitch {
+                buttonIcon: "event_note"
+                text: Translation.tr("Next event (anyone can read its title)")
+                checked: Config.options.lock.extras.nextEvent
+                onCheckedChanged: {
+                    Config.options.lock.extras.nextEvent = checked;
+                }
+            }
+        }
+
+        ContentSubsection {
             title: Translation.tr("Security")
 
             ConfigSwitch {

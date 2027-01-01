@@ -7,6 +7,7 @@ import qs.services
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import "../modules/common/functions/quickEvent.js" as QuickEvent
 
 /**
  * Events from calendar files and links, and reminders for them.
@@ -19,8 +20,13 @@ Singleton {
     property bool reminders: false // Only the main shell sends them
     readonly property var sources: Config.options.calendar.sources
     readonly property string sourceKey: JSON.stringify(root.sources) // The list itself changes whenever settings are saved
+    readonly property string ownCalendar: root.ownPath + ".ics"
+    signal reminded(event: var)
     property var results: ({}) // Source -> { events, error }
-    readonly property var events: [].concat(...root.sources.map(source => root.results[source]?.events ?? []))
+    readonly property string ownPath: FileUtils.trimFileProtocol(`${Directories.home}/.local/state/ii-hina/events`)
+    property var ownEvents: [] // Added in the sidebar: { uid, title, start, allDay, repeat }
+    property bool ownReady: false
+    readonly property var events: [].concat(...[...root.sources, root.ownCalendar].map(source => root.results[source]?.events ?? []))
         .sort((a, b) => a.start - b.start)
     readonly property var byDay: {
         const days = {};
@@ -74,13 +80,97 @@ Singleton {
         Config.options.calendar.sources = root.sources.filter(item => item !== source);
     }
 
+    // ---- Events added in the sidebar ----
+
+    function preview(text) {
+        return QuickEvent.parse(text, new Date());
+    }
+
+    function addOwn(text) {
+        const event = root.preview(text);
+        if (!event || !root.ownReady) return false;
+        root.saveOwn([...root.ownEvents, {
+            uid: `own-${Date.now()}-${Math.floor(Math.random() * 1e6)}`,
+            title: event.title, start: event.start.getTime(), allDay: event.allDay, repeat: event.repeat,
+        }]);
+        return true;
+    }
+
+    function isOwn(event) {
+        return root.ownEvents.some(own => own.uid === event.uid);
+    }
+
+    function removeOwn(event) {
+        root.saveOwn(root.ownEvents.filter(own => own.uid !== event.uid));
+    }
+
+    function saveOwn(events) {
+        root.ownEvents = events;
+        ownFile.setText(JSON.stringify(events, null, 1));
+        root.writeCalendar();
+    }
+
+    // The same events as a calendar file, which other apps can open too
+    function writeCalendar() {
+        const escape = text => String(text).replace(/([\\;,])/g, "\\$1").replace(/\r?\n/g, "\\n");
+        const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ii-hina//EN"];
+        for (const event of root.ownEvents) {
+            const start = new Date(event.start);
+            const end = new Date(event.start + 3600000);
+            lines.push("BEGIN:VEVENT", `UID:${event.uid}`, `SUMMARY:${escape(event.title)}`,
+                event.allDay ? `DTSTART;VALUE=DATE:${Qt.formatDate(start, "yyyyMMdd")}` : `DTSTART:${Qt.formatDateTime(start, "yyyyMMddTHHmmss")}`);
+            if (!event.allDay) lines.push(`DTEND:${Qt.formatDateTime(end, "yyyyMMddTHHmmss")}`);
+            if (["daily", "weekly", "monthly", "yearly"].includes(event.repeat)) lines.push(`RRULE:FREQ=${event.repeat.toUpperCase()}`);
+            lines.push("END:VEVENT");
+        }
+        lines.push("END:VCALENDAR", "");
+        ownCalendarFile.setText(lines.join("\r\n"));
+    }
+
+    function reloadOwn() {
+        root.ownReady = false;
+        ownFile.reload();
+    }
+
+    FileView {
+        id: ownFile
+        path: root.ownPath + ".json"
+        onLoaded: {
+            if (root.ownReady) return;
+            try {
+                const events = JSON.parse(ownFile.text());
+                if (!Array.isArray(events)) throw new Error("not a list");
+                root.ownEvents = events;
+                root.ownReady = true;
+                root.writeCalendar();
+            } catch (error) {
+                console.log("[CalendarEvents] Could not read events.json, new events can't be added: " + error);
+            }
+        }
+        onLoadFailed: error => {
+            if (error === FileViewError.FileNotFound) root.ownReady = true;
+        }
+    }
+
+    FileView {
+        id: ownCalendarFile
+        path: root.ownCalendar
+        printErrors: false
+        onSaved: Qt.callLater(root.refresh)
+    }
+    onOwnReadyChanged: Qt.callLater(root.refresh)
+
     function refresh() {
-        if (!root.active || !Config.ready || root.sources.length === 0) return;
+        if (!root.active || !Config.ready || !root.ownReady) return;
+        if (root.sources.length === 0 && root.ownEvents.length === 0) {
+            root.results = {};
+            return;
+        }
         if (fetchProc.running) {
             fetchProc.again = true;
             return;
         }
-        fetchProc.asked = root.sources.slice();
+        fetchProc.asked = [...root.sources, ...(root.ownEvents.length > 0 ? [root.ownCalendar] : [])];
         fetchProc.stdinEnabled = true;
         fetchProc.running = true;
     }
@@ -123,7 +213,7 @@ Singleton {
     Timer {
         interval: 30 * 60000
         repeat: true
-        running: root.active && root.sources.length > 0
+        running: root.active && root.events.length + root.sources.length > 0
         onTriggered: root.refresh()
     }
 
@@ -140,6 +230,7 @@ Singleton {
                 if (event.allDay || event.start - before > now || event.start - before <= since || event.start < now - 300000) continue;
                 Quickshell.execDetached(["notify-send", "-a", "Shell", "-i", "office-calendar", "--", event.title,
                     StringUtils.escapeHtml([root.timeText(event), event.location].filter(Boolean).join(" • "))]);
+                root.reminded(event);
             }
             root.lastCheck = now;
         }

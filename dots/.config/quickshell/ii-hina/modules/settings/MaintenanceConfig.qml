@@ -120,7 +120,7 @@ ContentPage {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             color: Appearance.colors.colSubtext
-            text: Translation.tr("Saves your settings, toggle layout, favorites, saved searches, hidden tags and to-do list to one file. API keys, calendar links, pinned clipboard items and pictures are left out. The file includes personal details such as your weather city.")
+            text: Translation.tr("Saves your settings, toggle layout, favorites, saved searches, hidden tags, to-do list, your own events and focus stats to one file. API keys, calendar links, pinned clipboard items and pictures are left out. The file includes personal details such as your weather city.")
         }
         ConfigRow {
             uniform: true

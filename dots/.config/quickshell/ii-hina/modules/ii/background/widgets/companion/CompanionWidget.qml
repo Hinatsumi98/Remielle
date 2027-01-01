@@ -1,5 +1,7 @@
 import QtQuick
+import Qt.labs.folderlistmodel
 import Quickshell
+import qs
 import qs.services
 import qs.modules.common
 import qs.modules.common.functions
@@ -14,6 +16,12 @@ AbstractBackgroundWidget {
     id: root
     configEntryName: "companion"
     readonly property bool dancing: (MprisController.activePlayer?.isPlaying ?? false) && Appearance.motion > 0
+    visibleWhenLocked: Config.options.lock.extras.companion
+    readonly property int hour: DateTime.clock.hours
+    readonly property string mood: Battery.isLowAndNotCharging ? "worried"
+        : (MprisController.activePlayer?.isPlaying ?? false) ? "happy"
+        : (root.hour >= 23 || root.hour < 6) ? "sleepy" : ""
+    readonly property string partOfDay: root.hour < 5 || root.hour >= 23 ? "night" : root.hour < 12 ? "morning" : root.hour < 18 ? "afternoon" : "evening"
     property string message: ""
     property real pressX
     property real pressY
@@ -28,6 +36,60 @@ AbstractBackgroundWidget {
         if (Appearance.motion > 0) hop.restart();
     }
 
+    function greet() {
+        if (!root.configEntry.greet) return;
+        const greeting = {
+            night: Translation.tr("It's late. Don't stay up too long."),
+            morning: Translation.tr("Good morning!"),
+            afternoon: Translation.tr("Good afternoon!"),
+            evening: Translation.tr("Good evening!"),
+        }[root.partOfDay];
+        const today = root.configEntry.events && !GlobalStates.screenLocked ? Countdowns.upcoming.find(item => item.days <= 1) : null;
+        root.say(today ? `${greeting} ${today.name}: ${Countdowns.label(today.days)}` : greeting);
+    }
+
+    onPartOfDayChanged: if (greetTimer.done) root.greet()
+    Timer { // Once everything else has settled after login
+        id: greetTimer
+        property bool done: false
+        interval: 5000
+        running: true
+        onTriggered: {
+            greetTimer.done = true;
+            root.greet();
+        }
+    }
+
+    Connections {
+        target: CalendarEvents
+        function onReminded(event) {
+            if (root.configEntry.events && !GlobalStates.screenLocked) root.say(`${CalendarEvents.timeText(event)}: ${event.title}`, true);
+        }
+    }
+
+    FolderListModel {
+        id: downloads
+        property var known: null
+        folder: root.configEntry.downloads ? Directories.downloads : ""
+        showDirs: false
+        sortField: FolderListModel.Time
+        onCountChanged: downloadTimer.restart()
+        onFolderChanged: downloads.known = null
+    }
+    Timer { // Browsers rename the file when it's complete
+        id: downloadTimer
+        interval: 1500
+        onTriggered: {
+            if (!root.configEntry.downloads || downloads.status !== FolderListModel.Ready) return;
+            const names = [];
+            for (let i = 0; i < downloads.count; i++) names.push(downloads.get(i, "fileName"));
+            const complete = names.filter(name => !/\.(part|crdownload|tmp|download)$/i.test(name) && !names.includes(`${name}.part`));
+            const added = downloads.known ? complete.filter(name => !downloads.known.includes(name)) : [];
+            downloads.known = complete;
+            if (added.length > 0 && !GlobalStates.screenLocked) root.say(added.length === 1 ? Translation.tr("%1 is here!").arg(added[0]) : Translation.tr("%1 downloads are done!").arg(added.length));
+        }
+    }
+
     onPressed: event => {
         root.pressX = root.x;
         root.pressY = root.y;
@@ -37,7 +99,11 @@ AbstractBackgroundWidget {
         const track = MprisController.activePlayer;
         if (Battery.isLowAndNotCharging) root.say(Translation.tr("Battery is at %1%").arg(Math.round(Battery.percentage * 100)));
         else if (track?.isPlaying && track.trackTitle) root.say(Translation.tr("Listening to %1").arg(track.trackTitle));
-        else root.say(Config.options.background.widgets.clock.quote.text);
+        else {
+            const lines = root.configEntry.lines.length > 0 ? root.configEntry.lines : [Config.options.background.widgets.clock.quote.text];
+            const others = lines.filter(line => line !== root.message);
+            root.say((others.length > 0 ? others : lines)[Math.floor(Math.random() * (others.length || lines.length))]);
+        }
     }
 
     Timer {
@@ -64,7 +130,7 @@ AbstractBackgroundWidget {
         width: parent.width
         height: status === Image.Ready ? width * implicitHeight / implicitWidth : width
         source: {
-            const path = FileUtils.trimFileProtocol(root.configEntry.image).replace(/^~(?=\/)/, FileUtils.trimFileProtocol(Directories.home));
+            const path = FileUtils.trimFileProtocol(({ happy: root.configEntry.imageHappy, sleepy: root.configEntry.imageSleepy, worried: root.configEntry.imageWorried })[root.mood] || root.configEntry.image).replace(/^~(?=\/)/, FileUtils.trimFileProtocol(Directories.home));
             return `file://${path.length > 0 ? path : Directories.assetsPath + "/images/companion.png"}`;
         }
         sourceSize.width: 640
@@ -87,6 +153,14 @@ AbstractBackgroundWidget {
             NumberAnimation { target: lift; property: "y"; to: -14; duration: 140; easing.type: Easing.OutQuad }
             NumberAnimation { target: lift; property: "y"; to: 0; duration: 180; easing.type: Easing.InQuad }
         }
+    }
+
+    CompanionEmote {
+        x: root.width * 0.82
+        y: -8
+        width: 60
+        height: root.height * 0.4
+        mood: root.mood
     }
 
     Rectangle {

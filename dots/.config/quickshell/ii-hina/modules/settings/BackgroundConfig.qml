@@ -713,6 +713,10 @@ ContentPage {
                 }
             }
         }
+        CompanionSettings {
+            visible: Config.options.background.widgets.companion.enable
+            Layout.fillWidth: true
+        }
     }
 
     ContentSection {
