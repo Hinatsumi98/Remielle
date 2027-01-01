@@ -18,8 +18,9 @@ AbstractWidget {
     property bool visibleWhenLocked: false
     property var configEntry: Config.options.background.widgets[configEntryName]
     property string placementStrategy: configEntry.placementStrategy
-    property real targetX: Math.max(0, Math.min(configEntry.x, scaledScreenWidth - width))
-    property real targetY : Math.max(0, Math.min(configEntry.y, scaledScreenHeight - height))
+    readonly property real zoom: (configEntry.zoom ?? 100) / 100
+    property real targetX: Math.max(0, Math.min(configEntry.x, scaledScreenWidth - width * zoom))
+    property real targetY : Math.max(0, Math.min(configEntry.y, scaledScreenHeight - height * zoom))
     x: targetX
     y: targetY
     visible: opacity > 0
@@ -27,15 +28,20 @@ AbstractWidget {
     Behavior on opacity {
         animation: Appearance.animation.elementMoveFast.numberAnimation.createObject(this)
     }
-    scale: (draggable && containsPress) ? 1.05 : 1
+    transformOrigin: configEntry.zoom === undefined ? Item.Center : Item.TopLeft
+    scale: zoom * ((draggable && containsPress) ? 1.05 : 1)
     Behavior on scale {
         animation: Appearance.animation.elementResize.numberAnimation.createObject(this)
     }
 
-    draggable: placementStrategy === "free"
+    draggable: placementStrategy === "free" && !Config.options.background.widgetsLocked
     onReleased: {
-        root.targetX = root.x;
-        root.targetY = root.y;
+        if (!root.draggable) return;
+        const step = Config.options.background.widgetsSnap ? 20 : 1;
+        root.targetX = Math.round(root.x / step) * step;
+        root.targetY = Math.round(root.y / step) * step;
+        root.x = root.targetX;
+        root.y = root.targetY;
         configEntry.x = root.targetX;
         configEntry.y = root.targetY;
     }

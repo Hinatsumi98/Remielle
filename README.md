@@ -36,7 +36,8 @@ Wallpaper by hasune. See [CREDITS.md](CREDITS.md).
 - **Petals, screen filters and more** — Drifting petals or snow, color filters, timed silence, a Wi-Fi sharing code, a file shelf, pop-out windows and local screen time, built on ideas and code from [qscrow](https://github.com/ImmortalCrow/qscrow).
 - **Depth effect, window switcher and more** — The wallpaper's character in front of the clock, Alt+Tab with previews, reopening closed windows, drawing on the screen, a timer, a record player and gentle reminders, built on ideas and code from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx).
 - **Undo an update** — **Settings → Maintenance** can go back to the version before the last update. [CHANGELOG.md](CHANGELOG.md) lists what's new.
-- **Desktop widgets** — Optional lyrics, countdowns to birthdays or exams (also in the bar), and a small companion that sways to music and speaks up when the battery is low or a timer ends. Use your own picture in **Settings → Background**.
+- **Desktop widgets** — **Settings → Widgets** has 19 to choose from: notes, to-do, calendar, timer, clocks, pictures and stickers, music bars, lyrics, a record player, countdowns to birthdays or exams, PC usage, batteries, and a small companion that sways to music and speaks up when a timer ends. Drag, resize, lock or line them up.
+- **Window settings** — **Settings → Windows** changes gaps, corners, layout, blur, keyboard, mouse and touchpad without editing any files, with one button to go back.
 - **Calendar events** — Add .ics files or private calendar links in **Settings → Services**. Days with events get a dot, an Events tab lists what's next, and reminders arrive before each event.
 - **Screenshot history** — `Super+Print` shows recent saved screenshots to copy, edit, pin on top or send to your phone.
 - **First-run tour** — Five short pages for language, wallpaper and colors, sidebars, optional features and shortcuts. Reopen it with `Super+Shift+Alt+/`.

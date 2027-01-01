@@ -134,6 +134,10 @@ Singleton {
                 property list<var> items: [] // { name, date: "yyyy-mm-dd", yearly }
             }
 
+            property JsonObject hyprland: JsonObject {
+                property var chosen: ({}) // Option -> value, from Settings → Windows
+            }
+
             property JsonObject wellbeing: JsonObject {
                 property bool breaks: false
                 property int breakEvery: 50 // Minutes
@@ -164,6 +168,8 @@ Singleton {
             }
 
             property JsonObject background: JsonObject {
+                property bool widgetsLocked: false // Can't be dragged
+                property bool widgetsSnap: false // Line up on a grid
                 property JsonObject widgets: JsonObject {
                     property JsonObject clock: JsonObject {
                         property bool enable: true
@@ -221,6 +227,105 @@ Singleton {
                         property string placementStrategy: "free"
                         property real x: 400
                         property real y: 440
+                    }
+                    property JsonObject note: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 60
+                        property real y: 60
+                        property int zoom: 100 // Percent
+                        property string text: ""
+                    }
+                    property JsonObject todo: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 340
+                        property real y: 60
+                        property int zoom: 100 // Percent
+                    }
+                    property JsonObject calendar: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 640
+                        property real y: 60
+                        property int zoom: 100 // Percent
+                    }
+                    property JsonObject timer: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 950
+                        property real y: 60
+                        property int zoom: 100 // Percent
+                        property string mode: "pomodoro" // "pomodoro" or "countdown"
+                    }
+                    property JsonObject wordclock: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 60
+                        property real y: 300
+                        property int zoom: 100 // Percent
+                    }
+                    property JsonObject ringclock: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 320
+                        property real y: 300
+                        property int zoom: 100 // Percent
+                    }
+                    property JsonObject worldclock: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 600
+                        property real y: 420
+                        property int zoom: 100 // Percent
+                        property list<string> zones: ["Europe/London", "America/New_York", "Asia/Tokyo"]
+                    }
+                    property JsonObject photo: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 880
+                        property real y: 340
+                        property int zoom: 100 // Percent
+                        property string image: ""
+                        property string frame: "rounded" // "rounded", "circle", "polaroid" or "none"
+                        property string caption: ""
+                    }
+                    property JsonObject text: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 60
+                        property real y: 580
+                        property int zoom: 100 // Percent
+                        property string text: "The rules will not protect you, but I will."
+                        property bool card: true
+                    }
+                    property JsonObject visualizer: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 320
+                        property real y: 640
+                        property int zoom: 100 // Percent
+                    }
+                    property JsonObject resources: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 60
+                        property real y: 700
+                        property int zoom: 100 // Percent
+                    }
+                    property JsonObject batteries: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 1000
+                        property real y: 640
+                        property int zoom: 100 // Percent
+                    }
+                    property JsonObject screentime: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 1000
+                        property real y: 820
+                        property int zoom: 100 // Percent
                     }
                     property JsonObject record: JsonObject {
                         property bool enable: false

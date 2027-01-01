@@ -32,6 +32,8 @@ These came to ii-hina through [qscrow](https://github.com/ImmortalCrow/qscrow) b
 | File shelf | The idea, with new code | qscrow |
 | Screen time | The idea, with new code | [end4-enhanced](https://github.com/rubberpirate/end4-enhanced) |
 | Pop-out window | The idea, with new code | [Omarchy](https://github.com/omacom/omarchy) |
+| World clock, device batteries, music bars, pictures and stickers, your own text, locking and lining up widgets | The ideas, with new code | qscrow |
+| Windows settings page | The idea, with new code | qscrow |
 
 These came from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx) by P3DROVFX (GPL-3.0), a fork of [ii-vynx](https://github.com/vaguesyntax/ii-vynx).
 
@@ -39,6 +41,8 @@ These came from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx) by P3DROV
 |---|---|
 | Depth effect | Adapted script, with new code for the shell |
 | Reopening closed windows | Adapted code |
-| Window switcher, drawing on the screen, timer, record player, network speed, reminders and public holidays | The ideas, with new code |
+| Window switcher, drawing on the screen, timer, network speed, reminders and public holidays | The ideas, with new code |
+| Ring clock and clock in words | Adapted code |
+| Record player and most other desktop widgets | The ideas, with new code |
 
 The depth effect downloads models only when asked: [IS-Net anime](https://github.com/SkyTNT/anime-segmentation) (Apache-2.0) and a general model, both from [rembg](https://github.com/danielgatis/rembg)'s releases, and [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT). Public holidays come from [Nager.Date](https://date.nager.at).

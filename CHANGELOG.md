@@ -2,6 +2,14 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.5.0
+
+More from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx) and [qscrow](https://github.com/ImmortalCrow/qscrow), credited in CREDITS.md.
+
+- **Settings → Widgets** is a new page with every desktop widget in one place. The clock, weather, lyrics, countdowns, record player and companion moved there from Background.
+- **13 new desktop widgets**, all off until you turn them on: note, to-do, calendar, timer, clock in words, ring clock, world clock, picture or sticker, your own text, music bars, PC usage, batteries and screen time. Each can be resized, and you can lock them in place or line them up on a grid.
+- **Settings → Windows** is a new page for gaps, borders, corners, window layout, blur, shadows, keyboard, mouse, touchpad and refresh rate. Changes apply right away, stay after Gaming mode, and one button goes back to the defaults.
+
 ## 1.4.0
 
 Ideas and code from [ii-p3drovfx](https://github.com/P3DROVFX/ii-p3drovfx), credited in CREDITS.md.

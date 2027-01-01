@@ -21,6 +21,7 @@ import qs.modules.ii.background.widgets.lyrics
 import qs.modules.ii.background.widgets.countdown
 import qs.modules.ii.background.widgets.companion
 import qs.modules.ii.background.widgets.record
+import qs.modules.ii.background.widgets.desktop
 
 Variants {
     id: root
@@ -268,6 +269,15 @@ Variants {
                 DepthCutout {
                     wallpaper: wallpaper
                     wallpaperPath: bgRoot.wallpaperSafetyTriggered ? "" : CF.FileUtils.trimFileProtocol(bgRoot.wallpaperPath)
+                }
+
+                Repeater {
+                    model: DesktopWidgetCatalog.placed
+                    delegate: FadeLoader {
+                        required property var modelData
+                        shown: Config.options.background.widgets[modelData.id].enable
+                        source: `widgets/desktop/${modelData.file}.qml`
+                    }
                 }
 
                 FadeLoader {
