@@ -2,6 +2,10 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.7.1
+
+- **Security:** a link, album art address or picture name with an apostrophe in it could run a command on your PC. It could come from a copied link shown in the clipboard search, from the music a website plays, or from a wallpaper's file name. They're no longer read as commands. Please update.
+
 ## 1.7.0
 
 - **Faster helper:** some scripts have a second version in Rust that gives the same results. Finding areas for a screenshot, finding a calm spot for a widget, reading text colors for the screen translator, saving Hyprland settings, the PC usage numbers and wallpaper thumbnails use it.

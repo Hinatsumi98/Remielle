@@ -24,14 +24,15 @@ IconImage {
     Process {
         id: faviconDownloadProcess
         running: false
-        command: ["bash", "-c", `[ -f ${faviconFilePath} ] || curl -s '${root.faviconUrl}' -o '${faviconFilePath}' -L -H 'User-Agent: ${downloadUserAgent}'`]
+        // Links come from the clipboard, so they're passed as arguments and never as part of the command
+        command: ["bash", "-c", '[ -f "$2" ] || curl -sL -A "$3" -o "$2" -- "$1"', "favicon", root.faviconUrl, root.faviconFilePath, root.downloadUserAgent]
         onExited: (exitCode, exitStatus) => {
             root.urlToLoad = root.faviconFilePath
         }
     }
 
     Component.onCompleted: {
-        faviconDownloadProcess.running = true
+        if (/^[\w.-]+(:\d+)?$/.test(root.domainName)) faviconDownloadProcess.running = true
     }
 
     source: Qt.resolvedUrl(root.urlToLoad)

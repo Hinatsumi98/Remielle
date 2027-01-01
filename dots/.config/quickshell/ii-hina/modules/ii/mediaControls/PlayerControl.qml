@@ -74,7 +74,8 @@ Item { // Player instance
         id: coverArtDownloader
         property string targetFile: root.artUrl
         property string artFilePath: root.artFilePath
-        command: [ "bash", "-c", `[ -f ${artFilePath} ] || curl -4 -sSL '${targetFile}' -o '${artFilePath}'` ]
+        // Websites choose the address, so it's passed as an argument and never as part of the command
+        command: ["bash", "-c", '[ -f "$2" ] || curl -4 -sSL -o "$2" -- "$1"', "cover-art", targetFile, artFilePath]
         onExited: (exitCode, exitStatus) => {
             root.downloaded = true
         }
