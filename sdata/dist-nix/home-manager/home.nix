@@ -48,6 +48,7 @@ quickshell, home_attrs, ... }:
       dbus xorg.xlsclients # some basic things
       foot # Used in Quickshell and Hyprland config; its config is also included
       chafa # ANSI image rendering for Fastfetch
+      qrencode # Wi-Fi sharing codes
       matugen # Wallpaper-derived Material You palette generation
       kdePackages.kconfig # provide kwriteconfig6, used in install script
 

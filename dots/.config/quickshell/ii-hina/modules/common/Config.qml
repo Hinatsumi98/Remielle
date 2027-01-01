@@ -134,6 +134,14 @@ Singleton {
                 property list<var> items: [] // { name, date: "yyyy-mm-dd", yearly }
             }
 
+            property JsonObject screenFilter: JsonObject {
+                property string last: "reading"
+            }
+
+            property JsonObject screenTime: JsonObject {
+                property bool enable: false // Counts time per app, only on this computer
+            }
+
             property JsonObject scenes: JsonObject {
                 property bool showInSidebar: true
                 property bool autoGaming: false
@@ -224,6 +232,11 @@ Singleton {
                 property string wallpaperPath: ""
                 property string thumbnailPath: ""
                 property bool hideWhenFullscreen: true
+                property JsonObject ambience: JsonObject {
+                    property bool enable: false
+                    property string style: "sakura" // "sakura", "leaves", "snow", "bubbles", "fireflies"
+                    property int amount: 30
+                }
                 property JsonObject dayNight: JsonObject {
                     property bool enable: false
                     property string dayFrom: "07:00"

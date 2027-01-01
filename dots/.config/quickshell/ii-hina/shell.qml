@@ -32,6 +32,7 @@ ShellRoot {
         WallpaperRotation.load()
         Scenes.load()
         DayNight.load()
+        ScreenTime.load()
         CalendarEvents.load()
     }
 

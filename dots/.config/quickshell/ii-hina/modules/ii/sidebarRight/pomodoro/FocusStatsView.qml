@@ -7,6 +7,7 @@ import QtQuick.Layouts
 
 Item {
     id: root
+    property int page: 0 // 0 = focus, 1 = screen time
     readonly property int highest: Math.max(1, ...FocusStats.week.map(day => day.minutes))
 
     ColumnLayout {
@@ -15,19 +16,54 @@ Item {
         anchors.topMargin: 0
         spacing: 8
 
+        RowLayout {
+            Layout.alignment: Qt.AlignHCenter
+            spacing: 4
+            Repeater {
+                model: [Translation.tr("Focus"), Translation.tr("Screen time")]
+                delegate: RippleButton {
+                    id: choice
+                    required property string modelData
+                    required property int index
+                    implicitHeight: 28
+                    implicitWidth: label.implicitWidth + 24
+                    buttonRadius: height / 2
+                    toggled: root.page === choice.index
+                    onClicked: root.page = choice.index
+                    contentItem: StyledText {
+                        id: label
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                        font.pixelSize: Appearance.font.pixelSize.smaller
+                        color: choice.toggled ? Appearance.colors.colOnPrimary : Appearance.colors.colOnLayer1
+                        text: choice.modelData
+                    }
+                }
+            }
+        }
+        Loader {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            active: root.page === 1
+            visible: active
+            sourceComponent: ScreenTimeView {}
+        }
         StyledText {
+            visible: root.page === 0
             Layout.alignment: Qt.AlignHCenter
             font.pixelSize: Appearance.font.pixelSize.larger
             color: Appearance.colors.colOnLayer1
             text: FocusStats.duration(FocusStats.today.minutes)
         }
         StyledText {
+            visible: root.page === 0
             Layout.alignment: Qt.AlignHCenter
             font.pixelSize: Appearance.font.pixelSize.smaller
             color: Appearance.colors.colSubtext
             text: Translation.tr("Today: %1 sessions • Last 7 days: %2").arg(FocusStats.today.sessions).arg(FocusStats.duration(FocusStats.weekMinutes))
         }
         RowLayout {
+            visible: root.page === 0
             Layout.fillWidth: true
             Layout.fillHeight: true
             spacing: 8

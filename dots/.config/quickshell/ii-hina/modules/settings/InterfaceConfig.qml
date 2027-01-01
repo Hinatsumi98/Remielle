@@ -145,6 +145,29 @@ ContentPage {
     }
 
     ContentSection {
+        icon: "eyeglasses"
+        title: Translation.tr("Screen filter and screen time")
+
+        ConfigSelectionArray {
+            currentValue: ScreenFilter.active
+            onSelected: newValue => ScreenFilter.apply(newValue)
+            options: [{ displayName: Translation.tr("Off"), icon: "block", value: "" },
+                ...ScreenFilter.filters.map(filter => ({ displayName: filter.name, icon: filter.icon, value: filter.id }))]
+        }
+        ConfigSwitch {
+            buttonIcon: "hourglass_top"
+            text: Translation.tr("Count time per app")
+            checked: Config.options.screenTime.enable
+            onCheckedChanged: {
+                Config.options.screenTime.enable = checked;
+            }
+            StyledToolTip {
+                text: Translation.tr("Shown in the right sidebar under Timer → Stats. Stays on this computer, for 30 days.")
+            }
+        }
+    }
+
+    ContentSection {
         icon: "lock"
         title: Translation.tr("Lock screen")
 

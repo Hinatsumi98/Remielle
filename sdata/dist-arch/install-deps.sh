@@ -104,6 +104,7 @@ install_ii_hina_terminal_deps(){
   local -a pkgs=()
   command -v fastfetch >/dev/null 2>&1 || pkgs+=(fastfetch)
   command -v chafa >/dev/null 2>&1 || pkgs+=(chafa)
+  command -v qrencode >/dev/null 2>&1 || pkgs+=(qrencode)
   command -v matugen >/dev/null 2>&1 || pkgs+=(matugen)
   command -v magick >/dev/null 2>&1 || pkgs+=(imagemagick)
   command -v kate >/dev/null 2>&1 || pkgs+=(kate)

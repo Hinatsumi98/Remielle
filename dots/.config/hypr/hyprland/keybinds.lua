@@ -32,6 +32,7 @@ hl.bind("SUPER + Slash", hl.dsp.global("quickshell:cheatsheetToggle"), { descrip
 hl.bind("SUPER + K", hl.dsp.global("quickshell:oskToggle"), { description = "Shell: Toggle on-screen keyboard" })
 hl.bind("SUPER + M", hl.dsp.global("quickshell:mediaControlsToggle"), { description = "Shell: Toggle media controls" })
 hl.bind("SUPER + G", hl.dsp.global("quickshell:overlayToggle"), { description = "Shell: Toggle widget overlay" })
+hl.bind("SUPER + SHIFT + F", hl.dsp.global("quickshell:shelfToggle"), { description = "Shell: Toggle file shelf" })
 hl.bind("CTRL + ALT + Delete", hl.dsp.global("quickshell:sessionToggle"), { description = "Shell: Toggle session menu" })
 hl.bind("SUPER + J", hl.dsp.global("quickshell:barToggle"), { description = "Shell: Toggle bar" })
 hl.bind("CTRL + ALT + Delete", hl.dsp.exec_cmd(qsIsAlive .. " || pkill wlogout || wlogout -p layer-shell"))
@@ -190,6 +191,26 @@ hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "t
 hl.bind("SUPER + ALT + F", hl.dsp.window.fullscreen_state({ internal = 0, client = 3, action = "toggle" }),
     { description = "Window: Fullscreen spoof" })
 hl.bind("SUPER + P", hl.dsp.window.pin(), { description = "Window: Pin" })
+--# Small floating window that follows you to every workspace, and back again (idea from Omarchy, by way of qscrow)
+hl.bind("SUPER + SHIFT + O", function()
+    local win = hl.get_active_window()
+    if not win then return end
+    if win.pinned then
+        hl.dispatch(hl.dsp.window.pin())
+        if win.floating then hl.dispatch(hl.dsp.window.float({ action = "toggle" })) end
+        return
+    end
+    local mon = hl.get_active_monitor()
+    local scale = mon and mon.scale or 1
+    if not win.floating then hl.dispatch(hl.dsp.window.float({ action = "toggle" })) end
+    hl.dispatch(hl.dsp.window.resize({
+        x = math.floor((mon and mon.width or 1920) / scale * 0.4),
+        y = math.floor((mon and mon.height or 1080) / scale * 0.4),
+        relative = false
+    }))
+    hl.dispatch(hl.dsp.window.center())
+    hl.dispatch(hl.dsp.window.pin())
+end, { description = "Window: Pop out / put back" })
 
 --#/# bind = SUPER+ALT, Hash,, -- Send to workspace -- (1, 2, 3,...)
 for i = 1, 10 do

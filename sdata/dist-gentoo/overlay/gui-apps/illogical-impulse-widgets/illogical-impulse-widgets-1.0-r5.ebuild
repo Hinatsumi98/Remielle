@@ -15,6 +15,7 @@ RDEPEND="
 	dev-libs/glib
 	media-gfx/imagemagick
 	media-gfx/chafa
+	media-gfx/qrencode
 	x11-misc/matugen
 	gui-apps/hyprlock
 	gui-apps/hyprpicker

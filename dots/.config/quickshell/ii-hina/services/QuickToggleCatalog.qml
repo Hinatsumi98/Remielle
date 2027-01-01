@@ -34,7 +34,10 @@ Singleton {
         { type: "musicRecognition", name: Translation.tr("Identify Music"), icon: "music_cast" },
         { type: "antiFlashbang", name: Translation.tr("Anti-flashbang"), icon: "flash_off" },
         { type: "updates", name: Translation.tr("Updates"), icon: "update" },
-        { type: "kdeConnect", name: Translation.tr("Phone"), icon: "smartphone" }
+        { type: "kdeConnect", name: Translation.tr("Phone"), icon: "smartphone" },
+        { type: "ambience", name: Translation.tr("Petals"), icon: "local_florist" },
+        { type: "screenFilter", name: Translation.tr("Screen filter"), icon: "eyeglasses" },
+        { type: "shelf", name: Translation.tr("File shelf"), icon: "shelves" }
     ]
     readonly property list<string> types: root.all.map(entry => entry.type)
     readonly property list<string> disabledTypes: {

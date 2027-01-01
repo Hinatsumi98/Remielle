@@ -32,6 +32,7 @@ Singleton {
 
     function duration(minutes) {
         const hours = Math.floor(minutes / 60);
+        if (hours > 0 && minutes % 60 === 0) return Translation.tr("%1 h").arg(hours);
         return hours > 0 ? Translation.tr("%1 h %2 min").arg(hours).arg(minutes % 60) : Translation.tr("%1 min").arg(minutes);
     }
 

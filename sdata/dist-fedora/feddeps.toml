@@ -195,6 +195,7 @@ packages = [
   "glib2",
   "ImageMagick",
   "chafa",
+  "qrencode",
   "hyprlock",
   "hyprpicker",
   "songrec",

@@ -10,9 +10,10 @@ import Quickshell
 WindowDialog {
     id: root
     backgroundHeight: 600
+    property bool sharing: false
 
     WindowDialogTitle {
-        text: Translation.tr("Connect to Wi-Fi")
+        text: root.sharing ? Translation.tr("Share Wi-Fi") : Translation.tr("Connect to Wi-Fi")
     }
     WindowDialogSeparator {
         visible: !Network.wifiScanning
@@ -25,7 +26,15 @@ WindowDialog {
         Layout.leftMargin: -Appearance.rounding.large
         Layout.rightMargin: -Appearance.rounding.large
     }
+    Loader {
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        active: root.sharing
+        visible: active
+        sourceComponent: WifiShare {}
+    }
     ListView {
+        visible: !root.sharing
         Layout.fillHeight: true
         Layout.fillWidth: true
         Layout.topMargin: -15
@@ -53,6 +62,12 @@ WindowDialog {
                 Quickshell.execDetached(["bash", "-c", `${Network.ethernet ? Config.options.apps.networkEthernet : Config.options.apps.network}`]);
                 GlobalStates.sidebarRightOpen = false;
             }
+        }
+
+        DialogButton {
+            visible: Network.wifi || root.sharing
+            buttonText: root.sharing ? Translation.tr("Back") : Translation.tr("Share")
+            onClicked: root.sharing = !root.sharing
         }
 
         Item {

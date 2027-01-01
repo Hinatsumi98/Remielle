@@ -18,3 +18,17 @@ If you know who drew the ones without an artist, or you made one of these and wa
 ## Desktop companion
 
 The default companion (`dots/.config/quickshell/ii-hina/assets/images/companion.png`) is an original character drawn by a friend of Hinatsumi98 and included with their permission. The picture was modified with Gemini, then cropped for the desktop.
+
+## Features from other projects
+
+These came to ii-hina through [qscrow](https://github.com/ImmortalCrow/qscrow) by ImmortalCrow (GPL-3.0, like ii-hina), which credits the original ideas as listed.
+
+| Feature | What was used | Original idea |
+|---|---|---|
+| Screen filters | The shader files, and how they're applied | [HyDE](https://github.com/HyDE-Project/HyDE) |
+| Silence for a while | Adapted code | [Kazahana](https://github.com/NeshHari/Kazahana) |
+| Wi-Fi sharing code | Adapted script | qscrow |
+| Petals, leaves, snow, bubbles and fireflies | The idea and styles, with new code and drawings | [Kazahana](https://github.com/NeshHari/Kazahana) |
+| File shelf | The idea, with new code | qscrow |
+| Screen time | The idea, with new code | [end4-enhanced](https://github.com/rubberpirate/end4-enhanced) |
+| Pop-out window | The idea, with new code | [Omarchy](https://github.com/omacom/omarchy) |

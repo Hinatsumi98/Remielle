@@ -2,6 +2,19 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.3.0
+
+Ideas and code from [qscrow](https://github.com/ImmortalCrow/qscrow), credited in CREDITS.md. Everything new is off until you use it.
+
+- **Petals and snow:** sakura, leaves, snow, bubbles or fireflies drifting over the wallpaper (Settings → Background).
+- **Screen filters:** paper, warm, extra dim, vivid, grayscale, old TV and inverted (Settings → Interface).
+- **Silence for a while:** right-click the notification bell for 30 minutes, 1 hour, 2 hours or until 7:00.
+- **Share Wi-Fi:** the Wi-Fi window can show a code for phones to scan.
+- **File shelf:** put files aside and drag them out somewhere else (`Super + Shift + F`).
+- **Pop-out window:** a small window that follows you to every workspace (`Super + Shift + O`).
+- **Screen time:** how long you used each app today, kept only on your PC (Timer → Stats).
+- New tiles for petals, screen filters and the shelf can be added in the right sidebar's edit mode.
+
 ## 1.2.0
 
 - **Add events by typing:** "Dentist Friday 3pm" or "Gym every Monday 18:00" in the right sidebar's Events tab. They stay on your PC and remind you like other events.

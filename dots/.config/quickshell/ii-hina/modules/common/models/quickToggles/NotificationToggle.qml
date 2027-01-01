@@ -8,7 +8,7 @@ import qs.modules.common.widgets
 
 QuickToggleModel {
     name: Translation.tr("Notifications")
-    statusText: toggled ? Translation.tr("Show") : Translation.tr("Silent")
+    statusText: toggled ? Translation.tr("Show") : TimedDnd.remaining || Translation.tr("Silent")
     toggled: !Notifications.silent
     icon: toggled ? "notifications_active" : "notifications_paused"
 
@@ -16,5 +16,7 @@ QuickToggleModel {
         Notifications.silent = !Notifications.silent;
     }
 
-    tooltipText: Translation.tr("Show notifications")
+    altAction: () => TimedDnd.cycle()
+
+    tooltipText: Translation.tr("Show notifications | Right-click to silence for a while")
 }

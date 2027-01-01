@@ -21,6 +21,7 @@
 - **Automatic Gaming and day/night** — The Gaming scene can turn on by itself when a game starts, and wallpaper and light/dark colors can follow the time of day.
 - **Typed events and focus stats** — Type "Dentist Friday 3pm" in the Events tab to add a local event with a reminder, and see your Pomodoro sessions for the last 7 days.
 - **Lock screen extras** — Lyrics, the companion and your next event can show while locked. All are off by default.
+- **Petals, screen filters and more** — Drifting petals or snow, color filters, timed silence, a Wi-Fi sharing code, a file shelf, pop-out windows and local screen time, built on ideas and code from [qscrow](https://github.com/ImmortalCrow/qscrow).
 - **Undo an update** — **Settings → Maintenance** can go back to the version before the last update. [CHANGELOG.md](CHANGELOG.md) lists what's new.
 - **Desktop widgets** — Optional lyrics, countdowns to birthdays or exams (also in the bar), and a small companion that sways to music and speaks up when the battery is low or a timer ends. Use your own picture for her in **Settings → Background**.
 - **Calendar events** — Add .ics files or private calendar links in **Settings → Services**. Days with events get a dot, an Events tab lists what's next, and reminders arrive before each event.
@@ -79,10 +80,12 @@ Installed extras include the `ii-hina` Quickshell config under `~/.config/quicks
 | `Super + Alt + W` | Skwd-wall wallpaper selector |
 | `Super + Enter` | Terminal |
 | `Super + I` | Settings app |
+| `Super + Shift + F` | File shelf |
+| `Super + Shift + O` | Pop out a window, or put it back |
 
 ## Credits & License
 
 - Based on [end-4/dots-hyprland](https://github.com/end-4/dots-hyprland) (`illogical-impulse`), with [Quickshell](https://quickshell.outfoxxed.me/).
 - Bundled default wallpaper: *Northern Twilight / 北国朝暮* by 乃乃 (pwboss, 2026.12). Artwork rights belong to their respective creators.
-- The artists of the bundled wallpapers are listed in [CREDITS.md](CREDITS.md).
+- The artists of the bundled wallpapers, and the projects some features come from, are listed in [CREDITS.md](CREDITS.md).
 - Licensed under **GPL-3.0** — see [LICENSE](/LICENSE).

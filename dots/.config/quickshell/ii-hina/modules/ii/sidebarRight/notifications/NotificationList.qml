@@ -54,6 +54,10 @@ Item {
             onClicked: () => {
                 Notifications.silent = !Notifications.silent;
             }
+            altAction: () => TimedDnd.cycle()
+            StyledToolTip {
+                text: [Translation.tr("Silent"), TimedDnd.remaining || Translation.tr("Right-click to silence for a while")].join(" • ")
+            }
         }
         NotificationStatusButton {
             enabled: false

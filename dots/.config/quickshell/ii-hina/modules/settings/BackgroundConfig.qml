@@ -720,6 +720,46 @@ ContentPage {
     }
 
     ContentSection {
+        icon: "local_florist"
+        title: Translation.tr("Petals and snow")
+
+        ConfigSwitch {
+            buttonIcon: "check"
+            text: Translation.tr("Let them drift over the wallpaper")
+            checked: Config.options.background.ambience.enable
+            onCheckedChanged: {
+                Config.options.background.ambience.enable = checked;
+            }
+        }
+        ConfigSelectionArray {
+            visible: Config.options.background.ambience.enable
+            currentValue: Config.options.background.ambience.style
+            onSelected: newValue => {
+                Config.options.background.ambience.style = newValue;
+            }
+            options: [
+                { displayName: Translation.tr("Sakura"), icon: "local_florist", value: "sakura" },
+                { displayName: Translation.tr("Leaves"), icon: "eco", value: "leaves" },
+                { displayName: Translation.tr("Snow"), icon: "ac_unit", value: "snow" },
+                { displayName: Translation.tr("Bubbles"), icon: "bubble_chart", value: "bubbles" },
+                { displayName: Translation.tr("Fireflies"), icon: "flare", value: "fireflies" }
+            ]
+        }
+        ConfigSpinBox {
+            visible: Config.options.background.ambience.enable
+            icon: "density_medium"
+            text: Translation.tr("How many")
+            value: Config.options.background.ambience.amount
+            from: 5
+            to: 100
+            stepSize: 5
+            onValueChanged: {
+                Config.options.background.ambience.amount = value;
+            }
+        }
+    }
+
+    ContentSection {
         icon: "routine"
         title: Translation.tr("Day and night")
 

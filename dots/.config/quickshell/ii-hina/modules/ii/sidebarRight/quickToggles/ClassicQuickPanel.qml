@@ -43,5 +43,8 @@ AbstractQuickPanel {
         IdleInhibitor { visible: QuickToggleCatalog.isEnabled("idleInhibitor") }
         EasyEffectsToggle { visible: QuickToggleCatalog.isEnabled("easyEffects") && EasyEffects.available }
         CloudflareWarp {}
+        AmbienceButton { visible: QuickToggleCatalog.isEnabled("ambience") }
+        ScreenFilterButton { visible: QuickToggleCatalog.isEnabled("screenFilter") }
+        ShelfButton { visible: QuickToggleCatalog.isEnabled("shelf") }
     }
 }
