@@ -4,7 +4,7 @@
 Usage: backup.py export <file>
        backup.py import <file>
 
-The file is plain JSON. It never contains Danbooru or other API keys, clipboard pins, or the commands
+The file is plain JSON. It never contains API keys, calendar links, clipboard pins, or the commands
 ii-hina runs to open apps, and an import can only write the files listed in FILES.
 """
 import json
@@ -66,7 +66,10 @@ def collect():
                 data[name] = swap(read(path, kind), str(HOME), HOME_MARK)
             except (OSError, ValueError) as error:
                 fail(f"Couldn't read {path.name}: {error}")
-    data.get("settings", {}).pop("apps", None)
+    settings = data.get("settings", {})
+    settings.pop("apps", None)
+    if isinstance(settings.get("calendar"), dict):  # Private calendar links work like passwords
+        settings["calendar"]["sources"] = [source for source in settings["calendar"].get("sources", []) if "://" not in source]
     return data
 
 
@@ -109,6 +112,9 @@ def restore(source):
             content.pop("apps", None)
             if "apps" in current:
                 content["apps"] = current["apps"]
+            if isinstance(content.get("calendar"), dict):  # Links aren't in backups, so keep the ones here
+                sources = (current.get("calendar") or {}).get("sources", [])
+                content["calendar"]["sources"] = list(dict.fromkeys(content["calendar"].get("sources", []) + sources))
             # The backup has no pictures, so keep the wallpaper if the old one isn't here
             background = content.get("background")
             if isinstance(background, dict):

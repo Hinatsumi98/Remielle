@@ -24,6 +24,7 @@ Singleton {
         { type: "gameMode", name: Translation.tr("Game mode"), icon: "gamepad" },
         { type: "gooner", name: Translation.tr("Gooner mode"), icon: "seat_read" },
         { type: "screenSnip", name: Translation.tr("Screen snip"), icon: "screenshot_region" },
+        { type: "screenshots", name: Translation.tr("Screenshots"), icon: "photo_library" },
         { type: "colorPicker", name: Translation.tr("Color picker"), icon: "colorize" },
         { type: "onScreenKeyboard", name: Translation.tr("Virtual Keyboard"), icon: "keyboard" },
         { type: "mic", name: Translation.tr("Audio input"), icon: "mic" },

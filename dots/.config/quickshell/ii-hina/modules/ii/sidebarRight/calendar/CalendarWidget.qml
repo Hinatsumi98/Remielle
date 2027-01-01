@@ -12,6 +12,11 @@ Item {
     property var viewingDate: CalendarLayout.getDateInXMonthsTime(monthShift)
     property var calendarLayout: CalendarLayout.getCalendarLayout(viewingDate, monthShift === 0)
     width: calendarColumn.width
+
+    function dateAt(cell) {
+        const first = new Date(viewingDate.getFullYear(), viewingDate.getMonth(), 1);
+        return new Date(first.getFullYear(), first.getMonth(), 1 - (first.getDay() + 6) % 7 + cell);
+    }
     implicitHeight: calendarColumn.height + 10 * 2
 
     Keys.onPressed: (event) => {
@@ -114,6 +119,7 @@ Item {
                     delegate: CalendarDayButton {
                         day: calendarLayout[modelData][index].day
                         isToday: calendarLayout[modelData][index].today
+                        events: CalendarEvents.on(dateAt(modelData * 7 + index))
                     }
                 }
             }

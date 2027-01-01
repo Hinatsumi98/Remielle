@@ -14,9 +14,10 @@ Rectangle {
     color: Appearance.colors.colLayer1
     clip: true
     implicitHeight: collapsed ? collapsedBottomWidgetGroupRow.implicitHeight : 350
-    property int selectedTab: Persistent.states.sidebar.bottomGroup.tab
+    property int selectedTab: Math.min(Persistent.states.sidebar.bottomGroup.tab, root.tabs.length - 1)
     property int previousIndex: -1
     property bool collapsed: Persistent.states.sidebar.bottomGroup.collapsed
+    readonly property bool hasCalendars: CalendarEvents.sources.length > 0 // Separate, so the tabs aren't rebuilt whenever settings are saved
     property var tabs: [
         {
             "type": "calendar",
@@ -36,6 +37,12 @@ Rectangle {
             "icon": "schedule",
             "widget": "pomodoro/PomodoroWidget.qml"
         },
+        ...(root.hasCalendars ? [{
+            "type": "events",
+            "name": Translation.tr("Events"),
+            "icon": "event_note",
+            "widget": "calendar/EventsWidget.qml"
+        }] : [])
     ]
 
     Behavior on implicitHeight {
@@ -71,9 +78,9 @@ Rectangle {
     Keys.onPressed: event => {
         if ((event.key === Qt.Key_PageDown || event.key === Qt.Key_PageUp) && event.modifiers === Qt.ControlModifier) {
             if (event.key === Qt.Key_PageDown) {
-                root.selectedTab = Math.min(root.selectedTab + 1, root.tabs.length - 1);
+                Persistent.states.sidebar.bottomGroup.tab = Math.min(root.selectedTab + 1, root.tabs.length - 1);
             } else if (event.key === Qt.Key_PageUp) {
-                root.selectedTab = Math.max(root.selectedTab - 1, 0);
+                Persistent.states.sidebar.bottomGroup.tab = Math.max(root.selectedTab - 1, 0);
             }
             event.accepted = true;
         }
@@ -165,7 +172,6 @@ Rectangle {
                         buttonText: modelData.name
                         buttonIcon: modelData.icon
                         onPressed: {
-                            root.selectedTab = index;
                             Persistent.states.sidebar.bottomGroup.tab = index;
                         }
                     }

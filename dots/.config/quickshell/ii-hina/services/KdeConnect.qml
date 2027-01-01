@@ -43,6 +43,10 @@ Singleton {
         root.run(device, ["--send-clipboard"]);
     }
 
+    function sendFile(device, path) {
+        root.run(device, ["--share", path]);
+    }
+
     function sendFiles(device) {
         Quickshell.execDetached(["bash", "-c",
             'kdialog --title "$2" --multiple --separate-output --getopenfilename "$HOME" | while IFS= read -r file; do [ -n "$file" ] && kdeconnect-cli --device "$1" --share "$file"; done',

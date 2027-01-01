@@ -38,6 +38,33 @@ ContentPage {
     }
 
     ContentSection {
+        icon: "calendar_month"
+        title: Translation.tr("Calendar")
+
+        StyledText {
+            Layout.fillWidth: true
+            wrapMode: Text.WordWrap
+            color: Appearance.colors.colSubtext
+            text: Translation.tr("Shows events in the right sidebar. In Google Calendar the link is called \"Secret address in iCal format\". Keep it private, anyone who has it can read your calendar.")
+        }
+        CalendarSourceEditor {
+            Layout.fillWidth: true
+        }
+        ConfigSpinBox {
+            visible: Config.options.calendar.sources.length > 0
+            icon: "notifications"
+            text: Translation.tr("Remind me this many minutes before (-1 for never)")
+            value: Config.options.calendar.reminder
+            from: -1
+            to: 1440
+            stepSize: 1
+            onValueChanged: {
+                Config.options.calendar.reminder = value;
+            }
+        }
+    }
+
+    ContentSection {
         icon: "music_cast"
         title: Translation.tr("Music Recognition")
 

@@ -32,13 +32,22 @@ Singleton {
     function daysUntil(item) {
         const date = root.parse(item.date);
         if (!date) return -1;
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const today = root.today();
         if (item.yearly && date < today) {
             date.setFullYear(today.getFullYear());
             if (date < today) date.setFullYear(today.getFullYear() + 1);
         }
-        return Math.max(-1, Math.round((date - today) / 86400000)); // Rounded, because of daylight saving time
+        return Math.max(-1, root.daysFromToday(date));
+    }
+
+    function today() {
+        const now = new Date();
+        return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function daysFromToday(date) {
+        const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+        return Math.round((day - root.today()) / 86400000); // Rounded, because of daylight saving time
     }
 
     function label(days) {

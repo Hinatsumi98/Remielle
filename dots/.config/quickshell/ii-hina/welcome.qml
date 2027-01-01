@@ -23,6 +23,14 @@ ApplicationWindow {
     property string firstRunFileContent: "This file is just here to confirm you've been greeted :>"
     property real contentPadding: 8
     property bool showNextTime: false
+    property int step: 0
+    readonly property var steps: [
+        { title: Translation.tr("Hi there! First things first..."), page: startPage },
+        { title: Translation.tr("Make it yours"), page: lookPage },
+        { title: Translation.tr("The sidebars"), page: sidebarPage },
+        { title: Translation.tr("Turn on what you like"), page: optionsPage },
+        { title: Translation.tr("Good to know"), page: shortcutPage }
+    ]
     visible: true
     onClosing: {
         Quickshell.execDetached(["notify-send", Translation.tr("Welcome app"), Translation.tr("Enjoy! You can reopen the welcome app any time with <tt>Super+Shift+Alt+/</tt>. To open the settings app, hit <tt>Super+I</tt>"), "-a", "Shell"]);
@@ -65,7 +73,7 @@ ApplicationWindow {
                     leftMargin: 12
                 }
                 color: Appearance.colors.colOnLayer0
-                text: Translation.tr("Hi there! First things first...")
+                text: root.steps[root.step].title
                 font {
                     family: Appearance.font.family.title
                     pixelSize: Appearance.font.pixelSize.title
@@ -118,8 +126,6 @@ ApplicationWindow {
             border.width: 1
             border.color: Appearance.glass.border
             radius: Appearance.rounding.windowRounding - root.contentPadding
-            implicitHeight: contentColumn.implicitHeight
-            implicitWidth: contentColumn.implicitWidth
             Layout.fillWidth: true
             Layout.fillHeight: true
 
@@ -128,243 +134,381 @@ ApplicationWindow {
                 radius: parent.radius
             }
 
-            ContentPage {
-                id: contentColumn
+            Loader {
                 anchors.fill: parent
+                sourceComponent: root.steps[root.step].page
+            }
+        }
 
-                ContentSection {
-                    Layout.fillWidth: true
-                    icon: "language"
-                    title: Translation.tr("Language")
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.margins: 4
+            spacing: 8
+            RippleButtonWithIcon {
+                opacity: root.step > 0 ? 1 : 0
+                enabled: root.step > 0
+                materialIcon: "arrow_back"
+                mainText: Translation.tr("Back")
+                onClicked: root.step--
+            }
+            Item {
+                Layout.fillWidth: true
+            }
+            Repeater {
+                model: root.steps.length
+                delegate: Rectangle {
+                    required property int index
+                    implicitWidth: index === root.step ? 22 : 8
+                    implicitHeight: 8
+                    radius: 4
+                    color: index === root.step ? Appearance.colors.colPrimary : Appearance.glass.borderStrong
+                }
+            }
+            Item {
+                Layout.fillWidth: true
+            }
+            RippleButtonWithIcon {
+                readonly property bool last: root.step === root.steps.length - 1
+                materialIcon: last ? "check" : "arrow_forward"
+                mainText: last ? Translation.tr("Done") : Translation.tr("Next")
+                onClicked: last ? root.close() : root.step++
+            }
+        }
+    }
 
+    Component {
+        id: startPage
+        ContentPage {
+            forceWidth: true
+            baseWidth: 700
+            ContentSection {
+                Layout.fillWidth: true
+                icon: "language"
+                title: Translation.tr("Language")
+
+                ContentSubsection {
+                    title: Translation.tr("Select language")
+                    ConfigSelectionArray {
+                        id: languageSelector
+                        currentValue: Config.options.language.ui
+                        onSelected: newValue => {
+                            Config.options.language.ui = newValue;
+                        }
+                        options: [
+                            {
+                                displayName: Translation.tr("Auto (System)"),
+                                value: "auto"
+                            },
+                            ...Translation.allAvailableLanguages.map(lang => {
+                                return {
+                                    displayName: lang,
+                                    value: lang
+                                };
+                            })]
+                    }
+                }
+            }
+
+            ContentSection {
+                icon: "screenshot_monitor"
+                title: Translation.tr("Bar")
+
+                ConfigRow {
                     ContentSubsection {
-                        title: Translation.tr("Select language")
+                        title: Translation.tr("Bar position")
                         ConfigSelectionArray {
-                            id: languageSelector
-                            currentValue: Config.options.language.ui
+                            currentValue: (Config.options.bar.bottom ? 1 : 0) | (Config.options.bar.vertical ? 2 : 0)
                             onSelected: newValue => {
-                                Config.options.language.ui = newValue;
+                                Config.options.bar.bottom = (newValue & 1) !== 0;
+                                Config.options.bar.vertical = (newValue & 2) !== 0;
                             }
                             options: [
                                 {
-                                    displayName: Translation.tr("Auto (System)"),
-                                    value: "auto"
+                                    displayName: Translation.tr("Top"),
+                                    icon: "arrow_upward",
+                                    value: 0 // bottom: false, vertical: false
                                 },
-                                ...Translation.allAvailableLanguages.map(lang => {
-                                    return {
-                                        displayName: lang,
-                                        value: lang
-                                    };
-                                })]
+                                {
+                                    displayName: Translation.tr("Left"),
+                                    icon: "arrow_back",
+                                    value: 2 // bottom: false, vertical: true
+                                },
+                                {
+                                    displayName: Translation.tr("Bottom"),
+                                    icon: "arrow_downward",
+                                    value: 1 // bottom: true, vertical: false
+                                },
+                                {
+                                    displayName: Translation.tr("Right"),
+                                    icon: "arrow_forward",
+                                    value: 3 // bottom: true, vertical: true
+                                }
+                            ]
                         }
                     }
+                    ContentSubsection {
+                        title: Translation.tr("Bar style")
 
-                    NoticeBox {
-                        Layout.fillWidth: true
-                        text: Translation.tr("Language not listed or incomplete translations?\nYou can choose to generate translations for it with Gemini.\n1. Open the left sidebar with Super+A, set model to Gemini (if it isn't already)\n2. Type /key, hit Enter and follow the instructions\n3. Type /key YOUR_API_KEY\n4. Type the locale of your language below and press Generate")
-                    }
-
-                }
-
-                ContentSection {
-                    icon: "screenshot_monitor"
-                    title: Translation.tr("Bar")
-
-                    ConfigRow {
-                        ContentSubsection {
-                            title: Translation.tr("Bar position")
-                            ConfigSelectionArray {
-                                currentValue: (Config.options.bar.bottom ? 1 : 0) | (Config.options.bar.vertical ? 2 : 0)
-                                onSelected: newValue => {
-                                    Config.options.bar.bottom = (newValue & 1) !== 0;
-                                    Config.options.bar.vertical = (newValue & 2) !== 0;
-                                }
-                                options: [
-                                    {
-                                        displayName: Translation.tr("Top"),
-                                        icon: "arrow_upward",
-                                        value: 0 // bottom: false, vertical: false
-                                    },
-                                    {
-                                        displayName: Translation.tr("Left"),
-                                        icon: "arrow_back",
-                                        value: 2 // bottom: false, vertical: true
-                                    },
-                                    {
-                                        displayName: Translation.tr("Bottom"),
-                                        icon: "arrow_downward",
-                                        value: 1 // bottom: true, vertical: false
-                                    },
-                                    {
-                                        displayName: Translation.tr("Right"),
-                                        icon: "arrow_forward",
-                                        value: 3 // bottom: true, vertical: true
-                                    }
-                                ]
+                        ConfigSelectionArray {
+                            currentValue: Config.options.bar.cornerStyle
+                            onSelected: newValue => {
+                                Config.options.bar.cornerStyle = newValue; // Update local copy
                             }
-                        }
-                        ContentSubsection {
-                            title: Translation.tr("Bar style")
-
-                            ConfigSelectionArray {
-                                currentValue: Config.options.bar.cornerStyle
-                                onSelected: newValue => {
-                                    Config.options.bar.cornerStyle = newValue; // Update local copy
+                            options: [
+                                {
+                                    displayName: Translation.tr("Hug"),
+                                    icon: "line_curve",
+                                    value: 0
+                                },
+                                {
+                                    displayName: Translation.tr("Float"),
+                                    icon: "page_header",
+                                    value: 1
+                                },
+                                {
+                                    displayName: Translation.tr("Rect"),
+                                    icon: "toolbar",
+                                    value: 2
                                 }
-                                options: [
-                                    {
-                                        displayName: Translation.tr("Hug"),
-                                        icon: "line_curve",
-                                        value: 0
-                                    },
-                                    {
-                                        displayName: Translation.tr("Float"),
-                                        icon: "page_header",
-                                        value: 1
-                                    },
-                                    {
-                                        displayName: Translation.tr("Rect"),
-                                        icon: "toolbar",
-                                        value: 2
-                                    }
-                                ]
-                            }
+                            ]
                         }
                     }
                 }
+            }
+        }
+    }
 
-                ContentSection {
-                    icon: "format_paint"
-                    title: Translation.tr("Style & wallpaper")
+    Component {
+        id: lookPage
+        ContentPage {
+            forceWidth: true
+            baseWidth: 700
+            ContentSection {
+                icon: "format_paint"
+                title: Translation.tr("Style & wallpaper")
 
-                    RowLayout {
-                        Layout.alignment: Qt.AlignHCenter
-                        RippleButtonWithIcon {
-                            materialIcon: "wallpaper"
-                            StyledToolTip {
-                                text: Translation.tr("Pick wallpaper image on your system")
-                            }
-                            onClicked: {
-                                Quickshell.execDetached([`${Directories.wallpaperSwitchScriptPath}`]);
-                            }
-                            mainContentComponent: Component {
+                RowLayout {
+                    Layout.alignment: Qt.AlignHCenter
+                    RippleButtonWithIcon {
+                        materialIcon: "wallpaper"
+                        StyledToolTip {
+                            text: Translation.tr("Pick wallpaper image on your system")
+                        }
+                        onClicked: {
+                            Quickshell.execDetached([`${Directories.wallpaperSwitchScriptPath}`]);
+                        }
+                        mainContentComponent: Component {
+                            RowLayout {
+                                spacing: 10
+                                StyledText {
+                                    font.pixelSize: Appearance.font.pixelSize.small
+                                    text: Translation.tr("Choose file")
+                                    color: Appearance.colors.colOnSecondaryContainer
+                                }
                                 RowLayout {
-                                    spacing: 10
-                                    StyledText {
-                                        font.pixelSize: Appearance.font.pixelSize.small
-                                        text: Translation.tr("Choose file")
-                                        color: Appearance.colors.colOnSecondaryContainer
+                                    spacing: 3
+                                    KeyboardKey {
+                                        key: "Ctrl"
                                     }
-                                    RowLayout {
-                                        spacing: 3
-                                        KeyboardKey {
-                                            key: "Ctrl"
-                                        }
-                                        KeyboardKey {
-                                            key: "󰖳"
-                                        }
-                                        StyledText {
-                                            Layout.alignment: Qt.AlignVCenter
-                                            text: "+"
-                                        }
-                                        KeyboardKey {
-                                            key: "T"
-                                        }
+                                    KeyboardKey {
+                                        key: "󰖳"
+                                    }
+                                    StyledText {
+                                        Layout.alignment: Qt.AlignVCenter
+                                        text: "+"
+                                    }
+                                    KeyboardKey {
+                                        key: "T"
                                     }
                                 }
                             }
                         }
                     }
-
-                    NoticeBox {
-                        Layout.fillWidth: true
-                        text: Translation.tr("Change any time later with /wallpaper in the launcher\nIf the shell needs a refresh:\n    1. Open the right sidebar with Super+N\n    2. Click \"Reload Hyprland & Quickshell\" in the top-right corner")
-                    }
                 }
 
-                ContentSection {
-                    icon: "info"
-                    title: Translation.tr("Info")
-
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 5
-
-                        RippleButtonWithIcon {
-                            materialIcon: "keyboard_alt"
-                            onClicked: {
-                                Quickshell.execDetached(["qs", "-p", Quickshell.shellPath(""), "ipc", "call", "cheatsheet", "toggle"]);
-                            }
-                            mainContentComponent: Component {
-                                RowLayout {
-                                    spacing: 10
-                                    StyledText {
-                                        font.pixelSize: Appearance.font.pixelSize.small
-                                        text: Translation.tr("Keybinds")
-                                        color: Appearance.colors.colOnSecondaryContainer
-                                    }
-                                    RowLayout {
-                                        spacing: 3
-                                        KeyboardKey {
-                                            key: "󰖳"
-                                        }
-                                        StyledText {
-                                            Layout.alignment: Qt.AlignVCenter
-                                            text: "+"
-                                        }
-                                        KeyboardKey {
-                                            key: "/"
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        RippleButtonWithIcon {
-                            materialIcon: "help"
-                            mainText: Translation.tr("Usage")
-                            onClicked: {
-                                Qt.openUrlExternally("https://end-4.github.io/dots-hyprland-wiki/en/ii-qs/02usage/");
-                            }
-                        }
-                        RippleButtonWithIcon {
-                            materialIcon: "construction"
-                            mainText: Translation.tr("Configuration")
-                            onClicked: {
-                                Qt.openUrlExternally("https://end-4.github.io/dots-hyprland-wiki/en/ii-qs/03config/");
-                            }
-                        }
-                    }
-                }
-
-                ContentSection {
-                    icon: "monitoring"
-                    title: Translation.tr("Useless buttons")
-
-                    Flow {
-                        Layout.fillWidth: true
-                        spacing: 5
-
-                        RippleButtonWithIcon {
-                            nerdIcon: "󰊤"
-                            mainText: Translation.tr("GitHub")
-                            onClicked: {
-                                Qt.openUrlExternally("https://github.com/Hinatsumi98/ii-hina");
-                            }
-                        }
-                        RippleButtonWithIcon {
-                            materialIcon: "favorite"
-                            mainText: "Upstream (ii)"
-                            onClicked: {
-                                Qt.openUrlExternally("https://github.com/end-4/dots-hyprland");
-                            }
-                        }
-                    }
-                }
-
-                Item {
+                PaletteStylePicker {
                     Layout.fillWidth: true
-                    Layout.fillHeight: true
+                }
+
+                StyledText {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    color: Appearance.colors.colSubtext
+                    text: Translation.tr("The colors of the shell and your apps follow the wallpaper. Images in the sidebar can also become your wallpaper with a right-click.")
+                }
+            }
+        }
+    }
+
+    Component {
+        id: sidebarPage
+        ContentPage {
+            forceWidth: true
+            baseWidth: 700
+            ContentSection {
+                icon: "side_navigation"
+                title: Translation.tr("Left sidebar")
+
+                StyledText {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    color: Appearance.colors.colOnLayer1
+                    text: Translation.tr("Danbooru: search art, save favorites, set pictures as wallpaper. It shows safe images unless you change that.")
+                }
+                StyledText {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    color: Appearance.colors.colOnLayer1
+                    text: Translation.tr("Translator: translate text while you type.")
+                }
+                StyledText {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    color: Appearance.colors.colOnLayer1
+                    text: Translation.tr("Wallpaper: find wallpapers on Wallhaven or Konachan.")
+                }
+                RippleButtonWithIcon {
+                    materialIcon: "left_panel_open"
+                    mainText: Translation.tr("Open it (Super+A)")
+                    onClicked: Quickshell.execDetached(["qs", "-p", Quickshell.shellPath(""), "ipc", "call", "sidebarLeft", "toggle"])
+                }
+            }
+
+            ContentSection {
+                icon: "right_panel_open"
+                title: Translation.tr("Right sidebar")
+
+                StyledText {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    color: Appearance.colors.colOnLayer1
+                    text: Translation.tr("Quick toggles, scenes, notifications, calendar, to-do list and timer. The pencil at the top lets you rearrange the toggles, and the Updates tile installs new versions of ii-hina.")
+                }
+                RippleButtonWithIcon {
+                    materialIcon: "right_panel_open"
+                    mainText: Translation.tr("Open it (Super+N)")
+                    onClicked: Quickshell.execDetached(["qs", "-p", Quickshell.shellPath(""), "ipc", "call", "sidebarRight", "toggle"])
+                }
+            }
+        }
+    }
+
+    Component {
+        id: optionsPage
+        ContentPage {
+            forceWidth: true
+            baseWidth: 700
+            ContentSection {
+                icon: "tune"
+                title: Translation.tr("Optional features")
+
+                StyledText {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    color: Appearance.colors.colOnLayer1
+                    text: Translation.tr("All of these can be changed later in Settings.")
+                }
+                ConfigSwitch {
+                    buttonIcon: "lyrics"
+                    text: Translation.tr("Synced lyrics (sends song titles to lyrics sites)")
+                    checked: Config.options.media.lyrics.enable
+                    onCheckedChanged: {
+                        Config.options.media.lyrics.enable = checked;
+                    }
+                }
+                ConfigSwitch {
+                    buttonIcon: "cruelty_free"
+                    text: Translation.tr("A companion on the desktop")
+                    checked: Config.options.background.widgets.companion.enable
+                    onCheckedChanged: {
+                        Config.options.background.widgets.companion.enable = checked;
+                    }
+                }
+                ConfigSwitch {
+                    buttonIcon: "slideshow"
+                    text: Translation.tr("Change the wallpaper every hour")
+                    checked: Config.options.background.rotation.enable
+                    onCheckedChanged: {
+                        Config.options.background.rotation.enable = checked;
+                    }
+                }
+                ConfigSwitch {
+                    buttonIcon: "theater_comedy"
+                    text: Translation.tr("Scene buttons in the right sidebar")
+                    checked: Config.options.scenes.showInSidebar
+                    onCheckedChanged: {
+                        Config.options.scenes.showInSidebar = checked;
+                    }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: shortcutPage
+        ContentPage {
+            forceWidth: true
+            baseWidth: 700
+            ContentSection {
+                icon: "keyboard"
+                title: Translation.tr("Main shortcuts")
+
+                Repeater {
+                    model: [
+                        { keys: ["󰖳"], text: Translation.tr("Search apps, files and more") },
+                        { keys: ["󰖳", "/"], text: Translation.tr("All shortcuts") },
+                        { keys: ["󰖳", "A"], text: Translation.tr("Left sidebar") },
+                        { keys: ["󰖳", "N"], text: Translation.tr("Right sidebar") },
+                        { keys: ["󰖳", "T"], text: Translation.tr("Terminal") },
+                        { keys: ["󰖳", "Q"], text: Translation.tr("Close the window") },
+                        { keys: ["󰖳", "V"], text: Translation.tr("Clipboard history") },
+                        { keys: ["󰖳", "Shift", "S"], text: Translation.tr("Copy a part of the screen") },
+                        { keys: ["󰖳", "Print"], text: Translation.tr("Recent saved screenshots") },
+                        { keys: ["Ctrl", "󰖳", "T"], text: Translation.tr("Change the wallpaper") },
+                        { keys: ["󰖳", "I"], text: Translation.tr("Settings") }
+                    ]
+                    delegate: RowLayout {
+                        id: shortcut
+                        required property var modelData
+                        Layout.fillWidth: true
+                        StyledText {
+                            Layout.fillWidth: true
+                            color: Appearance.colors.colOnLayer1
+                            text: shortcut.modelData.text
+                        }
+                        Repeater {
+                            model: shortcut.modelData.keys
+                            delegate: KeyboardKey {
+                                required property string modelData
+                                key: modelData
+                            }
+                        }
+                    }
+                }
+            }
+
+            ContentSection {
+                icon: "monitoring"
+                title: Translation.tr("Links")
+
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 5
+
+                    RippleButtonWithIcon {
+                        nerdIcon: "󰊤"
+                        mainText: Translation.tr("GitHub")
+                        onClicked: {
+                            Qt.openUrlExternally("https://github.com/Hinatsumi98/ii-hina");
+                        }
+                    }
+                    RippleButtonWithIcon {
+                        materialIcon: "favorite"
+                        mainText: "Upstream (ii)"
+                        onClicked: {
+                            Qt.openUrlExternally("https://github.com/end-4/dots-hyprland");
+                        }
+                    }
                 }
             }
         }

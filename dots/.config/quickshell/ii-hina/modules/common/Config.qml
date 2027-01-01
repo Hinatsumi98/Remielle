@@ -302,6 +302,8 @@ Singleton {
             }
 
             property JsonObject calendar: JsonObject {
+                property list<string> sources: [] // .ics files or links
+                property int reminder: 10 // Minutes before an event, -1 for none
                 property string locale: "en-GB"
             }
 
