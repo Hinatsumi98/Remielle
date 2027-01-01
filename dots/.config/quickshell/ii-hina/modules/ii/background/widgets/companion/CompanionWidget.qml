@@ -65,7 +65,7 @@ AbstractBackgroundWidget {
         height: status === Image.Ready ? width * implicitHeight / implicitWidth : width
         source: {
             const path = FileUtils.trimFileProtocol(root.configEntry.image).replace(/^~(?=\/)/, FileUtils.trimFileProtocol(Directories.home));
-            return path.length > 0 ? `file://${path}` : Quickshell.iconPath("ii-hina");
+            return `file://${path.length > 0 ? path : Directories.assetsPath + "/images/companion.png"}`;
         }
         sourceSize.width: 640
         asynchronous: true

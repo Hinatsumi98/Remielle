@@ -14,3 +14,7 @@ If you know who drew the ones without an artist, or you made one of these and wa
 | `wallhaven-6dry3q` | Melon | [Source](https://www.pixiv.net/en/artworks/121829774) | [Post](https://wallhaven.cc/w/6dry3q) |
 | `wallhaven-eod5ow` | Original artist unknown, edited by RaidyHD | Not found | [Post](https://wallhaven.cc/w/eod5ow) |
 | `wallhaven-yq3qjx` | wboss | [Source](https://www.pixiv.net/en/users/23291755) | [Post](https://wallhaven.cc/w/yq3qjx) |
+
+## Desktop companion
+
+The default companion (`dots/.config/quickshell/ii-hina/assets/images/companion.png`) is an original character drawn by a friend of Hinatsumi98 and included with their permission. The picture was modified with Gemini, then cropped for the desktop.

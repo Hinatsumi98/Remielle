@@ -209,7 +209,7 @@ Singleton {
                         property real x: 60
                         property real y: 100000
                         property int size: 220
-                        property string image: "" // Empty = the ii-hina icon
+                        property string image: "" // Empty = the bundled picture
                     }
                 }
                 property string wallpaperPath: ""

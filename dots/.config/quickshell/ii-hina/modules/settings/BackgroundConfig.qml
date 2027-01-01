@@ -695,7 +695,15 @@ ContentPage {
                 elide: Text.ElideMiddle
                 color: Appearance.colors.colSubtext
                 text: Config.options.background.widgets.companion.image.length > 0
-                    ? FileUtils.fileNameForPath(Config.options.background.widgets.companion.image) : Translation.tr("ii-hina icon")
+                    ? FileUtils.fileNameForPath(Config.options.background.widgets.companion.image) : Translation.tr("Default picture")
+            }
+            RippleButtonWithIcon {
+                visible: Config.options.background.widgets.companion.image.length > 0
+                materialIcon: "restart_alt"
+                mainText: Translation.tr("Use default")
+                onClicked: {
+                    Config.options.background.widgets.companion.image = "";
+                }
             }
             FilePickButton {
                 mainText: Translation.tr("Choose image")
