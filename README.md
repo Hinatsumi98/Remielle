@@ -4,6 +4,18 @@
 
 [![Last Commit](https://img.shields.io/github/last-commit/Hinatsumi98/ii-hina?style=for-the-badge&color=ee9fbe&logo=git&logoColor=efeaf2&labelColor=0b0a12)](https://github.com/Hinatsumi98/ii-hina/commits/main) [![Stars](https://img.shields.io/github/stars/Hinatsumi98/ii-hina?style=for-the-badge&color=ab9be0&logo=github&logoColor=efeaf2&labelColor=0b0a12)](https://github.com/Hinatsumi98/ii-hina/stargazers) [![License](https://img.shields.io/badge/LICENSE-GPL--3.0-ee9fbe?style=for-the-badge&labelColor=0b0a12)](/LICENSE)
 
+## Gallery
+
+| Dark | Light |
+|---|---|
+| ![Dark desktop with the companion, petals and right sidebar](.github/assets/previews/desktop-dark.jpg) | ![The same desktop in light mode](.github/assets/previews/desktop-light.jpg) |
+
+| Settings: color styles, scenes, companion and petals | Lock screen with the next event and companion |
+|---|---|
+| ![Three settings pages](.github/assets/previews/settings-pages.jpg) | ![Lock screen](.github/assets/previews/lock-screen.jpg) |
+
+Wallpaper by hasune. See [CREDITS.md](CREDITS.md).
+
 ## Features
 
 - **Matugen dynamic theming** — Wallpaper changes regenerate a Material You palette with Matugen and update Quickshell, Hyprland/Hyprlock, Kitty, Foot, Fuzzel, Starship, Fastfetch, KDE/Dolphin/Kate/Konsole, Spicetify, GTK 3/4, Kvantum, wlogout, swaylock, Firefox `userChrome`/`userContent` CSS for detected profiles, and the staged NightTab import preset. Colors follow the current wallpaper automatically.
@@ -23,7 +35,7 @@
 - **Lock screen extras** — Lyrics, the companion and your next event can show while locked. All are off by default.
 - **Petals, screen filters and more** — Drifting petals or snow, color filters, timed silence, a Wi-Fi sharing code, a file shelf, pop-out windows and local screen time, built on ideas and code from [qscrow](https://github.com/ImmortalCrow/qscrow).
 - **Undo an update** — **Settings → Maintenance** can go back to the version before the last update. [CHANGELOG.md](CHANGELOG.md) lists what's new.
-- **Desktop widgets** — Optional lyrics, countdowns to birthdays or exams (also in the bar), and a small companion that sways to music and speaks up when the battery is low or a timer ends. Use your own picture for her in **Settings → Background**.
+- **Desktop widgets** — Optional lyrics, countdowns to birthdays or exams (also in the bar), and a small companion that sways to music and speaks up when the battery is low or a timer ends. Use your own picture in **Settings → Background**.
 - **Calendar events** — Add .ics files or private calendar links in **Settings → Services**. Days with events get a dot, an Events tab lists what's next, and reminders arrive before each event.
 - **Screenshot history** — `Super+Print` shows recent saved screenshots to copy, edit, pin on top or send to your phone.
 - **First-run tour** — Five short pages for language, wallpaper and colors, sidebars, optional features and shortcuts. Reopen it with `Super+Shift+Alt+/`.

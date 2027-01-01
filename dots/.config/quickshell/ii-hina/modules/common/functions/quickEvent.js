@@ -14,6 +14,7 @@ function parse(text, now) {
     let rest = ` ${String(text).trim()} `;
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     let date = null, time = null, repeat = "";
+    let sameDay = false; // "Friday 3pm" on a Friday
 
     // Finds a phrase, removes it, and returns the match
     const take = (pattern, accept) => {
@@ -63,7 +64,10 @@ function parse(text, now) {
         date = today;
         time = 20 * 60;
     }
-    if (!date && (match = take("(?:next |this )?" + DAY))) date = nextWeekday(weekday(match[1]));
+    if (!date && (match = take("(next |this )?" + DAY))) {
+        date = nextWeekday(weekday(match[2]));
+        sameDay = weekday(match[2]) === today.getDay() && !/next/i.test(match[1] ?? "");
+    }
 
     const clock = (hour, minute, half) => {
         hour = Number(hour);
@@ -82,6 +86,7 @@ function parse(text, now) {
     const title = rest.replace(/\s+/g, " ").replace(/^[\s,.-]+|[\s,-]+$/g, "");
     if (!title || (!date && time === null && !repeat)) return null;
     if (!date) date = today;
+    if (sameDay && time !== null && new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0, time) > now) date = today;
     const start = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 0, time ?? 0);
     // Only a time was given, and it's over for today
     if (time !== null && start < now && date.getTime() === today.getTime()) start.setDate(start.getDate() + (repeat === "weekly" ? 7 : 1));

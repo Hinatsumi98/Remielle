@@ -206,7 +206,7 @@ Singleton {
     }
 
     colors: QtObject {
-        property color colSubtext: root.moreReadable || !m3colors.darkmode ? m3colors.m3onSurfaceVariant : m3colors.m3outline
+        property color colSubtext: root.moreReadable || !m3colors.darkmode ? m3colors.m3onSurfaceVariant : ColorUtils.mix(m3colors.m3onSurfaceVariant, m3colors.m3outline, 0.7)
         // Layer 0
         property color colLayer0Base: ColorUtils.mix(m3colors.m3background, m3colors.m3primary, Config.options.appearance.extraBackgroundTint ? 0.99 : 1)
         property color colLayer0: root.glass.panel

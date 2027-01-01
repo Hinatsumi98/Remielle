@@ -2,6 +2,12 @@
 
 What's new in each version of ii-hina, newest first. The Updates tile shows the new entries before it installs them.
 
+## 1.3.1
+
+- Typing "Friday 3pm" on a Friday now means today if 3pm is still ahead, and "next Friday" means next week.
+- Small grey text is brighter in dark mode, so it stays readable over bright wallpapers.
+- The README has a gallery.
+
 ## 1.3.0
 
 Ideas and code from [qscrow](https://github.com/ImmortalCrow/qscrow), credited in CREDITS.md. Everything new is off until you use it.
