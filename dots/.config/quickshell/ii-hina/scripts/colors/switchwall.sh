@@ -3,6 +3,7 @@
 # ii-hina wallpaper switcher.
 # Switches the wallpaper/video and regenerates the active theme palette with
 # Matugen through matugen/apply-matugen.sh.
+# The style and dark/light come from the shell's settings.
 # --mode, --type and --color are accepted for backward compatibility and ignored.
 
 QUICKSHELL_CONFIG_NAME="ii"
@@ -16,10 +17,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SHELL_CONFIG_FILE="$XDG_CONFIG_HOME/illogical-impulse/config.json"
 
 pre_process() {
-    # ii-hina is always dark: keep GNOME/GTK apps on the dark variant.
-    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
-    gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3-dark'
-
     if [ ! -d "$CACHE_DIR"/user/generated ]; then
         mkdir -p "$CACHE_DIR"/user/generated
     fi

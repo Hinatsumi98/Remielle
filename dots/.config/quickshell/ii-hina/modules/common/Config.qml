@@ -92,6 +92,12 @@ Singleton {
                     property string reading: "Readex Pro"
                     property string expressive: "Space Grotesk"
                 }
+                property JsonObject palette: JsonObject {
+                    property string type: "scheme-tonal-spot" // Any of Matugen's --type values
+                    property string mode: "dark" // "dark" or "light"
+                }
+                property real textScale: 1
+                property bool reduceMotion: false
                 property JsonObject transparency: JsonObject {
                     property bool enable: true
                     property bool automatic: false

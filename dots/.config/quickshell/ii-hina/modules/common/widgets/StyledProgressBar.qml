@@ -59,7 +59,7 @@ ProgressBar {
                     function onHighlightColorChanged() { wavyFill.requestPaint(); }
                 }
                 FrameAnimation {
-                    running: root.animateWave
+                    running: root.animateWave && Appearance.motion > 0
                     onTriggered: {
                         wavyFill.requestPaint()
                     }

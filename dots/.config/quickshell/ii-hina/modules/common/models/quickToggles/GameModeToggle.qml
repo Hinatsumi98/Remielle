@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.modules.common.models.hyprland
+import qs.modules.common
 import qs.services
 
 QuickToggleModel {
@@ -24,7 +25,7 @@ QuickToggleModel {
             });
         } else {
             HyprlandConfig.resetMany([ //
-                "animations:enabled", //
+                ...(Config.options.appearance.reduceMotion ? [] : ["animations:enabled"]), //
                 "decoration:shadow:enabled", //
                 "decoration:blur:enabled", //
                 "general:gaps_in", //
@@ -38,7 +39,7 @@ QuickToggleModel {
 
     HyprlandConfigOption {
         id: confOpt
-        key: "animations:enabled"
+        key: "decoration:blur:enabled" // Animations can also be off because of "less motion"
     }
 
     tooltipText: Translation.tr("Game mode")

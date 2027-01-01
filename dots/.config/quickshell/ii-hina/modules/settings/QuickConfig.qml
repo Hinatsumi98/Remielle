@@ -127,6 +127,10 @@ ContentPage {
             }
         }
 
+        PaletteStylePicker {
+            Layout.fillWidth: true
+        }
+
         ConfigSwitch {
             buttonIcon: "ev_shadow"
             text: Translation.tr("Transparency")
@@ -159,6 +163,36 @@ ContentPage {
             }
             StyledToolTip {
                 text: Translation.tr("Makes panels nearly solid and brightens small text")
+            }
+        }
+    }
+
+    ContentSection {
+        icon: "accessibility_new"
+        title: Translation.tr("Comfort")
+
+        ConfigSlider {
+            buttonIcon: "format_size"
+            text: Translation.tr("Text size")
+            from: 0.9
+            to: 1.25
+            value: Config.options.appearance.textScale
+            onValueChanged: {
+                Config.options.appearance.textScale = Math.round(value * 20) / 20;
+            }
+        }
+        ConfigSwitch {
+            buttonIcon: "motion_photos_off"
+            text: Translation.tr("Less motion")
+            checked: Config.options.appearance.reduceMotion
+            onCheckedChanged: {
+                if (Config.options.appearance.reduceMotion === checked) return;
+                Config.options.appearance.reduceMotion = checked;
+                if (checked) HyprlandConfig.set("animations:enabled", 0);
+                else HyprlandConfig.reset("animations:enabled");
+            }
+            StyledToolTip {
+                text: Translation.tr("Turns off animations in the shell and for windows")
             }
         }
     }

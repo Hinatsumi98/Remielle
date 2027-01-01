@@ -10,10 +10,25 @@ XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 MATUGEN_DIR="$XDG_CONFIG_HOME/matugen"
 MATUGEN_CONFIG="$MATUGEN_DIR/config.toml"
 GENERATED_DIR="$MATUGEN_DIR/generated"
+SHELL_CONFIG="$XDG_CONFIG_HOME/illogical-impulse/config.json"
 IMAGE="${1:-}"
+[[ $# -gt 0 ]] && shift
+
+# Style and dark/light come from the shell's settings unless they're passed along
+TYPE="$(jq -r '.appearance.palette.type // empty' "$SHELL_CONFIG" 2>/dev/null || true)"
+MODE="$(jq -r '.appearance.palette.mode // empty' "$SHELL_CONFIG" 2>/dev/null || true)"
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --type) TYPE="${2:?missing type}"; shift 2 ;;
+        --mode) MODE="${2:?missing mode}"; shift 2 ;;
+        *) echo "Unknown option: $1" >&2; exit 2 ;;
+    esac
+done
+[[ "$TYPE" =~ ^scheme-[a-z-]+$ ]] || TYPE=scheme-tonal-spot
+[[ "$MODE" == light ]] || MODE=dark
 
 if [[ -z "$IMAGE" || ! -f "$IMAGE" ]]; then
-    echo "Usage: $0 <wallpaper-image>" >&2
+    echo "Usage: $0 <wallpaper-image> [--type scheme-...] [--mode dark|light]" >&2
     exit 2
 fi
 if [[ ! -f "$MATUGEN_CONFIG" || ! -d "$MATUGEN_DIR/templates" ]]; then
@@ -31,14 +46,22 @@ mkdir -p \
     "$XDG_DATA_HOME/konsole" \
     "$XDG_DATA_HOME/org.kde.syntax-highlighting/themes"
 
+# One run at a time, so quick changes can't mix their files
+exec 9>"$GENERATED_DIR/.lock"
+flock 9
+
 matugen image "$IMAGE" \
     --config "$MATUGEN_CONFIG" \
-    --mode dark \
-    --type scheme-tonal-spot \
+    --mode "$MODE" \
+    --type "$TYPE" \
     --source-color-index 0 \
     --prefer saturation \
     --fallback-color "#ee9fbe" \
     --quiet
+
+if [[ "$MODE" == light ]]; then
+    sed -i 's/^Theme=breeze-dark$/Theme=breeze/' "$GENERATED_DIR/kdeglobals"
+fi
 
 copy_generated() {
     local name="$1" target="$2"
@@ -98,7 +121,13 @@ if command -v plasma-apply-colorscheme >/dev/null 2>&1 && [[ -f "$XDG_DATA_HOME/
     timeout 3s plasma-apply-colorscheme "$KDE_SCHEME" >/dev/null 2>&1 || true
 fi
 if command -v spicetify >/dev/null 2>&1 && [[ -d "$XDG_CONFIG_HOME/spicetify/Themes/$SPICETIFY_THEME" ]]; then
-    (setsid spicetify apply >/dev/null 2>&1 < /dev/null &) || true
+    (setsid spicetify apply >/dev/null 2>&1 < /dev/null 9>&- &) || true
+fi
+if command -v gsettings >/dev/null 2>&1; then
+    gtk_theme=adw-gtk3-dark
+    [[ "$MODE" == light ]] && gtk_theme=adw-gtk3
+    gsettings set org.gnome.desktop.interface color-scheme "prefer-$MODE" 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme" 2>/dev/null || true
 fi
 if command -v hyprctl >/dev/null 2>&1; then
     hyprctl reload >/dev/null 2>&1 || true

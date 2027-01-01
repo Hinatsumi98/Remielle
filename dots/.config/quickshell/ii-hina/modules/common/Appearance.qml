@@ -64,8 +64,11 @@ Singleton {
         return Math.max(opacity, root.moreReadable ? 0.88 : 0)
     }
 
+    readonly property real textScale: Math.max(0.9, Math.min(1.25, Config?.options.appearance.textScale ?? 1))
+    readonly property real motion: Config?.options.appearance.reduceMotion ? 0 : 1 // Animation durations are multiplied by this
+
     m3colors: QtObject {
-        property bool darkmode: true
+        property bool darkmode: (root.matugenPalette?.mode ?? "dark") !== "light"
         property bool transparent: false
         property color m3background: root.paletteColor("background", "#0b0a12")
         property color m3onBackground: root.paletteColor("on_background", "#efeaf2")
@@ -168,13 +171,15 @@ Singleton {
         property color borderSoft: ColorUtils.applyAlpha(m3colors.m3outlineVariant, 0.42)
         property color borderStrong: ColorUtils.applyAlpha(m3colors.m3onSurface, 0.36)
         property color borderAccent: ColorUtils.applyAlpha(ColorUtils.mix(m3colors.m3primary, m3colors.m3onSurface, 0.50), 0.46)
-        property color highlight: ColorUtils.applyAlpha(m3colors.m3onSurface, 0.13)
-        property color sheen: ColorUtils.applyAlpha(m3colors.m3onSurface, 0.15)
-        property color sheenSoft: ColorUtils.applyAlpha(m3colors.m3onSurface, 0.04)
+        property color highlight: ColorUtils.applyAlpha(shine, 0.13)
+        property color sheen: ColorUtils.applyAlpha(shine, 0.15)
+        property color sheenSoft: ColorUtils.applyAlpha(shine, 0.04)
         property color shade: ColorUtils.applyAlpha(m3colors.m3background, 0.18)
-        property color topSheen: ColorUtils.applyAlpha(m3colors.m3onSurface, 0.38)
-        property color shadow: ColorUtils.applyAlpha(m3colors.m3shadow, 0.50)
+        property color topSheen: ColorUtils.applyAlpha(shine, 0.38)
+        property color shadow: ColorUtils.applyAlpha(m3colors.m3shadow, m3colors.darkmode ? 0.50 : 0.25)
         property color glow: ColorUtils.applyAlpha(m3colors.m3primary, 0.20)
+        // Reflections stay bright in light mode
+        property color shine: m3colors.darkmode ? m3colors.m3onSurface : m3colors.m3surfaceContainerLowest
         property int borderWidth: 1
 
         // Layered liquid-glass surfaces used by the settings app.
@@ -326,15 +331,15 @@ Singleton {
             })
         }
         property QtObject pixelSize: QtObject {
-            property int smallest: 10
-            property int smaller: 12
-            property int smallie: 13
-            property int small: 15
-            property int normal: 16
-            property int large: 17
-            property int larger: 19
-            property int huge: 22
-            property int hugeass: 23
+            property int smallest: Math.round(10 * root.textScale)
+            property int smaller: Math.round(12 * root.textScale)
+            property int smallie: Math.round(13 * root.textScale)
+            property int small: Math.round(15 * root.textScale)
+            property int normal: Math.round(16 * root.textScale)
+            property int large: Math.round(17 * root.textScale)
+            property int larger: Math.round(19 * root.textScale)
+            property int huge: Math.round(22 * root.textScale)
+            property int hugeass: Math.round(23 * root.textScale)
             property int title: huge
         }
     }
@@ -352,10 +357,10 @@ Singleton {
         readonly property list<real> standard: [0.2, 0, 0, 1, 1, 1]
         readonly property list<real> standardAccel: [0.3, 0, 1, 1, 1, 1]
         readonly property list<real> standardDecel: [0, 0, 0, 1, 1, 1]
-        readonly property real expressiveFastSpatialDuration: 350
-        readonly property real expressiveDefaultSpatialDuration: 500
-        readonly property real expressiveSlowSpatialDuration: 650
-        readonly property real expressiveEffectsDuration: 200
+        readonly property real expressiveFastSpatialDuration: 350 * root.motion
+        readonly property real expressiveDefaultSpatialDuration: 500 * root.motion
+        readonly property real expressiveSlowSpatialDuration: 650 * root.motion
+        readonly property real expressiveEffectsDuration: 200 * root.motion
     }
 
     animation: QtObject {
@@ -388,7 +393,7 @@ Singleton {
         }
 
         property QtObject elementMoveEnter: QtObject {
-            property int duration: 400
+            property int duration: 400 * root.motion
             property int type: Easing.BezierSpline
             property list<real> bezierCurve: animationCurves.emphasizedDecel
             property int velocity: 650
@@ -403,7 +408,7 @@ Singleton {
         }
 
         property QtObject elementMoveExit: QtObject {
-            property int duration: 200
+            property int duration: 200 * root.motion
             property int type: Easing.BezierSpline
             property list<real> bezierCurve: animationCurves.emphasizedAccel
             property int velocity: 650
@@ -436,7 +441,7 @@ Singleton {
         }
 
         property QtObject elementResize: QtObject {
-            property int duration: 300
+            property int duration: 300 * root.motion
             property int type: Easing.BezierSpline
             property list<real> bezierCurve: animationCurves.emphasized
             property int velocity: 650
@@ -451,7 +456,7 @@ Singleton {
         }
 
         property QtObject clickBounce: QtObject {
-            property int duration: 400
+            property int duration: 400 * root.motion
             property int type: Easing.BezierSpline
             property list<real> bezierCurve: animationCurves.expressiveDefaultSpatial
             property int velocity: 850
@@ -464,13 +469,13 @@ Singleton {
         }
         
         property QtObject scroll: QtObject {
-            property int duration: 200
+            property int duration: 200 * root.motion
             property int type: Easing.BezierSpline
             property list<real> bezierCurve: root.animationCurves.standardDecel
         }
 
         property QtObject menuDecel: QtObject {
-            property int duration: 350
+            property int duration: 350 * root.motion
             property int type: Easing.OutExpo
         }
     }

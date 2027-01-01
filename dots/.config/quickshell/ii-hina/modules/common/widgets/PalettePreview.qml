@@ -12,6 +12,7 @@ Row {
     property string imagePath: ""
     property real swatchSize: 18
     property var palette: []
+    property string mode: Config.options.appearance.palette.mode
 
     spacing: 4
     visible: root.palette.length > 0
@@ -35,7 +36,7 @@ Row {
         id: matugenProc
         property string path: FileUtils.trimFileProtocol(root.imagePath)
         // Same options as apply-matugen.sh
-        command: ["matugen", "image", matugenProc.path, "--mode", "dark", "--type", "scheme-tonal-spot",
+        command: ["matugen", "image", matugenProc.path, "--mode", root.mode, "--type", Config.options.appearance.palette.type,
             "--source-color-index", "0", "--prefer", "saturation", "--fallback-color", "#ee9fbe",
             "--json", "hex", "--dry-run", "--quiet"]
         stdout: StdioCollector {
@@ -44,7 +45,7 @@ Row {
                 try {
                     const colors = JSON.parse(text).colors;
                     root.palette = ["primary", "primary_container", "secondary", "secondary_container", "tertiary", "surface_container_high", "surface"]
-                        .map(role => colors[role].dark.color);
+                        .map(role => colors[role].default.color);
                 } catch (error) {
                     console.log("[PalettePreview] Could not read colors: " + error);
                 }

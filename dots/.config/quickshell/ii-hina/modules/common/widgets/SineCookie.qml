@@ -22,7 +22,7 @@ Item {
     Loader {
         active: constantlyRotate
         sourceComponent: FrameAnimation {
-            running: true
+            running: Appearance.motion > 0
             onTriggered: {
                 shapeRotation += 0.05
             }
